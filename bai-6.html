@@ -14,12 +14,16 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Thanh điều hướng về Trang chủ -->
   <header class="bg-blue-900 text-white shadow sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <a href="index.html" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
-        ← Trang chủ (17 bài)
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          ← Trang chủ (17 bài)
+        </a>
+        <a href="bai6_lythuyet.html" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition shadow-sm">
+          🎬 Bài giảng Lý thuyết
+        </a>
+      </div>
       <span id="lessonTopic" class="text-xs font-semibold bg-blue-700 px-3 py-1 rounded-full">Quang học</span>
     </div>
   </header>
@@ -27,35 +31,32 @@
   <main class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full">
     <h1 id="lessonTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4">Bài 6. Phản xạ toàn phần</h1>
 
-    <!-- Nhập nhanh tên lớp -->
     <div class="bg-white p-3.5 rounded-2xl border border-slate-200 mb-5 flex flex-wrap gap-2.5 items-center justify-between">
       <div class="flex flex-wrap gap-2 flex-1">
-        <input id="stuName" type="text" placeholder="Họ và tên học sinh..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm flex-1 min-w-[180px]">
-        <select id="stuClass" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white">
-          <option value="">-- Lớp --</option>
-          <option value="9/1">9/1</option><option value="9/2">9/2</option>
-          <option value="9/3">9/3</option><option value="9/4">9/4</option>
-          <option value="9/5">9/5</option><option value="9/6">9/6</option>
-          <option value="9/7">9/7</option><option value="9/8">9/8</option>
-        </select>
+        <input id="stuName" type="text" placeholder="Họ và tên học sinh..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm flex-1 min-w-[180px] focus:ring-2 focus:ring-blue-500 outline-none">
+        <input id="stuClass" type="text" placeholder="Lớp (vd: 9A1, 9D3...)" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm w-36 uppercase font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
       </div>
-      <div class="flex gap-2">
-        <button id="btnTabTheory" onclick="switchTab('theory')" class="px-4 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200">📖 Lý thuyết</button>
+      <div class="flex flex-wrap gap-2">
+        <a href="bai6_lythuyet.html" class="px-4 py-2 rounded-xl font-bold text-sm bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300 flex items-center gap-1.5 transition">
+          🖥️ Dạy Lý thuyết (bai6_lythuyet.html)
+        </a>
+        <button id="btnTabTheory" onclick="switchTab('theory')" class="px-4 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200">📖 Tóm tắt</button>
         <button id="btnTabQuiz" onclick="switchTab('quiz')" class="px-4 py-2 rounded-xl font-bold text-sm bg-blue-700 text-white shadow">✍️ Luyện tập & Kiểm tra</button>
       </div>
     </div>
 
-    <!-- Tab 1: Tóm tắt lý thuyết -->
     <section id="tabTheory" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm leading-relaxed space-y-3">
       <div id="theoryContent"></div>
-      <div class="pt-4 border-t">
+      <div class="pt-4 border-t flex flex-wrap gap-3">
+        <a href="bai6_lythuyet.html" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-5 py-2.5 rounded-xl font-bold text-sm inline-flex items-center gap-1.5">
+          🎬 Mở trang bài giảng chi tiết (bai6_lythuyet.html)
+        </a>
         <button onclick="switchTab('quiz')" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl font-bold text-sm">
           Chuyển sang làm bài tập →
         </button>
       </div>
     </section>
 
-    <!-- Tab 2: Luyện tập & Kiểm tra -->
     <section id="tabQuiz">
       <div id="resultBanner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl p-5 mb-5 shadow-md">
         <div class="flex flex-wrap items-center justify-between gap-4">
@@ -66,7 +67,7 @@
             <div id="syncStatus" class="text-xs mt-1.5 font-semibold bg-black/20 inline-block px-2.5 py-1 rounded-lg"></div>
           </div>
           <button onclick="startQuiz(currentMode)" class="bg-white text-emerald-800 hover:bg-emerald-50 px-4 py-2 rounded-xl font-bold text-sm shadow">
-            🔄 Làm đề mới (Xáo câu)
+            🔄 Làm lại (Đề mới)
           </button>
         </div>
       </div>
@@ -74,74 +75,299 @@
       <div class="bg-white p-3.5 rounded-2xl border border-slate-200 mb-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <span class="text-xs font-bold text-slate-500">Chế độ:</span>
-          <button id="btnModePractice" onclick="startQuiz('practice')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Luyện tập (Xem giải ngay)</button>
-          <button id="btnModeExam" onclick="startQuiz('exam')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">Kiểm tra (Tính giờ)</button>
+          <button id="btnModePractice" onclick="startQuiz('practice')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Luyện tập (Theo mục SGK)</button>
+          <button id="btnModeExam" onclick="startQuiz('exam')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">Kiểm tra (Xáo câu & tính giờ)</button>
         </div>
         <div id="timerBox" class="hidden text-sm font-extrabold text-rose-600 bg-rose-50 px-3 py-1 rounded-lg border border-rose-200">
-          ⏱️ Còn lại: <span id="timerText">10:00</span>
+          ⏱️ Thời gian làm bài: <span id="timerText">00:00</span>
         </div>
       </div>
 
       <div id="questionList" class="space-y-4"></div>
 
       <div class="mt-6 text-center">
-        <button id="submitBtn" onclick="submitQuiz(false)" class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-3.5 rounded-2xl font-extrabold text-base shadow-lg transition">
+        <button id="submitBtn" onclick="submitQuiz()" class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-3.5 rounded-2xl font-extrabold text-base shadow-lg transition">
           📩 NỘP BÀI & CHẤM ĐIỂM
         </button>
       </div>
     </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- DỮ LIỆU RIÊNG CỦA BÀI HỌC (Thầy chỉnh sửa / thêm câu hỏi tại đây)     -->
-  <!-- ===================================================================== -->
   <script>
     const LESSON_DATA = {
-  "id": 6,
-  "topic": "Quang học",
-  "title": "Bài 6. Phản xạ toàn phần",
-  "examMinutes": 10,
-  "theoryHTML": "\n      <h3 class=\"font-bold text-lg text-blue-800\">I. Hiện tượng phản xạ toàn phần</h3>\n      <p class=\"text-sm\">Phản xạ toàn phần là hiện tượng phản xạ toàn bộ tia sáng tới, xảy ra ở mặt phân cách giữa hai môi trường trong suốt (không còn tia khúc xạ).</p>\n      <h3 class=\"font-bold text-lg text-blue-800 mt-3\">II. Điều kiện xảy ra phản xạ toàn phần</h3>\n      <ul class=\"list-disc pl-5 space-y-1 text-sm\">\n        <li><strong>Điều kiện 1:</strong> Ánh sáng truyền từ môi trường có chiết suất lớn sang môi trường có chiết suất nhỏ hơn ($n_1 > n_2$).</li>\n        <li><strong>Điều kiện 2:</strong> Góc tới lớn hơn hoặc bằng góc tới hạn ($i \\ge i_{th}$), với $\\sin i_{th} = \\frac{n_2}{n_1}$.</li>\n      </ul>\n      <p class=\"text-sm mt-2\"><strong>Ứng dụng:</strong> Cáp quang truyền tín hiệu internet, nội soi y học.</p>\n    ",
-  "questions": [
-    {
-      "type": "mcq",
-      "question": "Điều kiện cần để xảy ra hiện tượng phản xạ toàn phần là tia sáng phải truyền theo chiều nào?",
-      "options": [
-        "Từ môi trường có chiết suất lớn sang môi trường có chiết suất nhỏ hơn",
-        "Từ môi trường có chiết suất nhỏ sang môi trường có chiết suất lớn hơn",
-        "Từ không khí vào thủy tinh",
-        "Từ không khí vào nước"
-      ],
-      "answer": 0,
-      "explanation": "Phản xạ toàn phần chỉ xảy ra khi n₁ > n₂ và góc tới i ≥ i_th."
-    },
-    {
-      "type": "mcq",
-      "question": "Hoạt động của sợi cáp quang trong truyền thông tin và nội soi y học dựa trên hiện tượng vật lí nào?",
-      "options": [
-        "Phản xạ toàn phần",
-        "Tán sắc ánh sáng",
-        "Nhiễu xạ ánh sáng",
-        "Cảm ứng điện từ"
-      ],
-      "answer": 0,
-      "explanation": "Tia sáng truyền đi trong lõi sợi quang nhờ hiện tượng phản xạ toàn phần liên tiếp ở mặt phân cách giữa lõi và lớp vỏ."
-    },
-    {
-      "type": "tf",
-      "question": "Khi xảy ra phản xạ toàn phần thì không còn tia khúc xạ đi sang môi trường thứ hai.",
-      "answer": true,
-      "explanation": "Đúng. Toàn bộ năng lượng của chùm tia tới bị phản xạ trở lại môi trường ban đầu."
-    },
-    {
-      "type": "short",
-      "question": "Tính góc tới hạn phản xạ toàn phần (theo đơn vị độ) khi ánh sáng truyền từ môi trường có chiết suất n₁ = 2 ra không khí (n₂ = 1).",
-      "answer": "30",
-      "unit": "độ",
-      "explanation": "sin(i_th) = n₂ / n₁ = 1 / 2 = 0,5 => i_th = 30°."
-    }
-  ]
-};
+      id: 6,
+      topic: 'Quang học',
+      title: 'Bài 6. Phản xạ toàn phần',
+      theoryHTML: `
+        <h3 class="font-bold text-lg text-blue-800">I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm">
+          <li>Khi chiếu chùm sáng hẹp từ môi trường có chiết suất lớn ($n_1$) sang môi trường có chiết suất nhỏ hơn ($n_2 < n_1$), góc khúc xạ lớn hơn góc tới ($r > i$), tia khúc xạ lệch xa pháp tuyến hơn.</li>
+          <li>Khi tăng dần góc tới $i$: độ sáng của tia khúc xạ giảm dần, độ sáng của tia phản xạ tăng dần. Đến khi $i = i_{th}$ thì tia khúc xạ bắt đầu không nhìn thấy; khi $i > i_{th}$ thì không còn tia khúc xạ, tia phản xạ rất sáng.</li>
+        </ul>
+
+        <h3 class="font-bold text-lg text-blue-800 mt-4">II. Hiện tượng phản xạ toàn phần</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm">
+          <li><strong>Định nghĩa:</strong> Là hiện tượng phản xạ toàn bộ tia tới, xảy ra ở mặt phân cách giữa hai môi trường trong suốt.</li>
+          <li><strong>Góc tới hạn ($i_{th}$):</strong> Khi $r = 90^\circ$ thì $i = i_{th}$, thỏa mãn: $\sin i_{th} = \frac{n_2}{n_1}$.</li>
+          <li><strong>Điều kiện xảy ra phản xạ toàn phần:</strong> (1) Ánh sáng truyền từ môi trường có chiết suất $n_1$ tới môi trường có chiết suất $n_2$ với $n_1 > n_2$; (2) Góc tới lớn hơn hoặc bằng góc tới hạn: $i \ge i_{th}$.</li>
+        </ul>
+
+        <h3 class="font-bold text-lg text-blue-800 mt-4">III. Một số ứng dụng của hiện tượng phản xạ toàn phần</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm">
+          <li><strong>Ảo ảnh:</strong> Trên đường nhựa ngày nắng nóng, lớp không khí gần mặt đường nóng hơn nên chiết suất nhỏ hơn lớp trên. Tia sáng bị khúc xạ liên tiếp rồi phản xạ toàn phần hướng lên mắt, tạo ảnh ảo như có lớp nước phản xạ.</li>
+          <li><strong>Cáp quang:</strong> Gồm các sợi quang có lõi chiết suất $n_1$ bao quanh bởi lớp vỏ chiết suất $n_2 < n_1$. Ánh sáng truyền đi nhờ phản xạ toàn phần liên tiếp, ứng dụng trong truyền dữ liệu (công nghệ thông tin) và y học.</li>
+        </ul>
+      `,
+      questions: [
+        // ==========================================
+        // MỤC I. SỰ TRUYỀN ÁNH SÁNG TỪ MÔI TRƯỜNG CHIẾT SUẤT LỚN VÀO MÔI TRƯỜNG CHIẾT SUẤT NHỎ HƠN
+        // (4 TN, 1 Đ/S, 4 TLN)
+        // ==========================================
+        {
+          type: 'mcq', section: 'I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn', level: 'Biết',
+          question: 'Khi chiếu chùm sáng hẹp từ môi trường có chiết suất $n_1$ sang môi trường có chiết suất $n_2$ nhỏ hơn ($n_1 > n_2$), so sánh góc khúc xạ $r$ và góc tới $i$ ta thấy:',
+          options: [
+            '$r > i$, tia khúc xạ lệch xa pháp tuyến hơn so với tia tới.',
+            '$r < i$, tia khúc xạ lệch lại gần pháp tuyến hơn so với tia tới.',
+            '$r = i$, tia sáng truyền thẳng qua mặt phân cách.',
+            '$r = 0^\circ$, tia khúc xạ trùng với pháp tuyến.'
+          ],
+          answer: 0, // A
+          explanation: 'Khi ánh sáng truyền từ môi trường chiết suất lớn sang môi trường chiết suất nhỏ hơn ($n_1 > n_2$) thì $\sin r > \sin i$ nên $r > i$, tia khúc xạ lệch xa pháp tuyến hơn.'
+        },
+        {
+          type: 'mcq', section: 'I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn', level: 'Biết',
+          question: 'Trong thí nghiệm chiếu tia sáng từ bản bán trụ thủy tinh ra không khí, khi tăng dần góc tới $i$ (ở vùng chưa xảy ra phản xạ toàn phần), độ sáng của tia khúc xạ và tia phản xạ thay đổi như thế nào?',
+          options: [
+            'Tia khúc xạ sáng dần lên, tia phản xạ tối dần đi.',
+            'Tia khúc xạ giảm dần độ sáng, tia phản xạ tăng dần độ sáng.',
+            'Cả hai tia đều tăng dần độ sáng như nhau.',
+            'Cả hai tia đều giữ nguyên độ sáng không đổi.'
+          ],
+          answer: 1, // B
+          explanation: 'Theo Bảng 6.1 SGK, khi tăng dần góc tới $i$ nhỏ, độ sáng của tia khúc xạ giảm dần còn độ sáng của tia phản xạ tăng dần.'
+        },
+        {
+          type: 'mcq', section: 'I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn', level: 'Hiểu',
+          question: 'Theo Bảng 6.1 SGK, khi góc tới đạt giá trị lớn hơn góc tới hạn ($i > i_{th}$), đặc điểm của chùm sáng khúc xạ và chùm sáng phản xạ là gì?',
+          options: [
+            'Tia khúc xạ rất sáng, tia phản xạ mờ dần.',
+            'Cả tia khúc xạ và tia phản xạ đều biến mất.',
+            'Không còn nhìn thấy tia khúc xạ, tia phản xạ rất sáng.',
+            'Tia khúc xạ lệch vuông góc với pháp tuyến, tia phản xạ yếu.'
+          ],
+          answer: 2, // C
+          explanation: 'Khi $i > i_{th}$, không còn tia khúc xạ ra môi trường ngoài, toàn bộ tia sáng bị phản xạ trở lại nên tia phản xạ rất sáng.'
+        },
+        {
+          type: 'mcq', section: 'I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn', level: 'Hiểu',
+          question: 'Xét sự truyền ánh sáng từ bản bán trụ thủy tinh ra không khí: khi góc tới bằng $41^\circ$ thì góc khúc xạ gần bằng $90^\circ$. Nếu tăng góc tới lên $60^\circ$, tia sáng sẽ truyền như thế nào?',
+          options: [
+            'Tiếp tục khúc xạ ra không khí với góc khúc xạ lớn hơn $90^\circ$.',
+            'Truyền thẳng qua mặt phẳng bản bán trụ không bị đổi hướng.',
+            'Chia làm hai tia bằng nhau: một tia khúc xạ và một tia phản xạ.',
+            'Xảy ra phản xạ toàn phần, toàn bộ tia sáng phản xạ trở lại trong bản bán trụ.'
+          ],
+          answer: 3, // D
+          explanation: 'Vì góc tới hạn khoảng $41^\circ$ nên khi góc tới tăng lên $60^\circ > i_{th}$, tia sáng bị phản xạ toàn phần trở lại bản bán trụ.'
+        },
+        {
+          type: 'tf_group', section: 'I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn', level: 'Hiểu',
+          question: 'Trong thí nghiệm về sự truyền ánh sáng từ bản bán trụ thủy tinh ra không khí (Hình 6.1 và Bảng 6.1 SGK), hãy xét tính đúng/sai của các nhận định sau:',
+          items: [
+            { text: 'a) Khi ánh sáng truyền từ bản bán trụ thủy tinh ra không khí, góc khúc xạ lớn hơn góc tới.', answer: true },
+            { text: 'b) Khi góc tới nhỏ, tăng $i$ làm độ sáng của tia khúc xạ tăng dần lên.', answer: false },
+            { text: 'c) Khi góc tới bằng đúng góc tới hạn $i_{th}$, tia khúc xạ bắt đầu không nhìn thấy.', answer: true },
+            { text: 'd) Hiện tượng chỉ còn tia phản xạ xảy ra khi ánh sáng truyền từ không khí vào thủy tinh với góc tới lớn.', answer: false }
+          ],
+          explanation: 'a) Đúng, vì $n_{\text{thủy tinh}} > n_{\text{không khí}}$ nên $r > i$. b) Sai, tăng $i$ thì độ sáng tia khúc xạ giảm dần. c) Đúng theo Bảng 6.1. d) Sai, phản xạ toàn phần chỉ xảy ra khi truyền từ môi trường chiết suất lớn sang chiết suất nhỏ hơn.'
+        },
+        {
+          type: 'short', section: 'I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn', level: 'Vận dụng',
+          question: 'Một tia sáng truyền từ thủy tinh ($n_1 = 1,50$) sang không khí ($n_2 = 1,00$) với góc tới $i = 20^\circ$. Tính góc khúc xạ $r$ theo đơn vị độ (làm tròn đến 1 chữ số thập phân, gồm 4 kí tự).',
+          answer: '30,7',
+          unit: 'độ',
+          explanation: '$\sin r = \frac{1,50}{1,00} \sin 20^\circ \approx 1,50 \times 0,34202 = 0,51303 \Rightarrow r \approx 30,7^\circ$ (4 kí tự: 30,7).'
+        },
+        {
+          type: 'short', section: 'I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn', level: 'Vận dụng',
+          question: 'Một tia sáng truyền từ nước ($n_1 = 1,33$) sang không khí ($n_2 = 1,00$) với góc tới $i = 25^\circ$. Tính góc khúc xạ $r$ theo đơn vị độ (làm tròn đến 1 chữ số thập phân, gồm 4 kí tự).',
+          answer: '34,1',
+          unit: 'độ',
+          explanation: '$\sin r = 1,33 \times \sin 25^\circ \approx 1,33 \times 0,42262 = 0,56208 \Rightarrow r \approx 34,1^\circ$ (4 kí tự: 34,1).'
+        },
+        {
+          type: 'short', section: 'I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn', level: 'Vận dụng',
+          question: 'Tia sáng đi từ môi trường có chiết suất $n_1 = 1,60$ sang môi trường có chiết suất $n_2 = 1,20$ với góc tới $i = 30^\circ$. Tính góc khúc xạ $r$ theo đơn vị độ (làm tròn đến 1 chữ số thập phân, gồm 4 kí tự).',
+          answer: '41,8',
+          unit: 'độ',
+          explanation: '$\sin r = \frac{1,60}{1,20} \sin 30^\circ = \frac{4}{3} \times 0,5 = \frac{2}{3} \approx 0,6667 \Rightarrow r \approx 41,8^\circ$ (4 kí tự: 41,8).'
+        },
+        {
+          type: 'short', section: 'I. Sự truyền ánh sáng từ môi trường chiết suất lớn vào môi trường chiết suất nhỏ hơn', level: 'Vận dụng',
+          question: 'Tia sáng truyền từ thủy tinh ($n_1 = 1,50$) ra không khí ($n_2 = 1,00$) có góc khúc xạ $r = 60^\circ$. Tính góc tới $i$ theo đơn vị độ (làm tròn đến 1 chữ số thập phân, gồm 4 kí tự).',
+          answer: '35,3',
+          unit: 'độ',
+          explanation: '$\sin i = \frac{1,00}{1,50} \sin 60^\circ \approx \frac{0,86603}{1,50} \approx 0,57735 \Rightarrow i \approx 35,3^\circ$ (4 kí tự: 35,3).'
+        },
+
+        // ==========================================
+        // MỤC II. HIỆN TƯỢNG PHẢN XẠ TOÀN PHẦN
+        // (4 TN, 1 Đ/S, 4 TLN)
+        // ==========================================
+        {
+          type: 'mcq', section: 'II. Hiện tượng phản xạ toàn phần', level: 'Biết',
+          question: 'Hiện tượng phản xạ toàn phần là hiện tượng:',
+          options: [
+            'Phản xạ toàn bộ tia tới, xảy ra ở mặt phân cách giữa hai môi trường trong suốt.',
+            'Khúc xạ toàn bộ tia tới khi đi từ môi trường có chiết suất nhỏ sang lớn.',
+            'Tia sáng bị hấp thụ hoàn toàn khi gặp mặt phân cách hai môi trường.',
+            'Tia sáng bị tách thành nhiều màu sắc khi truyền qua mặt phân cách.'
+          ],
+          answer: 0, // A
+          explanation: 'Theo mục II.1 SGK, hiện tượng phản xạ toàn phần là hiện tượng phản xạ toàn bộ tia tới, xảy ra ở mặt phân cách giữa hai môi trường trong suốt.'
+        },
+        {
+          type: 'mcq', section: 'II. Hiện tượng phản xạ toàn phần', level: 'Biết',
+          question: 'Công thức xác định góc tới hạn phản xạ toàn phần $i_{th}$ khi ánh sáng truyền từ môi trường chiết suất $n_1$ sang môi trường chiết suất $n_2$ ($n_1 > n_2$) là:',
+          options: [
+            '$\sin i_{th} = \frac{n_1}{n_2}$',
+            '$\sin i_{th} = \frac{n_2}{n_1}$',
+            '$\cos i_{th} = \frac{n_2}{n_1}$',
+            '$\tan i_{th} = \frac{n_2}{n_1}$'
+          ],
+          answer: 1, // B
+          explanation: 'Khi góc khúc xạ $r = 90^\circ$ thì $i = i_{th}$, từ $n_1 \sin i_{th} = n_2 \sin 90^\circ$ suy ra $\sin i_{th} = \frac{n_2}{n_1}$.'
+        },
+        {
+          type: 'mcq', section: 'II. Hiện tượng phản xạ toàn phần', level: 'Hiểu',
+          question: 'Điều kiện để có phản xạ toàn phần là gì?',
+          options: [
+            'Ánh sáng truyền từ $n_1 < n_2$ và góc tới $i < i_{th}$.',
+            'Ánh sáng truyền từ $n_1 > n_2$ và góc tới $i < i_{th}$.',
+            'Ánh sáng truyền từ $n_1 > n_2$ và góc tới $i \ge i_{th}$.',
+            'Ánh sáng truyền từ $n_1 = n_2$ và góc tới $i = 90^\circ$.'
+          ],
+          answer: 2, // C
+          explanation: 'Điều kiện để có phản xạ toàn phần gồm: chiết suất $n_1 > n_2$ và góc tới lớn hơn hoặc bằng góc tới hạn ($i \ge i_{th}$).'
+        },
+        {
+          type: 'mcq', section: 'II. Hiện tượng phản xạ toàn phần', level: 'Hiểu',
+          question: 'Khi chiếu tia sáng từ nước ($n_1 = \frac{4}{3}$) tới mặt phân cách với không khí ($n_2 = 1$), tại sao khi góc tới bằng $60^\circ$ lại không có tia khúc xạ ra không khí?',
+          options: [
+            'Vì nước hấp thụ hết ánh sáng khi góc tới lớn hơn $45^\circ$.',
+            'Vì ánh sáng truyền từ môi trường chiết suất nhỏ sang lớn hơn.',
+            'Vì góc tới hạn của cặp môi trường này lớn hơn $60^\circ$.',
+            'Vì góc tới $60^\circ$ lớn hơn góc tới hạn ($\sin i_{th} = \frac{3}{4} \Rightarrow i_{th} \approx 48,6^\circ$) nên xảy ra phản xạ toàn phần.'
+          ],
+          answer: 3, // D
+          explanation: 'Góc tới hạn giữa nước và không khí là $\sin i_{th} = 0,75 \Rightarrow i_{th} \approx 48,6^\circ$. Vì $i = 60^\circ > i_{th}$ nên xảy ra phản xạ toàn phần, không có tia khúc xạ.'
+        },
+        {
+          type: 'tf_group', section: 'II. Hiện tượng phản xạ toàn phần', level: 'Hiểu',
+          question: 'Xét hiện tượng phản xạ toàn phần khi ánh sáng truyền từ môi trường 1 (chiết suất $n_1$) sang môi trường 2 (chiết suất $n_2$):',
+          items: [
+            { text: 'a) Phản xạ toàn phần chỉ có thể xảy ra khi $n_1 > n_2$.', answer: true },
+            { text: 'b) Khi góc tới bằng góc tới hạn $i_{th}$, góc khúc xạ bằng $0^\circ$.', answer: false },
+            { text: 'c) Khi $i \ge i_{th}$ (với $n_1 > n_2$), toàn bộ tia sáng bị phản xạ tại mặt phân cách.', answer: true },
+            { text: 'd) Nếu ánh sáng truyền từ không khí sang thủy tinh thì luôn xảy ra phản xạ toàn phần khi góc tới lớn hơn $42^\circ$.', answer: false }
+          ],
+          explanation: 'a) Đúng. b) Sai, góc tới hạn là giá trị của $i$ ứng với góc khúc xạ $r = 90^\circ$. c) Đúng. d) Sai, từ không khí ($n_1 \approx 1$) sang thủy tinh ($n_2 \approx 1,5$) có $n_1 < n_2$ nên không thể xảy ra phản xạ toàn phần.'
+        },
+        {
+          type: 'short', section: 'II. Hiện tượng phản xạ toàn phần', level: 'Vận dụng',
+          question: 'Tính góc tới hạn phản xạ toàn phần (đơn vị độ) khi ánh sáng truyền từ thủy tinh ($n_1 = 1,50$) ra không khí ($n_2 = 1,00$). Làm tròn đến 1 chữ số thập phân (gồm 4 kí tự).',
+          answer: '41,8',
+          unit: 'độ',
+          explanation: '$\sin i_{th} = \frac{1,00}{1,50} \approx 0,6667 \Rightarrow i_{th} \approx 41,8^\circ$ (4 kí tự: 41,8).'
+        },
+        {
+          type: 'short', section: 'II. Hiện tượng phản xạ toàn phần', level: 'Vận dụng',
+          question: 'Tính góc tới hạn phản xạ toàn phần (đơn vị độ) khi ánh sáng truyền từ nước ($n_1 = \frac{4}{3}$) ra không khí ($n_2 = 1,00$). Làm tròn đến 1 chữ số thập phân (gồm 4 kí tự).',
+          answer: '48,6',
+          unit: 'độ',
+          explanation: '$\sin i_{th} = \frac{1}{4/3} = 0,75 \Rightarrow i_{th} \approx 48,59^\circ \approx 48,6^\circ$ (4 kí tự: 48,6).'
+        },
+        {
+          type: 'short', section: 'II. Hiện tượng phản xạ toàn phần', level: 'Vận dụng',
+          question: 'Một tia sáng truyền từ môi trường có chiết suất $n_1 = 2,00$ sang môi trường có chiết suất $n_2 = 1,00$. Tính góc tới hạn $i_{th}$ theo đơn vị độ (gồm 4 kí tự, dạng số thập phân có 1 chữ số sau dấu phẩy).',
+          answer: '30,0',
+          unit: 'độ',
+          explanation: '$\sin i_{th} = \frac{1,00}{2,00} = 0,5 \Rightarrow i_{th} = 30,0^\circ$ (4 kí tự: 30,0).'
+        },
+        {
+          type: 'short', section: 'II. Hiện tượng phản xạ toàn phần', level: 'Vận dụng',
+          question: 'Ánh sáng truyền từ môi trường có chiết suất $n_1$ sang không khí ($n_2 = 1,00$) có góc tới hạn $i_{th} = 30^\circ$. Tính chiết suất $n_1$ (gồm 4 kí tự, dạng số thập phân có 2 chữ số sau dấu phẩy).',
+          answer: '2,00',
+          unit: '',
+          explanation: '$n_1 = \frac{n_2}{\sin i_{th}} = \frac{1,00}{\sin 30^\circ} = \frac{1,00}{0,5} = 2,00$ (4 kí tự: 2,00).'
+        },
+
+        // ==========================================
+        // MỤC III. MỘT SỐ ỨNG DỤNG CỦA HIỆN TƯỢNG PHẢN XẠ TOÀN PHẦN
+        // (4 TN, 1 Đ/S, KHÔNG CÓ TLN)
+        // ==========================================
+        {
+          type: 'mcq', section: 'III. Một số ứng dụng của hiện tượng phản xạ toàn phần', level: 'Biết',
+          question: 'Sợi quang dẫn sáng chủ yếu nhờ hiện tượng vật lí nào?',
+          options: [
+            'Phản xạ toàn phần liên tiếp bên trong sợi quang.',
+            'Tán sắc ánh sáng trắng qua lăng kính.',
+            'Hấp thụ ánh sáng của lớp vỏ bọc ngoài.',
+            'Nhiễu xạ ánh sáng qua khe hẹp.'
+          ],
+          answer: 0, // A
+          explanation: 'Theo mục III.2 SGK, sợi quang có tính dẫn sáng nhờ hiện tượng phản xạ toàn phần lặp lại nhiều lần liên tiếp.'
+        },
+        {
+          type: 'mcq', section: 'III. Một số ứng dụng của hiện tượng phản xạ toàn phần', level: 'Biết',
+          question: 'Trong cấu tạo của sợi quang, điều kiện về chiết suất giữa lõi (chiết suất $n_1$) và lớp vỏ bao quanh (chiết suất $n_2$) là gì?',
+          options: [
+            '$n_1 < n_2$',
+            '$n_1 > n_2$',
+            '$n_1 = n_2$',
+            '$n_1 = 1$'
+          ],
+          answer: 1, // B
+          explanation: 'Sợi quang có lõi chiết suất $n_1$ được bao quanh bởi lớp vỏ có chiết suất $n_2$ nhỏ hơn $n_1$ ($n_1 > n_2$) để xảy ra phản xạ toàn phần.'
+        },
+        {
+          type: 'mcq', section: 'III. Một số ứng dụng của hiện tượng phản xạ toàn phần', level: 'Hiểu',
+          question: 'Vào ngày nắng nóng, đi trên đường nhựa ta thấy ở phía xa dường như có lớp nước phản xạ ánh sáng (ảo ảnh) là do:',
+          options: [
+            'Mặt đường nhựa chảy nước do nhiệt độ quá cao.',
+            'Ánh sáng từ mặt trời phản xạ trực tiếp lên mặt đường khô.',
+            'Các lớp không khí gần mặt đường nóng hơn nên chiết suất nhỏ hơn, tia sáng khúc xạ liên tiếp rồi bị phản xạ toàn phần hướng lên mắt.',
+            'Mắt người bị lóa nắng nên nhìn nhầm màu sắc.'
+          ],
+          answer: 2, // C
+          explanation: 'Không khí gần mặt đường nóng hơn nên chiết suất nhỏ hơn lớp trên; tia sáng đi xuống bị gãy khúc liên tiếp rồi phản xạ toàn phần hắt lên mắt tạo ảo ảnh.'
+        },
+        {
+          type: 'mcq', section: 'III. Một số ứng dụng của hiện tượng phản xạ toàn phần', level: 'Hiểu',
+          question: 'Trong thực tế, cáp quang được sử dụng rộng rãi trong những lĩnh vực nào được nêu trong SGK?',
+          options: [
+            'Sản xuất pin mặt trời và lò sưởi.',
+            'Chế tạo máy phát điện và biến áp.',
+            'Khai thác thủy điện và đo động đất.',
+            'Công nghệ thông tin (truyền dữ liệu) và y học.'
+          ],
+          answer: 3, // D
+          explanation: 'Theo mục III.2 SGK, cáp quang được ứng dụng trong công nghệ thông tin để truyền dữ liệu và trong y học.'
+        },
+        {
+          type: 'tf_group', section: 'III. Một số ứng dụng của hiện tượng phản xạ toàn phần', level: 'Hiểu',
+          question: 'Đánh giá tính đúng/sai của các phát biểu về ảo ảnh và cáp quang:',
+          items: [
+            { text: 'a) Trên đường nhựa ngày nắng nóng, nhiệt độ lớp không khí càng gần mặt đường càng cao nên chiết suất càng nhỏ.', answer: true },
+            { text: 'b) Khi đến gần vị trí thấy ảo ảnh trên đường nhựa, lớp "nước" đó vẫn hiện rõ ràng như thật.', answer: false },
+            { text: 'c) Cáp quang là bó sợi quang giúp dẫn truyền ánh sáng nhờ phản xạ toàn phần.', answer: true },
+            { text: 'd) Trong sợi quang, chiết suất của lớp vỏ lớn hơn chiết suất của lõi.', answer: false }
+          ],
+          explanation: 'a) Đúng, nhiệt độ cao làm chiết suất lớp khí gần mặt đường nhỏ hơn. b) Sai, đến gần góc tới nhỏ hơn góc tới hạn nên không còn thấy ảo ảnh (mặt đường khô ráo). c) Đúng. d) Sai, chiết suất lõi lớn hơn lớp vỏ ($n_1 > n_2$).'
+        }
+      ]
+    };
   </script>
 
   <script src="engine.js"></script>

@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 6: Phản Xạ Toàn Phần – Khoa học tự nhiên 9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --base-font-size: 17px;
+      --primary: #1B4F72;
+      --primary-dark: #0F2F46;
+      --primary-light: #EBF5FB;
+      --accent: #0E6251;
+      --accent-light: #E8F8F5;
+      --bg-page: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-color: #CBD5E1;
+      --warning-bg: #FEF9E7;
+      --warning-border: #F5B041;
+      --success-bg: #EAFAF1;
+      --success-border: #2ECC71;
+      --danger-bg: #FDEDEC;
+      --danger-border: #E74C3C;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--base-font-size);
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ==================== STICKY TOP NAVBAR ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 18px rgba(15, 47, 70, 0.28);
+      padding: 10px 20px;
+    }
+
+    .navbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      background: #F5B041;
+      color: #1B2631;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border-color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-btn-resource {
+      background: linear-gradient(135deg, #D35400 0%, #E67E22 100%);
+      border-color: #F39C12;
+      font-weight: 700;
+    }
+
+    .nav-btn-resource:hover {
+      background: linear-gradient(135deg, #E67E22 0%, #F39C12 100%);
+    }
+
+    .badge-count {
+      background: #FFFFFF;
+      color: #B9770E;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .nav-btn-mode {
+      background: var(--accent);
+      border-color: #1ABC9C;
+    }
+
+    .nav-btn-mode:hover {
+      background: #117864;
+    }
+
+    /* ==================== MAIN CONTAINER & CARDS ==================== */
+    .container {
+      max-width: 1260px;
+      margin: 26px auto 64px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .lesson-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #E2E8F0;
+      overflow: hidden;
+      transition: opacity 0.25s ease;
+    }
+
+    .lesson-card.hidden-slide {
+      display: none;
+    }
+
+    .card-header {
+      background: linear-gradient(90deg, var(--primary) 0%, #2471A3 100%);
+      color: #FFFFFF;
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-header.accent-header {
+      background: linear-gradient(90deg, var(--accent) 0%, #148F77 100%);
+    }
+
+    .card-header h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .card-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ==================== TYPOGRAPHY & CONTENT BLOCKS ==================== */
+    .sub-heading {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+
+    .board-box {
+      background: var(--primary-light);
+      border: 1px solid #AED6F1;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+
+    .board-box-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .board-list {
+      margin-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .formula-banner {
+      background: var(--warning-bg);
+      border: 2px solid var(--warning-border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .formula-item {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #7E5109;
+      background: #FFFFFF;
+      padding: 10px 22px;
+      border-radius: 10px;
+      border: 1px solid #F8C471;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+      line-height: 1.1;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 5px 2px;
+    }
+
+    .frac > span:last-child {
+      padding: 2px 5px 0;
+    }
+
+    /* ==================== TABLES ==================== */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      font-size: 0.96rem;
+    }
+
+    table.data-table th {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 13px 16px;
+    }
+
+    table.data-table td {
+      padding: 13px 16px;
+      border-top: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    /* ==================== TWO-COLUMN LAYOUTS & SVG BOXES ==================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-panel {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: inset 0 1px 0 #FFFFFF;
+    }
+
+    .sim-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+      text-align: center;
+    }
+
+    .svg-frame {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .toggle-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1.5px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(27, 79, 114, 0.25);
+    }
+
+    .pill-btn.accent-pill {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill-btn.accent-pill.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(14, 98, 81, 0.25);
+    }
+
+    /* ==================== INTERACTIVE LAB CONTROLS (MỤC I) ==================== */
+    .lab-box {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EBF2F7 100%);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 940px) {
+      .lab-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-row {
+      background: #FFFFFF;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #DCE4EC;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .control-row label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .quick-angles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .quick-angle-btn {
+      flex: 1 1 auto;
+      appearance: none;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #1E293B;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quick-angle-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .status-readout {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .stat-item {
+      background: #F8FAFC;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .stat-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stat-item strong {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .stat-banner {
+      grid-column: 1 / -1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* ==================== SGK ESSAY QUESTIONS (COLLAPSIBLE ANSWERS) ==================== */
+    .sgk-box {
+      background: #FFFFFF;
+      border: 1.5px solid #D6EAF8;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sgk-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .sgk-item {
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sgk-question {
+      font-style: italic;
+      color: #0F172A;
+      font-weight: 500;
+    }
+
+    .sgk-question strong {
+      font-style: normal;
+      color: var(--primary-dark);
+    }
+
+    .btn-answer {
+      align-self: flex-start;
+      appearance: none;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-answer:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-answer.opened {
+      background: var(--accent);
+    }
+
+    .sgk-answer {
+      display: none;
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: #0B3B32;
+      font-size: 0.96rem;
+    }
+
+    .sgk-answer.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* ==================== MULTIPLE CHOICE QUIZZES ==================== */
+    .quiz-section {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-section-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+    }
+
+    .quiz-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-q-text {
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .level-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .level-know {
+      background: #D6EAF8;
+      color: #1B4F72;
+    }
+
+    .level-understand {
+      background: #FCF3CF;
+      color: #7D6608;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      appearance: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #145A32;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #78281F;
+      font-weight: 600;
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--success-bg);
+      color: #145A32;
+      border: 1px solid #A9DFBF;
+    }
+
+    .quiz-feedback.err {
+      background: var(--danger-bg);
+      color: #78281F;
+      border: 1px solid #F5B7B1;
+    }
+
+    /* ==================== MODAL: KHO TƯ LIỆU & VIDEO ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-top {
+      background: linear-gradient(135deg, #0F2F46 0%, #1B4F72 100%);
+      color: #FFFFFF;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-top h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .modal-top p {
+      font-size: 0.8rem;
+      color: #D6EAF8;
+      margin-top: 2px;
+    }
+
+    .btn-close-modal {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-close-modal:hover {
+      background: #E74C3C;
+    }
+
+    .modal-content {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .player-stage {
+      display: none;
+      background: #0F172A;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .player-stage.active {
+      display: block;
+    }
+
+    .player-aspect {
+      position: relative;
+      width: 100%;
+      padding-top: 52%;
+      background: #000000;
+    }
+
+    .player-aspect iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .player-bar {
+      padding: 10px 16px;
+      background: #1E293B;
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .resource-box {
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .resource-box.yt-box {
+      background: #FEF5F5;
+      border: 1.5px solid #F5B7B1;
+    }
+
+    .resource-box.web-box {
+      background: #EBF5FB;
+      border: 1.5px solid #AED6F1;
+    }
+
+    .resource-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .resource-box-head h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-save {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-save.yt {
+      background: #C0392B;
+    }
+
+    .btn-save.yt:hover {
+      background: #A93226;
+    }
+
+    .btn-save.web {
+      background: var(--primary);
+    }
+
+    .btn-save.web:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-export-html {
+      appearance: none;
+      border: 1.5px solid #1ABC9C;
+      background: linear-gradient(135deg, #0E6251 0%, #148F77 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(14, 98, 81, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-export-html:hover {
+      background: linear-gradient(135deg, #117864 0%, #17A589 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-reset-default {
+      appearance: none;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset-default:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .portable-toolbar {
+      background: #EAFAF1;
+      border: 1.5px solid #A9DFBF;
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .portable-info {
+      font-size: 0.86rem;
+      color: #0B3B32;
+      max-width: 540px;
+      line-height: 1.45;
+    }
+
+    .resource-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .resource-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .res-item {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .res-thumb {
+      width: 96px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #0F172A;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .res-info {
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .res-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0F172A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .res-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .res-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini {
+      appearance: none;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-mini.play {
+      background: #C0392B;
+      color: #FFFFFF;
+    }
+
+    .btn-mini.open-web {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-mini.ext {
+      background: #E2E8F0;
+      color: #1E293B;
+    }
+
+    .btn-mini.del {
+      background: #FDEDEC;
+      color: #C0392B;
+    }
+
+    .form-notice {
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .form-notice.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseDash {
+      to { stroke-dashoffset: -40; }
+    }
+
+    .fiber-pulse {
+      stroke-dasharray: 14 6;
+      animation: pulseDash 1s linear infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-badge">KHTN 9 • KNTT</span>
+        <span>Bài 6: Phản Xạ Toàn Phần</span>
+      </div>
+
+      <nav class="nav-group" aria-label="Điều hướng bài giảng">
+        <button type="button" class="nav-btn active" id="btn-nav-all" onclick="selectSection('all')">Tất cả</button>
+        <button type="button" class="nav-btn" id="btn-nav-intro" onclick="selectSection('sec-intro')">Khởi động</button>
+        <button type="button" class="nav-btn" id="btn-nav-m1" onclick="selectSection('sec-m1')">Mục I</button>
+        <button type="button" class="nav-btn" id="btn-nav-m2" onclick="selectSection('sec-m2')">Mục II</button>
+        <button type="button" class="nav-btn" id="btn-nav-m3" onclick="selectSection('sec-m3')">Mục III</button>
+
+        <button type="button" class="nav-btn nav-btn-resource" onclick="openResourceModal()">
+          <span>📂 Tư liệu &amp; Video</span>
+          <span class="badge-count" id="nav-total-count">7</span>
+        </button>
+
+        <button type="button" class="nav-btn nav-btn-mode" id="btn-slide-mode" onclick="togglePresentationMode()">
+          Chế độ: Xem tất cả
+        </button>
+
+        <button type="button" class="nav-btn" id="btn-all-answers" onclick="toggleAllAnswers()">
+          Mở hết đáp án
+        </button>
+
+        <button type="button" class="nav-btn" onclick="changeFontSize(1)" title="Phóng to chữ">A+</button>
+        <button type="button" class="nav-btn" onclick="changeFontSize(-1)" title="Thu nhỏ chữ">A-</button>
+        <button type="button" class="nav-btn" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN LESSON CONTENT ==================== -->
+  <main class="container">
+
+    <!-- THẺ MỤC TIÊU & HOẠT ĐỘNG KHỞI ĐỘNG -->
+    <section class="lesson-card" id="sec-intro">
+      <div class="card-header accent-header">
+        <h2>MỤC TIÊU BÀI HỌC &amp; HOẠT ĐỘNG KHỞI ĐỘNG (Trang 30 SGK)</h2>
+      </div>
+      <div class="card-body">
+        <div class="board-box">
+          <div class="board-box-title">🎯 Yêu cầu cần đạt</div>
+          <ul class="board-list">
+            <li>Thực hiện thí nghiệm để rút ra được điều kiện xảy ra phản xạ toàn phần và xác định được góc tới hạn.</li>
+            <li>Vận dụng kiến thức về phản xạ toàn phần để giải thích một số hiện tượng đơn giản thường gặp trong thực tế.</li>
+          </ul>
+        </div>
+
+        <div class="grid-2">
+          <div class="sgk-box">
+            <div class="sgk-header">💡 Tình huống mở đầu (Trang 30 SGK)</div>
+            <div class="sgk-item">
+              <p class="sgk-question">
+                <strong>Đề bài SGK:</strong> “Xét sự truyền sáng từ bản bán trụ thuỷ tinh ra không khí, khi góc tới bằng 41°, ta quan sát được đồng thời tia phản xạ và tia khúc xạ với góc khúc xạ gần bằng 90° như hình bên. Theo em, khi góc tới tiếp tục tăng lên tới giá trị 60° thì tia sáng sẽ truyền như thế nào?”
+              </p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Hướng dẫn trả lời:</strong> Khi góc tới bằng 41°, tia khúc xạ đã lệch sát mặt phân cách (góc khúc xạ r ≈ 90°). Khi tiếp tục tăng góc tới lên tới 60°, tia sáng <strong>không còn khúc xạ ra không khí nữa</strong> (không có tia khúc xạ) mà <strong>toàn bộ chùm tia sáng bị phản xạ trở lại</strong> vào bản bán trụ thuỷ tinh tại mặt phân cách.
+              </div>
+            </div>
+          </div>
+
+          <!-- Hình SVG chi tiết tình huống mở đầu -->
+          <div class="sim-panel">
+            <div class="sim-title">Hình minh họa: Chiếu sáng từ bản bán trụ thuỷ tinh ra không khí</div>
+            <div class="svg-frame">
+              <svg id="svg-intro" viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="glassGradIntro" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#D6EAF8" stop-opacity="0.92"></stop>
+                    <stop offset="100%" stop-color="#85C1E9" stop-opacity="0.78"></stop>
+                  </linearGradient>
+                  <filter id="laserGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur>
+                    <feMerge>
+                      <feMergeNode in="blur"></feMergeNode>
+                      <feMergeNode in="SourceGraphic"></feMergeNode>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Nền bảng thí nghiệm -->
+                <rect x="0" y="0" width="480" height="320" fill="#F8FAFC"></rect>
+                <!-- Vùng không khí phía trên -->
+                <rect x="14" y="12" width="452" height="148" rx="10" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                <!-- Vùng thuỷ tinh phía dưới -->
+                <rect x="14" y="160" width="452" height="148" rx="10" fill="#EBF5FB" stroke="#D6EAF8"></rect>
+
+                <!-- Vòng tròn chia độ có vạch chia 10 độ -->
+                <circle cx="240" cy="160" r="122" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"></circle>
+                <circle cx="240" cy="160" r="112" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"></circle>
+                <g id="intro-ticks"><line x1="350.0" y1="160.0" x2="362.0" y2="160.0" stroke="#475569" stroke-width="1.3"></line><line x1="352.3" y1="179.8" x2="360.1" y2="181.2" stroke="#94A3B8" stroke-width="0.9"></line><line x1="347.1" y1="199.0" x2="354.6" y2="201.7" stroke="#94A3B8" stroke-width="0.9"></line><line x1="335.3" y1="215.0" x2="345.7" y2="221.0" stroke="#475569" stroke-width="1.3"></line><line x1="327.3" y1="233.3" x2="333.5" y2="238.4" stroke="#94A3B8" stroke-width="0.9"></line><line x1="313.3" y1="247.3" x2="318.4" y2="253.5" stroke="#94A3B8" stroke-width="0.9"></line><line x1="295.0" y1="255.3" x2="301.0" y2="265.7" stroke="#475569" stroke-width="1.3"></line><line x1="279.0" y1="267.1" x2="281.7" y2="274.6" stroke="#94A3B8" stroke-width="0.9"></line><line x1="259.8" y1="272.3" x2="261.2" y2="280.1" stroke="#94A3B8" stroke-width="0.9"></line><line x1="240.0" y1="270.0" x2="240.0" y2="282.0" stroke="#475569" stroke-width="1.3"></line><line x1="220.2" y1="272.3" x2="218.8" y2="280.1" stroke="#94A3B8" stroke-width="0.9"></line><line x1="201.0" y1="267.1" x2="198.3" y2="274.6" stroke="#94A3B8" stroke-width="0.9"></line><line x1="185.0" y1="255.3" x2="179.0" y2="265.7" stroke="#475569" stroke-width="1.3"></line><line x1="166.7" y1="247.3" x2="161.6" y2="253.5" stroke="#94A3B8" stroke-width="0.9"></line><line x1="152.7" y1="233.3" x2="146.5" y2="238.4" stroke="#94A3B8" stroke-width="0.9"></line><line x1="144.7" y1="215.0" x2="134.3" y2="221.0" stroke="#475569" stroke-width="1.3"></line><line x1="132.9" y1="199.0" x2="125.4" y2="201.7" stroke="#94A3B8" stroke-width="0.9"></line><line x1="127.7" y1="179.8" x2="119.9" y2="181.2" stroke="#94A3B8" stroke-width="0.9"></line><line x1="130.0" y1="160.0" x2="118.0" y2="160.0" stroke="#475569" stroke-width="1.3"></line><line x1="127.7" y1="140.2" x2="119.9" y2="138.8" stroke="#94A3B8" stroke-width="0.9"></line><line x1="132.9" y1="121.0" x2="125.4" y2="118.3" stroke="#94A3B8" stroke-width="0.9"></line><line x1="144.7" y1="105.0" x2="134.3" y2="99.0" stroke="#475569" stroke-width="1.3"></line><line x1="152.7" y1="86.7" x2="146.5" y2="81.6" stroke="#94A3B8" stroke-width="0.9"></line><line x1="166.7" y1="72.7" x2="161.6" y2="66.5" stroke="#94A3B8" stroke-width="0.9"></line><line x1="185.0" y1="64.7" x2="179.0" y2="54.3" stroke="#475569" stroke-width="1.3"></line><line x1="201.0" y1="52.9" x2="198.3" y2="45.4" stroke="#94A3B8" stroke-width="0.9"></line><line x1="220.2" y1="47.7" x2="218.8" y2="39.9" stroke="#94A3B8" stroke-width="0.9"></line><line x1="240.0" y1="50.0" x2="240.0" y2="38.0" stroke="#475569" stroke-width="1.3"></line><line x1="259.8" y1="47.7" x2="261.2" y2="39.9" stroke="#94A3B8" stroke-width="0.9"></line><line x1="279.0" y1="52.9" x2="281.7" y2="45.4" stroke="#94A3B8" stroke-width="0.9"></line><line x1="295.0" y1="64.7" x2="301.0" y2="54.3" stroke="#475569" stroke-width="1.3"></line><line x1="313.3" y1="72.7" x2="318.4" y2="66.5" stroke="#94A3B8" stroke-width="0.9"></line><line x1="327.3" y1="86.7" x2="333.5" y2="81.6" stroke="#94A3B8" stroke-width="0.9"></line><line x1="335.3" y1="105.0" x2="345.7" y2="99.0" stroke="#475569" stroke-width="1.3"></line><line x1="347.1" y1="121.0" x2="354.6" y2="118.3" stroke="#94A3B8" stroke-width="0.9"></line><line x1="352.3" y1="140.2" x2="360.1" y2="138.8" stroke="#94A3B8" stroke-width="0.9"></line></g>
+
+                <!-- Bản bán trụ thuỷ tinh (nửa dưới) -->
+                <path d="M 130 160 A 110 110 0 0 0 350 160 Z" fill="url(#glassGradIntro)" stroke="#1B4F72" stroke-width="2.2"></path>
+
+                <!-- Mặt phân cách & Pháp tuyến -->
+                <line x1="30" y1="160" x2="450" y2="160" stroke="#0F172A" stroke-width="2"></line>
+                <line x1="240" y1="24" x2="240" y2="296" stroke="#475569" stroke-width="1.4" stroke-dasharray="6 4"></line>
+                <text x="246" y="34" font-size="12" font-weight="800" fill="#334155">N</text>
+                <text x="246" y="294" font-size="12" font-weight="800" fill="#334155">N'</text>
+                <text x="225" y="152" font-size="12" font-weight="800" fill="#0F172A">I</text>
+
+                <!-- Nhãn môi trường -->
+                <text x="24" y="34" font-size="12.5" font-weight="800" fill="#475569">Không khí (n₂ = 1)</text>
+                <text x="24" y="295" font-size="12.5" font-weight="800" fill="#1B4F72">Bản bán trụ thuỷ tinh (n₁ = 1,5)</text>
+
+                <!-- Đèn chiếu tia laser -->
+                <g id="intro-lamp" transform="translate(151.4, 261.9) rotate(-49)">
+                  <rect x="-18" y="-9" width="26" height="18" rx="4" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"></rect>
+                  <rect x="8" y="-5" width="6" height="10" rx="1" fill="#F59E0B"></rect>
+                </g>
+
+                <!-- Các tia sáng -->
+                <line id="intro-inc" x1="151.4" y1="261.9" x2="240" y2="160" stroke="#E74C3C" stroke-width="3.6" filter="url(#laserGlow)"></line>
+                <line id="intro-ref" x1="240" y1="160" x2="328.6" y2="261.9" stroke="#E74C3C" stroke-width="2.4" stroke-opacity="0.7" filter="url(#laserGlow)"></line>
+                <line id="intro-rec" x1="240" y1="160" x2="375" y2="155" stroke="#F39C12" stroke-width="2.8" stroke-opacity="0.85" filter="url(#laserGlow)" style="display: block;"></line>
+
+                <!-- Điểm tới I -->
+                <circle cx="240" cy="160" r="4" fill="#C0392B"></circle>
+
+                <!-- Nhãn trạng thái -->
+                <rect x="256" y="42" width="202" height="44" rx="8" fill="#FEF9E7" stroke="#F5B041"></rect>
+                <text id="intro-label-i" x="266" y="60" font-size="12.5" font-weight="800" fill="#C0392B">Góc tới i = 41°</text>
+                <text id="intro-label-state" x="266" y="77" font-size="11.5" font-weight="700" fill="#7E5109">Tia khúc xạ sát mặt phân cách (r ≈ 90°)</text>
+              </svg>
+            </div>
+            <div class="toggle-btn-group">
+              <button type="button" class="pill-btn active" id="btn-intro-41" onclick="setIntroAngle(41)">Trường hợp i = 41°</button>
+              <button type="button" class="pill-btn" id="btn-intro-60" onclick="setIntroAngle(60)">Trường hợp i = 60°</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC I ==================== -->
+    <section class="lesson-card" id="sec-m1">
+      <div class="card-header">
+        <h2>I. SỰ TRUYỀN ÁNH SÁNG TỪ MÔI TRƯỜNG CHIẾT SUẤT LỚN VÀO MÔI TRƯỜNG CHIẾT SUẤT NHỎ HƠN</h2>
+      </div>
+      <div class="card-body">
+        <div class="board-box">
+          <div class="board-box-title">📝 Nội dung ghi bảng</div>
+          <ul class="board-list">
+            <li><strong>Thí nghiệm (Hình 6.1):</strong> Chiếu chùm sáng hẹp từ bản bán trụ bằng thuỷ tinh (chiết suất n₁) ra không khí (chiết suất n₂ &lt; n₁), tăng dần góc tới i và quan sát chùm tia khúc xạ, chùm tia phản xạ.</li>
+            <li><strong>Kết quả quan sát (Bảng 6.1):</strong></li>
+          </ul>
+          <div class="table-wrap" style="margin-top: 12px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Góc tới i</th>
+                  <th style="width: 40%;">Tia khúc xạ</th>
+                  <th style="width: 36%;">Tia phản xạ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>i nhỏ (i &lt; i<sub>th</sub>)</strong></td>
+                  <td>Lệch xa pháp tuyến (r &gt; i). Độ sáng giảm dần khi tăng i.</td>
+                  <td>Độ sáng tăng dần khi tăng i.</td>
+                </tr>
+                <tr>
+                  <td><strong>i = i<sub>th</sub> (góc tới hạn)</strong></td>
+                  <td>Bắt đầu không nhìn thấy (tia khúc xạ đi sát mặt phân cách, r ≈ 90°).</td>
+                  <td>Rất sáng.</td>
+                </tr>
+                <tr>
+                  <td><strong>i &gt; i<sub>th</sub></strong></td>
+                  <td>Không còn nhìn thấy (không có tia khúc xạ).</td>
+                  <td>Rất sáng (toàn bộ tia tới bị phản xạ).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- MÔ PHỎNG THÍ NGHIỆM HÌNH 6.1 TƯƠNG TÁC -->
+        <div class="lab-box">
+          <div class="svg-frame">
+            <svg id="svg-lab" viewBox="0 0 520 350" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="glassGradLab" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D6EAF8" stop-opacity="0.92"></stop>
+                  <stop offset="100%" stop-color="#85C1E9" stop-opacity="0.78"></stop>
+                </linearGradient>
+                <filter id="labGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur>
+                  <feMerge>
+                    <feMergeNode in="blur"></feMergeNode>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <rect x="0" y="0" width="520" height="175" fill="#F8FAFC"></rect>
+              <rect x="0" y="175" width="520" height="175" fill="#EBF5FB"></rect>
+
+              <text x="16" y="26" font-size="13" font-weight="800" fill="#475569">Môi trường 2: Không khí (n₂ = 1,00)</text>
+              <text id="lab-env1-text" x="16" y="334" font-size="13" font-weight="800" fill="#1B4F72">Môi trường 1: Thuỷ tinh (n₁ = 1,50)</text>
+
+              <!-- Vòng tròn chia độ có vạch chia 10 độ -->
+              <circle cx="260" cy="175" r="134" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"></circle>
+              <circle cx="260" cy="175" r="122" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"></circle>
+              <g id="lab-ticks"><line x1="381.0" y1="175.0" x2="394.0" y2="175.0" stroke="#475569" stroke-width="1.3"></line><line x1="383.1" y1="196.7" x2="392.0" y2="198.3" stroke="#94A3B8" stroke-width="0.9"></line><line x1="377.5" y1="217.8" x2="385.9" y2="220.8" stroke="#94A3B8" stroke-width="0.9"></line><line x1="364.8" y1="235.5" x2="376.0" y2="242.0" stroke="#475569" stroke-width="1.3"></line><line x1="355.8" y1="255.3" x2="362.6" y2="261.1" stroke="#94A3B8" stroke-width="0.9"></line><line x1="340.3" y1="270.8" x2="346.1" y2="277.6" stroke="#94A3B8" stroke-width="0.9"></line><line x1="320.5" y1="279.8" x2="327.0" y2="291.0" stroke="#475569" stroke-width="1.3"></line><line x1="302.8" y1="292.5" x2="305.8" y2="300.9" stroke="#94A3B8" stroke-width="0.9"></line><line x1="281.7" y1="298.1" x2="283.3" y2="307.0" stroke="#94A3B8" stroke-width="0.9"></line><line x1="260.0" y1="296.0" x2="260.0" y2="309.0" stroke="#475569" stroke-width="1.3"></line><line x1="238.3" y1="298.1" x2="236.7" y2="307.0" stroke="#94A3B8" stroke-width="0.9"></line><line x1="217.2" y1="292.5" x2="214.2" y2="300.9" stroke="#94A3B8" stroke-width="0.9"></line><line x1="199.5" y1="279.8" x2="193.0" y2="291.0" stroke="#475569" stroke-width="1.3"></line><line x1="179.7" y1="270.8" x2="173.9" y2="277.6" stroke="#94A3B8" stroke-width="0.9"></line><line x1="164.2" y1="255.3" x2="157.4" y2="261.1" stroke="#94A3B8" stroke-width="0.9"></line><line x1="155.2" y1="235.5" x2="144.0" y2="242.0" stroke="#475569" stroke-width="1.3"></line><line x1="142.5" y1="217.8" x2="134.1" y2="220.8" stroke="#94A3B8" stroke-width="0.9"></line><line x1="136.9" y1="196.7" x2="128.0" y2="198.3" stroke="#94A3B8" stroke-width="0.9"></line><line x1="139.0" y1="175.0" x2="126.0" y2="175.0" stroke="#475569" stroke-width="1.3"></line><line x1="136.9" y1="153.3" x2="128.0" y2="151.7" stroke="#94A3B8" stroke-width="0.9"></line><line x1="142.5" y1="132.2" x2="134.1" y2="129.2" stroke="#94A3B8" stroke-width="0.9"></line><line x1="155.2" y1="114.5" x2="144.0" y2="108.0" stroke="#475569" stroke-width="1.3"></line><line x1="164.2" y1="94.7" x2="157.4" y2="88.9" stroke="#94A3B8" stroke-width="0.9"></line><line x1="179.7" y1="79.2" x2="173.9" y2="72.4" stroke="#94A3B8" stroke-width="0.9"></line><line x1="199.5" y1="70.2" x2="193.0" y2="59.0" stroke="#475569" stroke-width="1.3"></line><line x1="217.2" y1="57.5" x2="214.2" y2="49.1" stroke="#94A3B8" stroke-width="0.9"></line><line x1="238.3" y1="51.9" x2="236.7" y2="43.0" stroke="#94A3B8" stroke-width="0.9"></line><line x1="260.0" y1="54.0" x2="260.0" y2="41.0" stroke="#475569" stroke-width="1.3"></line><line x1="281.7" y1="51.9" x2="283.3" y2="43.0" stroke="#94A3B8" stroke-width="0.9"></line><line x1="302.8" y1="57.5" x2="305.8" y2="49.1" stroke="#94A3B8" stroke-width="0.9"></line><line x1="320.5" y1="70.2" x2="327.0" y2="59.0" stroke="#475569" stroke-width="1.3"></line><line x1="340.3" y1="79.2" x2="346.1" y2="72.4" stroke="#94A3B8" stroke-width="0.9"></line><line x1="355.8" y1="94.7" x2="362.6" y2="88.9" stroke="#94A3B8" stroke-width="0.9"></line><line x1="364.8" y1="114.5" x2="376.0" y2="108.0" stroke="#475569" stroke-width="1.3"></line><line x1="377.5" y1="132.2" x2="385.9" y2="129.2" stroke="#94A3B8" stroke-width="0.9"></line><line x1="383.1" y1="153.3" x2="392.0" y2="151.7" stroke="#94A3B8" stroke-width="0.9"></line></g>
+
+              <!-- Bản bán trụ -->
+              <path d="M 140 175 A 120 120 0 0 0 380 175 Z" fill="url(#glassGradLab)" stroke="#1B4F72" stroke-width="2.2"></path>
+
+              <!-- Mặt phân cách & Pháp tuyến -->
+              <line x1="28" y1="175" x2="492" y2="175" stroke="#0F172A" stroke-width="2"></line>
+              <line x1="260" y1="24" x2="260" y2="326" stroke="#475569" stroke-width="1.4" stroke-dasharray="6 4"></line>
+              <text x="266" y="36" font-size="12" font-weight="800" fill="#334155">N</text>
+              <text x="266" y="322" font-size="12" font-weight="800" fill="#334155">N'</text>
+
+              <!-- Cung góc i và góc r -->
+              <path id="lab-arc-i" d="M 260 209 A 34 34 0 0 1 245.6 205.8" fill="none" stroke="#C0392B" stroke-width="2"></path>
+              <path id="lab-arc-r" d="M 260 141 A 34 34 0 0 1 281.6 148.7" fill="none" stroke="#D35400" stroke-width="2"></path>
+
+              <!-- Đèn chiếu laser di chuyển theo góc i -->
+              <g id="lab-lamp" transform="translate(197.5, 309.1) rotate(-65)">
+                <rect x="-20" y="-10" width="28" height="20" rx="4" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"></rect>
+                <rect x="8" y="-5" width="7" height="10" rx="1" fill="#F59E0B"></rect>
+              </g>
+
+              <!-- Tia tới, tia phản xạ, tia khúc xạ -->
+              <line id="lab-inc-ray" x1="197.5" y1="309.1" x2="260" y2="175" stroke="#E74C3C" stroke-width="4" filter="url(#labGlow)"></line>
+              <line id="lab-ref-ray" x1="260" y1="175" x2="322.5" y2="309.1" stroke="#E74C3C" stroke-width="3.0" stroke-opacity="0.70" filter="url(#labGlow)"></line>
+              <line id="lab-rec-ray" x1="260" y1="175" x2="353.8" y2="60.5" stroke="#F39C12" stroke-width="2.7" stroke-opacity="0.53" filter="url(#labGlow)" style="display: block;"></line>
+
+              <circle cx="260" cy="175" r="4.5" fill="#C0392B"></circle>
+
+              <!-- Nhãn góc i và r -->
+              <text id="lab-text-i" x="200" y="232" font-size="13" font-weight="800" fill="#C0392B">i = 25°</text>
+              <text id="lab-text-r" x="295" y="115" font-size="13" font-weight="800" fill="#D35400" style="display: block;">r = 39,3°</text>
+            </svg>
+          </div>
+
+          <div class="lab-controls">
+            <div style="font-weight: 800; color: var(--primary-dark); font-size: 1.02rem;">
+              🔬 Mô phỏng Thí nghiệm Hình 6.1 (SGK Trang 30)
+            </div>
+
+            <div class="control-row">
+              <label for="lab-medium">Chọn môi trường tới (n₁ &gt; n₂):</label>
+              <select id="lab-medium" class="text-input" onchange="updateLabSimulation()">
+                <option value="1.5">Bản bán trụ Thuỷ tinh (n₁ = 1,50) → Không khí (n₂ = 1)</option>
+                <option value="1.3333">Nước (n₁ = 4/3 ≈ 1,33) → Không khí (n₂ = 1)</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <label for="lab-angle">
+                <span>Điều chỉnh góc tới i:</span>
+                <strong id="lab-angle-val" style="color: #C0392B; font-size: 1.08rem;">25°</strong>
+              </label>
+              <input type="range" id="lab-angle" min="0" max="80" step="0.5" value="30" oninput="updateLabSimulation()">
+              <div class="quick-angles">
+                <button type="button" class="quick-angle-btn" onclick="setLabAngle(0)">0° (Thẳng)</button>
+                <button type="button" class="quick-angle-btn" onclick="setLabAngle(25)">25° (Nhỏ)</button>
+                <button type="button" class="quick-angle-btn" onclick="setLabCritical()">i_th (Tới hạn)</button>
+                <button type="button" class="quick-angle-btn" onclick="setLabAngle(60)">60° (PXTP)</button>
+              </div>
+            </div>
+
+            <div class="status-readout">
+              <div class="stat-item">
+                <span>Góc tới hạn i<sub>th</sub></span>
+                <strong id="lab-ith-val">41,8°</strong>
+              </div>
+              <div class="stat-item">
+                <span>Góc khúc xạ r</span>
+                <strong id="lab-r-val">39,3°</strong>
+              </div>
+              <div class="stat-banner" id="lab-status-banner" style="background: rgb(235, 245, 251); color: rgb(27, 79, 114);">Khúc xạ &amp; phản xạ đồng thời (r &gt; i). Tăng i thì tia khúc xạ mờ dần.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU HỎI SGK MỤC I -->
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục I (Trang 31)</div>
+
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 1:</strong> “Góc khúc xạ lớn hơn hay nhỏ hơn góc tới?”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong> Góc khúc xạ <strong>lớn hơn</strong> góc tới (r &gt; i) vì ánh sáng truyền từ môi trường có chiết suất lớn (thuỷ tinh) sang môi trường có chiết suất nhỏ hơn (không khí), tia khúc xạ lệch xa pháp tuyến hơn so với tia tới.
+            </div>
+          </div>
+
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 2:</strong> “Khi nào sẽ xảy ra hiện tượng chỉ có tia phản xạ?”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong> Khi góc tới i tăng đến một giá trị xác định (i ≥ i<sub>th</sub>, ứng với góc khúc xạ đạt giá trị giới hạn r = 90°), tia khúc xạ biến mất hoàn toàn và <strong>chỉ còn tia phản xạ</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU HỎI CỦNG CỐ MỤC I -->
+        <div class="quiz-section">
+          <div class="quiz-section-title">
+            <span>✅ Củng cố Mục I – Trắc nghiệm nhanh (Biết &amp; Hiểu)</span>
+          </div>
+
+          <div class="quiz-card" data-correct="C" data-explain="Khi góc tới nhỏ, tại mặt phân cách giữa hai môi trường trong suốt xảy ra đồng thời hiện tượng phản xạ và khúc xạ ánh sáng.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-know">BIẾT</span>
+              Câu 1: Khi chiếu chùm tia sáng từ bản bán trụ thuỷ tinh ra không khí với góc tới nhỏ, ta quan sát thấy hiện tượng gì tại mặt phân cách?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Chỉ có tia khúc xạ.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Chỉ có tia phản xạ.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Có cả tia khúc xạ và tia phản xạ.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Tia sáng truyền thẳng không đổi hướng.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card" data-correct="B" data-explain="Khi tăng góc tới i (chưa đạt góc tới hạn), năng lượng ánh sáng chuyển dần sang tia phản xạ nên tia khúc xạ mờ dần, còn tia phản xạ sáng dần lên.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-understand">HIỂU</span>
+              Câu 2: Trong thí nghiệm chiếu tia sáng từ thuỷ tinh ra không khí, nếu tăng dần góc tới i (khi chưa đạt góc tới hạn) thì độ sáng của tia khúc xạ và tia phản xạ thay đổi như thế nào?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Tia khúc xạ sáng dần, tia phản xạ mờ dần.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Tia khúc xạ mờ dần, tia phản xạ sáng dần.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Cả hai tia đều sáng dần lên.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Cả hai tia đều mờ dần đi.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC II ==================== -->
+    <section class="lesson-card" id="sec-m2">
+      <div class="card-header">
+        <h2>II. HIỆN TƯỢNG PHẢN XẠ TOÀN PHẦN</h2>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3 class="sub-heading">1. Định nghĩa</h3>
+          <div class="board-box">
+            <p><strong>Phản xạ toàn phần</strong> là hiện tượng phản xạ toàn bộ tia tới, xảy ra ở mặt phân cách giữa hai môi trường trong suốt.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="sub-heading">2. Góc tới hạn phản xạ toàn phần</h3>
+          <div class="board-box">
+            <ul class="board-list">
+              <li>Khi có tia khúc xạ, theo định luật khúc xạ ánh sáng: <strong>n₁ sin i = n₂ sin r</strong> ⇒ <strong>sin r = (n₁ / n₂) sin i</strong>.</li>
+              <li>Nếu <strong>n₁ &gt; n₂</strong> thì <strong>sin r &gt; sin i</strong>, do đó <strong>r &gt; i</strong> (tia khúc xạ lệch xa pháp tuyến hơn tia tới).</li>
+              <li>Khi tăng góc tới i thì góc khúc xạ r tăng. Khi <strong>r = 90°</strong> thì i đạt giá trị <strong>góc tới hạn phản xạ toàn phần i<sub>th</sub></strong>: <strong>n₁ sin i<sub>th</sub> = n₂ sin 90°</strong>.</li>
+            </ul>
+            <div class="formula-banner">
+              <div class="formula-item">
+                sin i<sub>th</sub> =
+                <span class="frac"><span>n₂</span><span>n₁</span></span>
+              </div>
+              <div style="font-size: 0.94rem; color: #5D4037; max-width: 520px;">
+                Trong đó: <strong>n₁</strong> là chiết suất môi trường chứa tia tới; <strong>n₂</strong> là chiết suất môi trường chứa tia khúc xạ (với điều kiện <strong>n₁ &gt; n₂</strong>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU HỎI SGK MỤC II.2 -->
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục II.2 (Trang 31)</div>
+
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 1:</strong> “Tính góc tới hạn phản xạ toàn phần trong trường hợp tia sáng chiếu từ bản bán trụ thuỷ tinh (chiết suất n₁ = 1,5) ra không khí (chiết suất n₂ = 1).”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Hướng dẫn giải:</strong><br>
+              Áp dụng công thức tính góc tới hạn phản xạ toàn phần:<br>
+              sin i<sub>th</sub> = n₂ / n₁ = 1 / 1,5 = 2 / 3 ≈ 0,667 ⇒ <strong>i<sub>th</sub> ≈ 41,8°</strong>.
+            </div>
+          </div>
+
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 2:</strong> “Sử dụng dụng cụ thí nghiệm ở Hình 6.1 xác định giá trị i<sub>th</sub>, so sánh kết quả với câu 1 và rút ra nhận xét.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Hướng dẫn giải:</strong><br>
+              • <strong>Thực hành:</strong> Đặt bản bán trụ thuỷ tinh đúng tâm vòng tròn chia độ, chiếu chùm tia sáng hẹp từ mặt cong qua tâm tới mặt phẳng phân cách với không khí, tăng dần góc tới i cho đến khi tia khúc xạ vừa biến mất (đi sát mặt phân cách), đọc giá trị góc tới trên thước đo được khoảng <strong>41° – 42°</strong>.<br>
+              • <strong>So sánh &amp; nhận xét:</strong> Giá trị đo được từ thí nghiệm xấp xỉ với kết quả tính toán lý thuyết (41,8°). Sự sai lệch nhỏ chủ yếu do sai số dụng cụ, độ chính xác khi đọc vạch chia độ và chiết suất thực tế của mẫu thuỷ tinh.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="sub-heading">3. Điều kiện để có phản xạ toàn phần</h3>
+          <div class="board-box">
+            <ul class="board-list">
+              <li><strong>Điều kiện 1:</strong> Ánh sáng truyền từ môi trường có chiết suất n₁ tới môi trường có chiết suất n₂ với <strong>n₁ &gt; n₂</strong>.</li>
+              <li><strong>Điều kiện 2:</strong> Góc tới lớn hơn hoặc bằng góc tới hạn: <strong>i ≥ i<sub>th</sub></strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CÂU HỎI SGK MỤC II.3 -->
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục II.3 (Trang 31)</div>
+
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu hỏi:</strong> “Chiếu một tia sáng từ nước tới mặt phân cách giữa nước và không khí. Biết chiết suất của nước và không khí lần lượt là n₁ = 4/3, n₂ = 1.<br>
+              a) Tính góc khúc xạ trong trường hợp góc tới bằng 30°.<br>
+              b) Khi góc tới bằng 60° thì có tia khúc xạ không? Tại sao?”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Hướng dẫn giải:</strong><br>
+              Góc tới hạn của cặp môi trường nước – không khí là:<br>
+              sin i<sub>th</sub> = n₂ / n₁ = 1 / (4/3) = 3 / 4 = 0,75 ⇒ <strong>i<sub>th</sub> ≈ 48,6°</strong>.<br><br>
+              <strong>a) Khi góc tới i = 30°:</strong> Vì i = 30° &lt; i<sub>th</sub> ≈ 48,6° nên có tia khúc xạ.<br>
+              Áp dụng định luật khúc xạ ánh sáng: n₁ sin i = n₂ sin r ⇒ (4/3) · sin 30° = 1 · sin r<br>
+              ⇒ sin r = (4/3) · 0,5 = 2/3 ≈ 0,667 ⇒ <strong>r ≈ 41,8°</strong>.<br><br>
+              <strong>b) Khi góc tới i = 60°:</strong> <strong>Không có tia khúc xạ.</strong> Vì ánh sáng truyền từ môi trường chiết suất lớn sang môi trường chiết suất nhỏ hơn (n₁ = 4/3 &gt; n₂ = 1) và góc tới i = 60° &gt; i<sub>th</sub> ≈ 48,6° nên xảy ra hiện tượng phản xạ toàn phần: toàn bộ tia sáng bị phản xạ trở lại nước.
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU HỎI CỦNG CỐ MỤC II -->
+        <div class="quiz-section">
+          <div class="quiz-section-title">
+            <span>✅ Củng cố Mục II – Trắc nghiệm nhanh (Biết &amp; Hiểu)</span>
+          </div>
+
+          <div class="quiz-card" data-correct="B" data-explain="Để có phản xạ toàn phần cần đồng thời hai điều kiện: ánh sáng truyền từ môi trường chiết suất lớn sang môi trường chiết suất nhỏ hơn (n₁ &gt; n₂) và góc tới i ≥ i_th.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-know">BIẾT</span>
+              Câu 1: Điều kiện nào sau đây là đầy đủ để xảy ra hiện tượng phản xạ toàn phần tại mặt phân cách giữa hai môi trường trong suốt có chiết suất n₁ và n₂?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. n₁ &lt; n₂ và i ≥ i<sub>th</sub>.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. n₁ &gt; n₂ và i ≥ i<sub>th</sub>.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. n₁ &gt; n₂ và i &lt; i<sub>th</sub>.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. n₁ &lt; n₂ và i &lt; i<sub>th</sub>.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card" data-correct="C" data-explain="Góc tới hạn của cặp môi trường thuỷ tinh (n₁ = 1,5) – không khí (n₂ = 1) là i_th ≈ 41,8°. Vì góc tới i = 45° &gt; 41,8° nên xảy ra phản xạ toàn phần: toàn bộ tia sáng bị phản xạ trở lại thuỷ tinh.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-understand">HIỂU</span>
+              Câu 2: Một tia sáng truyền từ thuỷ tinh (chiết suất n = 1,5) ra không khí (n = 1) với góc tới i = 45°. Hiện tượng gì sẽ xảy ra tại mặt phân cách?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Chỉ có tia khúc xạ với góc khúc xạ 45°.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Có cả tia khúc xạ và tia phản xạ.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Toàn bộ tia sáng bị phản xạ trở lại thuỷ tinh.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Tia sáng đi là là sát mặt phân cách.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card" data-correct="D" data-explain="Chiết suất của nước (4/3 ≈ 1,33) nhỏ hơn chiết suất của thuỷ tinh (1,5) nên vi phạm điều kiện n₁ &gt; n₂, do đó không bao giờ xảy ra phản xạ toàn phần.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-understand">HIỂU</span>
+              Câu 3: Khi ánh sáng truyền từ nước (chiết suất 4/3) sang thuỷ tinh (chiết suất 1,5), có thể xảy ra hiện tượng phản xạ toàn phần không? Tại sao?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Có thể, nếu góc tới lớn hơn 48,6°.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Có thể, nếu góc tới lớn hơn 62,7°.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Không thể, vì góc tới luôn nhỏ hơn góc tới hạn.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Không thể, vì ánh sáng truyền từ môi trường chiết suất nhỏ sang lớn.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC III ==================== -->
+    <section class="lesson-card" id="sec-m3">
+      <div class="card-header">
+        <h2>III. MỘT SỐ ỨNG DỤNG CỦA HIỆN TƯỢNG PHẢN XẠ TOÀN PHẦN</h2>
+      </div>
+      <div class="card-body">
+        <!-- 1. Giải thích hiện tượng ảo ảnh -->
+        <div>
+          <h3 class="sub-heading">1. Giải thích hiện tượng ảo ảnh</h3>
+          <div class="grid-2">
+            <div class="board-box">
+              <div class="board-box-title">📝 Nội dung ghi bảng</div>
+              <ul class="board-list">
+                <li><strong>Nguyên nhân:</strong> Vào ngày nắng nóng, mặt đường nhựa nóng làm lớp không khí sát mặt đường có nhiệt độ cao nên <strong>chiết suất nhỏ</strong>; càng lên cao không khí càng mát nên <strong>chiết suất tăng dần</strong> (n₁ &gt; n₂ &gt; n₃ &gt; n₄ &gt; n₅).</li>
+                <li><strong>Cơ chế:</strong> Tia sáng từ vật phía xa đi xiên xuống qua các lớp không khí có chiết suất giảm dần bị gãy khúc liên tiếp. Tới lớp khí sát mặt đường với góc tới <strong>i ≥ i<sub>th</sub></strong>, tia sáng bị <strong>phản xạ toàn phần</strong> hắt ngược lên mắt người quan sát, tạo cảm giác phía xa có vũng nước phản chiếu ánh sáng.</li>
+              </ul>
+            </div>
+
+            <!-- Hình 6.3 SVG minh họa hiện tượng ảo ảnh chi tiết -->
+            <div class="sim-panel">
+              <div class="sim-title">Hình 6.3. Đường đi của tia sáng qua các lớp không khí trên đường nhựa</div>
+              <div class="svg-frame">
+                <svg id="svg-mirage" viewBox="0 0 480 305" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="skyLayers" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#D6EAF8"></stop>
+                      <stop offset="45%" stop-color="#EBF5FB"></stop>
+                      <stop offset="75%" stop-color="#FEF9E7"></stop>
+                      <stop offset="100%" stop-color="#FADBD8"></stop>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Nền các lớp không khí -->
+                  <rect x="0" y="0" width="480" height="205" fill="url(#skyLayers)"></rect>
+                  <!-- Đường phân chia các lớp không khí -->
+                  <line x1="0" y1="42" x2="480" y2="42" stroke="#94A3B8" stroke-width="0.8" stroke-dasharray="4 4"></line>
+                  <line x1="0" y1="84" x2="480" y2="84" stroke="#94A3B8" stroke-width="0.8" stroke-dasharray="4 4"></line>
+                  <line x1="0" y1="126" x2="480" y2="126" stroke="#94A3B8" stroke-width="0.8" stroke-dasharray="4 4"></line>
+                  <line x1="0" y1="166" x2="480" y2="166" stroke="#E59866" stroke-width="0.9" stroke-dasharray="4 4"></line>
+
+                  <!-- Mặt đường nhựa nóng -->
+                  <rect x="0" y="205" width="480" height="100" fill="#2C3E50"></rect>
+                  <line x1="0" y1="205" x2="480" y2="205" stroke="#F39C12" stroke-width="2"></line>
+                  <text x="16" y="226" font-size="12" font-weight="700" fill="#F8FAFC">Mặt đường nhựa nóng (t° cao → chiết suất khí nhỏ)</text>
+
+                  <!-- Sóng nhiệt bốc lên -->
+                  <path d="M 185 202 Q 180 194 185 186 Q 190 178 185 170" fill="none" stroke="#E67E22" stroke-width="1.5" stroke-opacity="0.7"></path>
+                  <path d="M 245 202 Q 240 194 245 186 Q 250 178 245 170" fill="none" stroke="#E67E22" stroke-width="1.5" stroke-opacity="0.7"></path>
+                  <path d="M 305 202 Q 300 194 305 186 Q 310 178 305 170" fill="none" stroke="#E67E22" stroke-width="1.5" stroke-opacity="0.7"></path>
+
+                  <!-- Nhãn chiết suất các lớp -->
+                  <text x="415" y="26" font-size="11.5" font-weight="800" fill="#1B4F72">n₁ (lớn)</text>
+                  <text x="438" y="68" font-size="11.5" font-weight="700" fill="#1B4F72">n₂</text>
+                  <text x="438" y="109" font-size="11.5" font-weight="700" fill="#7D6608">n₃</text>
+                  <text x="438" y="150" font-size="11.5" font-weight="700" fill="#935116">n₄</text>
+                  <text x="415" y="191" font-size="11.5" font-weight="800" fill="#922B21">n₅ (nhỏ)</text>
+
+                  <!-- Cây xanh / Vật A -->
+                  <rect x="48" y="85" width="12" height="120" fill="#6E2C00"></rect>
+                  <circle cx="54" cy="66" r="32" fill="#1E8449"></circle>
+                  <circle cx="38" cy="76" r="22" fill="#27AE60"></circle>
+                  <circle cx="70" cy="76" r="22" fill="#229954"></circle>
+                  <circle cx="54" cy="48" r="5" fill="#F1C40F" stroke="#0F172A" stroke-width="1.2"></circle>
+                  <text x="16" y="34" font-size="13" font-weight="800" fill="#0E6251">A (Đỉnh vật)</text>
+
+                  <!-- Chế độ 1: Người ở xa (Thấy ảo ảnh) -->
+                  <g id="mirage-far-group">
+                    <!-- Vũng ảo ảnh phản chiếu trên đường -->
+                    <ellipse cx="235" cy="205" rx="54" ry="6" fill="#85C1E9" fill-opacity="0.75"></ellipse>
+                    <!-- Đường cong tia sáng bị phản xạ toàn phần -->
+                    <path d="M 54 48 Q 230 202 395 76" fill="none" stroke="#E74C3C" stroke-width="3.2"></path>
+                    <!-- Tia kéo dài tạo ảnh ảo A' -->
+                    <line x1="230" y1="184" x2="54" y2="282" stroke="#E74C3C" stroke-width="1.8" stroke-dasharray="5 4"></line>
+                    <circle cx="54" cy="282" r="5" fill="#F5B041"></circle>
+                    <text x="66" y="287" font-size="12" font-weight="800" fill="#F5B041">A' (Ảnh ảo dưới mặt đường)</text>
+                    <text x="158" y="198" font-size="11.5" font-weight="800" fill="#922B21">Phản xạ toàn phần (i ≥ i_th)</text>
+                    <!-- Mắt người quan sát ở xa -->
+                    <ellipse cx="400" cy="74" rx="11" ry="7" fill="#FFFFFF" stroke="#1B4F72" stroke-width="2"></ellipse>
+                    <circle cx="397" cy="74" r="4" fill="#1B4F72"></circle>
+                    <text x="352" y="58" font-size="12" font-weight="800" fill="#1B4F72">O (Mắt ở xa)</text>
+                  </g>
+
+                  <!-- Chế độ 2: Người lại gần (Không thấy ảo ảnh) -->
+                  <g id="mirage-near-group" style="display: none;">
+                    <line x1="54" y1="48" x2="162" y2="205" stroke="#2980B9" stroke-width="2.6" stroke-dasharray="6 3"></line>
+                    <ellipse cx="188" cy="74" rx="11" ry="7" fill="#FFFFFF" stroke="#1B4F72" stroke-width="2"></ellipse>
+                    <circle cx="185" cy="74" r="4" fill="#1B4F72"></circle>
+                    <text x="150" y="58" font-size="12" font-weight="800" fill="#1B4F72">O' (Lại gần)</text>
+                    <rect x="165" y="166" width="235" height="32" rx="6" fill="#FFFFFF" fill-opacity="0.92" stroke="#2980B9"></rect>
+                    <text x="173" y="186" font-size="11.5" font-weight="800" fill="#1B4F72">Góc tới nhỏ (i &lt; i_th) → Mất ảo ảnh</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="toggle-btn-group">
+                <button type="button" class="pill-btn active" id="btn-mirage-far" onclick="setMirageView('far')">Người ở xa (Thấy ảo ảnh)</button>
+                <button type="button" class="pill-btn" id="btn-mirage-near" onclick="setMirageView('near')">Người lại gần (Không thấy)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU HỎI SGK MỤC III.1 -->
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục III.1 (Trang 32)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu hỏi:</strong> “Giải thích vì sao chỉ quan sát được hiện tượng ảo ảnh ở khoảng cách rất xa, khi lại gần thì không nhìn thấy nữa.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Hướng dẫn giải:</strong><br>
+              • Khi đứng ở <strong>khoảng cách rất xa</strong>, các tia sáng xuất phát từ vật đi là là tới các lớp không khí sát mặt đường dưới <strong>góc tới rất lớn (i ≥ i<sub>th</sub>)</strong>, thoả mãn điều kiện phản xạ toàn phần nên bị hắt ngược lên mắt người quan sát.<br>
+              • Khi <strong>tiến lại gần</strong>, tia sáng chiếu xuống mặt đường tại vùng quan sát dốc hơn nên <strong>góc tới nhỏ hơn góc tới hạn (i &lt; i<sub>th</sub>)</strong>, không xảy ra hiện tượng phản xạ toàn phần nữa nên ảo ảnh biến mất.
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Hoạt động của cáp quang -->
+        <div>
+          <h3 class="sub-heading">2. Hoạt động của cáp quang</h3>
+          <div class="grid-2">
+            <div class="board-box">
+              <div class="board-box-title">📝 Nội dung ghi bảng</div>
+              <ul class="board-list">
+                <li><strong>Cấu tạo sợi quang:</strong> Gồm phần <strong>lõi</strong> làm bằng thuỷ tinh hoặc chất dẻo trong suốt có chiết suất <strong>n₁</strong>, được bao quanh bằng một <strong>lớp vỏ</strong> có chiết suất <strong>n₂ &lt; n₁</strong>.</li>
+                <li><strong>Nguyên tắc hoạt động:</strong> Tia sáng đi vào sợi quang tới mặt tiếp xúc giữa lõi và vỏ dưới góc tới <strong>i ≥ i<sub>th</sub></strong> nên bị <strong>phản xạ toàn phần liên tiếp</strong> nhiều lần dọc theo chiều dài sợi quang, giúp dẫn sáng đi xa với hao phí rất nhỏ.</li>
+              </ul>
+            </div>
+
+            <!-- Hình 6.4 SVG minh họa sợi quang chi tiết -->
+            <div class="sim-panel">
+              <div class="sim-title">Hình 6.4. Đường truyền của chùm tia sáng trong sợi quang</div>
+              <div class="svg-frame">
+                <svg viewBox="0 0 480 235" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="coreGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#EBF5FB"></stop>
+                      <stop offset="50%" stop-color="#FFFFFF"></stop>
+                      <stop offset="100%" stop-color="#EBF5FB"></stop>
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="0" y="0" width="480" height="235" fill="#F8FAFC"></rect>
+
+                  <!-- Lớp vỏ trên và dưới -->
+                  <rect x="68" y="34" width="390" height="28" fill="#85C1E9" stroke="#1B4F72" stroke-width="1.6"></rect>
+                  <rect x="68" y="168" width="390" height="28" fill="#85C1E9" stroke="#1B4F72" stroke-width="1.6"></rect>
+
+                  <!-- Phần lõi sợi quang -->
+                  <rect x="68" y="62" width="390" height="106" fill="url(#coreGrad)" stroke="#1B4F72" stroke-width="1.6"></rect>
+
+                  <!-- Pháp tuyến tại I1 minh họa góc tới i >= i_th -->
+                  <line x1="150" y1="40" x2="150" y2="115" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"></line>
+                  <text x="128" y="92" font-size="11.5" font-weight="800" fill="#1B4F72">i ≥ i_th</text>
+
+                  <text x="205" y="52" font-size="12" font-weight="800" fill="#0F2F46">Lớp vỏ có chiết suất n₂ &lt; n₁</text>
+                  <text x="220" y="186" font-size="12" font-weight="800" fill="#0F2F46">Lớp vỏ (n₂)</text>
+                  <text x="348" y="120" font-size="13.5" font-weight="800" fill="#0E6251">Lõi chiết suất n₁</text>
+                  <text x="75" y="78" font-size="12" font-weight="800" fill="#0F172A">M</text>
+                  <text x="75" y="160" font-size="12" font-weight="800" fill="#0F172A">N</text>
+
+                  <!-- Tia tới SI và đường truyền ziczac phản xạ toàn phần -->
+                  <polyline id="fiber-ray" points="14,142 68,115 150,62 242,168 334,62 426,168 462,126" fill="none" stroke="#E74C3C" stroke-width="3.5" stroke-linejoin="round" class=""></polyline>
+
+                  <!-- Các điểm phản xạ I, I1, I2, I3 -->
+                  <circle cx="14" cy="142" r="4.5" fill="#C0392B"></circle>
+                  <text x="10" y="130" font-size="12.5" font-weight="800" fill="#C0392B">S</text>
+                  <circle cx="68" cy="115" r="4" fill="#0F172A"></circle>
+                  <text x="55" y="110" font-size="12.5" font-weight="800" fill="#0F172A">I</text>
+                  <circle cx="150" cy="62" r="4.5" fill="#C0392B"></circle>
+                  <text x="155" y="56" font-size="12.5" font-weight="800" fill="#C0392B">I₁</text>
+                  <circle cx="242" cy="168" r="4.5" fill="#C0392B"></circle>
+                  <text x="237" y="159" font-size="12.5" font-weight="800" fill="#C0392B">I₂</text>
+                  <circle cx="334" cy="62" r="4.5" fill="#C0392B"></circle>
+                  <text x="329" y="56" font-size="12.5" font-weight="800" fill="#C0392B">I₃</text>
+                </svg>
+              </div>
+              <div class="toggle-btn-group">
+                <button type="button" class="pill-btn accent-pill" id="btn-fiber-pulse" onclick="toggleFiberPulse()">▶ Chạy xung ánh sáng</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU HỎI SGK MỤC III.2 -->
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục III.2 (Trang 33)</div>
+
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 1:</strong> “Giải thích sự truyền ánh sáng trong sợi quang.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Hướng dẫn giải:</strong> Ánh sáng truyền vào lõi sợi quang (chiết suất n₁) tới mặt tiếp xúc với lớp vỏ (chiết suất n₂ &lt; n₁). Nhờ chọn góc tới phù hợp sao cho <strong>i ≥ i<sub>th</sub></strong> (với sin i<sub>th</sub> = n₂ / n₁), tia sáng bị phản xạ toàn phần tại mặt phân cách lõi – vỏ và tiếp tục phản xạ nhiều lần liên tiếp dọc theo chiều dài sợi quang tới đầu kia.
+            </div>
+          </div>
+
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 2:</strong> “Nêu một số ứng dụng của sợi quang trong y học, công nghệ thông tin.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Hướng dẫn giải:</strong><br>
+              • <strong>Trong y học:</strong> Dùng làm dây dẫn sáng và truyền hình ảnh trong các thiết bị <strong>nội soi</strong> (nội soi dạ dày, đại tràng, tai – mũi – họng...), dẫn tia laser trong phẫu thuật và điều trị ít xâm lấn.<br>
+              • <strong>Trong công nghệ thông tin:</strong> Dùng làm <strong>cáp quang</strong> truyền tải dữ liệu internet, tín hiệu truyền hình, thông tin viễn thông tốc độ cao với băng thông lớn và suy hao tín hiệu rất thấp.
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU HỎI CỦNG CỐ MỤC III -->
+        <div class="quiz-section">
+          <div class="quiz-section-title">
+            <span>✅ Củng cố Mục III – Trắc nghiệm nhanh (Biết &amp; Hiểu)</span>
+          </div>
+
+          <div class="quiz-card" data-correct="B" data-explain="Để tia sáng phản xạ toàn phần từ lõi ra lớp vỏ thì chiết suất phần lõi n₁ phải lớn hơn chiết suất lớp vỏ n₂.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-know">BIẾT</span>
+              Câu 1: Cấu tạo cơ bản của một sợi quang dẫn sáng gồm hai phần chính nào?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Phần lõi có chiết suất n₁ và lớp vỏ có chiết suất n₂ &gt; n₁.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Phần lõi có chiết suất n₁ và lớp vỏ có chiết suất n₂ &lt; n₁.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Hai lớp thuỷ tinh có cùng chiết suất n₁ = n₂.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Phần lõi bằng kim loại phản xạ và lớp vỏ nhựa cách điện.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card" data-correct="B" data-explain="Khi lại gần, tia sáng chiếu xuống mặt đường dốc hơn nên góc tới i nhỏ hơn góc tới hạn i_th, không còn xảy ra phản xạ toàn phần nên vũng nước ảo ảnh biến mất.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-understand">HIỂU</span>
+              Câu 2: Khi đi trên đường nhựa vào trưa nắng gắt, ta thấy phía xa như có vũng nước nhưng lại gần thì mặt đường khô ráo. Tại sao khi lại gần hiện tượng này biến mất?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Vì nhiệt độ mặt đường tại vị trí gần giảm đột ngột.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Vì khi lại gần, góc tới của tia sáng xuống lớp khí sát mặt đường nhỏ hơn góc tới hạn.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Vì mắt người không điều tiết được ở khoảng cách gần.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Vì chiết suất không khí ở gần mặt đường lớn hơn ở trên cao.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: KHO TƯ LIỆU & VIDEO BÀI GIẢNG ==================== -->
+  <div class="modal-backdrop open" id="resource-modal" onclick="handleBackdropClick(event)">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <div>
+          <h3>📂 Kho Tư Liệu &amp; Video Bài Giảng</h3>
+          <p>Đã nhúng sẵn tư liệu mẫu — Hỗ trợ xuất file HTML mới để mang đi mọi máy tính</p>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="closeResourceModal()" title="Đóng">✕</button>
+      </div>
+
+      <div class="modal-content">
+        <!-- Thanh công cụ đóng gói mang đi mọi máy -->
+        <div class="portable-toolbar">
+          <div class="portable-info">
+            <strong>💾 Mang bài giảng đi máy tính khác:</strong> Sau khi thầy thêm/xóa video và trang web bên dưới, bấm nút bên cạnh để tải về file <code>.html</code> mới đã <strong>nhúng cứng toàn bộ link</strong> vào bên trong mã nguồn.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <button type="button" class="btn-reset-default" onclick="resetToDefaultResources()" title="Khôi phục danh sách mặc định">↺ Khôi phục mặc định</button>
+            <button type="button" class="btn-export-html" onclick="exportStandaloneHtml()">⬇ Lưu thành file HTML mới (Mang đi mọi máy)</button>
+          </div>
+        </div>
+
+        <!-- Khung phát video YouTube -->
+        <div class="player-stage" id="player-stage">
+          <div class="player-aspect">
+            <iframe id="yt-player-iframe" src="" title="Trình phát Video YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+          </div>
+          <div class="player-bar">
+            <strong id="player-title" style="color: #F8C471;">🎬 III. Sợi Quang</strong>
+            <div style="display: flex; gap: 8px;">
+              <a id="player-ext-link" href="https://youtu.be/uT6zvRW03wg?si=UU1tBOwSP3dF9K_1" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ Mở trực tiếp trên YouTube</a>
+              <button type="button" class="btn-mini del" onclick="stopPlayer()">Đóng trình phát</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHẦN 1: THÊM VIDEO YOUTUBE MỚI VÀO BÀI GIẢNG -->
+        <div class="resource-box yt-box">
+          <div class="resource-box-head">
+            <h4>🎬 1. Thêm Video YouTube mới vào bài giảng</h4>
+            <span class="badge-count" id="yt-badge-count">4 video</span>
+          </div>
+
+          <div class="form-grid">
+            <input type="text" id="input-yt-title" class="text-input" placeholder="Tên gợi nhớ / Tiêu đề video (VD: Thí nghiệm phản xạ toàn phần)">
+            <input type="text" id="input-yt-url" class="text-input" placeholder="Dán đường link YouTube (https://www.youtube.com/watch?v=...)">
+            <button type="button" class="btn-save yt" onclick="handleAddVideo()">+ Lưu video</button>
+          </div>
+          <div class="form-notice" id="notice-yt" style="color: rgb(14, 98, 81);">✅ Đã lưu video YouTube vào bài giảng!</div>
+
+          <div class="resource-list" id="list-yt">
+          <div class="res-item">
+            <img class="res-thumb" src="https://img.youtube.com/vi/uT6zvRW03wg/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('uT6zvRW03wg', 'III. Sợi Quang', 'https://youtu.be/uT6zvRW03wg?si=UU1tBOwSP3dF9K_1')" title="Bấm để phát video">
+            <div class="res-info">
+              <div class="res-title" title="III. Sợi Quang">III. Sợi Quang</div>
+              <div class="res-actions">
+                <button type="button" class="btn-mini play" onclick="playVideoItem('uT6zvRW03wg', 'III. Sợi Quang', 'https://youtu.be/uT6zvRW03wg?si=UU1tBOwSP3dF9K_1')">▶ Phát video</button>
+                <a href="https://youtu.be/uT6zvRW03wg?si=UU1tBOwSP3dF9K_1" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+                <button type="button" class="btn-mini del" onclick="removeVideoItem('yt_1795837103187')" title="Xóa video">🗑</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="res-item">
+            <img class="res-thumb" src="https://img.youtube.com/vi/H4JhNF3rMTk/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('H4JhNF3rMTk', 'III. Giải thích ảnh ảo trên Sa mạc', 'https://www.youtube.com/watch?v=H4JhNF3rMTk')" title="Bấm để phát video">
+            <div class="res-info">
+              <div class="res-title" title="III. Giải thích ảnh ảo trên Sa mạc">III. Giải thích ảnh ảo trên Sa mạc</div>
+              <div class="res-actions">
+                <button type="button" class="btn-mini play" onclick="playVideoItem('H4JhNF3rMTk', 'III. Giải thích ảnh ảo trên Sa mạc', 'https://www.youtube.com/watch?v=H4JhNF3rMTk')">▶ Phát video</button>
+                <a href="https://www.youtube.com/watch?v=H4JhNF3rMTk" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+                <button type="button" class="btn-mini del" onclick="removeVideoItem('yt_1795837081859')" title="Xóa video">🗑</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="res-item">
+            <img class="res-thumb" src="https://img.youtube.com/vi/H0q3hv6g1UU/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('H0q3hv6g1UU', 'I. Thí nghiệm Phản xạ toàn phần', 'https://youtu.be/H0q3hv6g1UU?si=CaHVvU4waBPl96NV')" title="Bấm để phát video">
+            <div class="res-info">
+              <div class="res-title" title="I. Thí nghiệm Phản xạ toàn phần">I. Thí nghiệm Phản xạ toàn phần</div>
+              <div class="res-actions">
+                <button type="button" class="btn-mini play" onclick="playVideoItem('H0q3hv6g1UU', 'I. Thí nghiệm Phản xạ toàn phần', 'https://youtu.be/H0q3hv6g1UU?si=CaHVvU4waBPl96NV')">▶ Phát video</button>
+                <a href="https://youtu.be/H0q3hv6g1UU?si=CaHVvU4waBPl96NV" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+                <button type="button" class="btn-mini del" onclick="removeVideoItem('yt_1795837050491')" title="Xóa video">🗑</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="res-item">
+            <img class="res-thumb" src="https://img.youtube.com/vi/CGSkkGB_R2k/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('CGSkkGB_R2k', 'I. Thí nghiệm ảo pxtp', 'https://youtu.be/CGSkkGB_R2k?si=0-yvF9zHNE1SUo0j')" title="Bấm để phát video">
+            <div class="res-info">
+              <div class="res-title" title="I. Thí nghiệm ảo pxtp">I. Thí nghiệm ảo pxtp</div>
+              <div class="res-actions">
+                <button type="button" class="btn-mini play" onclick="playVideoItem('CGSkkGB_R2k', 'I. Thí nghiệm ảo pxtp', 'https://youtu.be/CGSkkGB_R2k?si=0-yvF9zHNE1SUo0j')">▶ Phát video</button>
+                <a href="https://youtu.be/CGSkkGB_R2k?si=0-yvF9zHNE1SUo0j" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+                <button type="button" class="btn-mini del" onclick="removeVideoItem('yt_1795837020939')" title="Xóa video">🗑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- PHẦN 2: THÊM LINK TRANG WEB BẤT KỲ -->
+        <div class="resource-box web-box">
+          <div class="resource-box-head">
+            <h4>🌐 2. Thêm Link Trang Web bất kỳ (PhET, Azota, Google Forms, mô phỏng...)</h4>
+            <span class="badge-count" id="web-badge-count">3 trang web</span>
+          </div>
+
+          <div class="form-grid">
+            <input type="text" id="input-web-title" class="text-input" placeholder="Tên trang web / Mô tả gợi nhớ (VD: Mô phỏng PhET Khúc xạ ánh sáng)">
+            <input type="text" id="input-web-url" class="text-input" placeholder="Địa chỉ URL trang web bất kỳ (https://phet.colorado.edu/...)">
+            <button type="button" class="btn-save web" onclick="handleAddWebLink()">+ Lưu trang web</button>
+          </div>
+          <div class="form-notice" id="notice-web" style="color: rgb(14, 98, 81);">✅ Đã lưu link trang web vào kho tư liệu!</div>
+
+          <div class="resource-list" id="list-web">
+          <div class="res-item">
+            <div class="res-info">
+              <div class="res-title" title="Hệ thống luyện tập Vật lý 9">🌐 Hệ thống luyện tập Vật lý 9</div>
+              <div class="res-meta">thaythoc2.github.io</div>
+            </div>
+            <div class="res-actions">
+              <a href="https://thaythoc2.github.io/vatly9/" target="_blank" rel="noopener noreferrer" class="btn-mini open-web">↗ Mở trang web</a>
+              <button type="button" class="btn-mini del" onclick="removeWebLink('web_1795837230627')" title="Xóa link">🗑</button>
+            </div>
+          </div>
+        
+          <div class="res-item">
+            <div class="res-info">
+              <div class="res-title" title="Mô Phỏng khúc xạ, phản xạ toàn phần">🌐 Mô Phỏng khúc xạ, phản xạ toàn phần</div>
+              <div class="res-meta">l9-kxa-pxatoanphan-thanhtram.netlify.app</div>
+            </div>
+            <div class="res-actions">
+              <a href="https://l9-kxa-pxatoanphan-thanhtram.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-mini open-web">↗ Mở trang web</a>
+              <button type="button" class="btn-mini del" onclick="removeWebLink('web_1795837183971')" title="Xóa link">🗑</button>
+            </div>
+          </div>
+        
+          <div class="res-item">
+            <div class="res-info">
+              <div class="res-title" title="Sách giáo khoa bài 6">🌐 Sách giáo khoa bài 6</div>
+              <div class="res-meta">drive.google.com</div>
+            </div>
+            <div class="res-actions">
+              <a href="https://drive.google.com/drive/folders/1BzjqHyzMPygr2w2kC1-OYOHde5o8Ngi_" target="_blank" rel="noopener noreferrer" class="btn-mini open-web">↗ Mở trang web</a>
+              <button type="button" class="btn-mini del" onclick="removeWebLink('web_1795837136324')" title="Xóa link">🗑</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* ---------- 1. ĐIỀU HƯỚNG & CHẾ ĐỘ TRÌNH CHIẾU ---------- */
+    let isSingleSlideMode = false;
+    let currentSectionId = 'sec-intro';
+    let allAnswersOpened = false;
+    let currentFontSize = 17;
+
+    function selectSection(sectionId) {
+      const navMap = {
+        'all': 'btn-nav-all',
+        'sec-intro': 'btn-nav-intro',
+        'sec-m1': 'btn-nav-m1',
+        'sec-m2': 'btn-nav-m2',
+        'sec-m3': 'btn-nav-m3'
+      };
+      Object.values(navMap).forEach(btnId => {
+        const el = document.getElementById(btnId);
+        if (el) el.classList.remove('active');
+      });
+      if (navMap[sectionId]) {
+        document.getElementById(navMap[sectionId]).classList.add('active');
+      }
+
+      const cards = document.querySelectorAll('.lesson-card');
+
+      if (sectionId === 'all') {
+        isSingleSlideMode = false;
+        document.getElementById('btn-slide-mode').textContent = 'Chế độ: Xem tất cả';
+        cards.forEach(card => card.classList.remove('hidden-slide'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      currentSectionId = sectionId;
+
+      if (isSingleSlideMode) {
+        cards.forEach(card => {
+          if (card.id === sectionId) {
+            card.classList.remove('hidden-slide');
+          } else {
+            card.classList.add('hidden-slide');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        cards.forEach(card => card.classList.remove('hidden-slide'));
+        const target = document.getElementById(sectionId);
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function togglePresentationMode() {
+      isSingleSlideMode = !isSingleSlideMode;
+      const btn = document.getElementById('btn-slide-mode');
+      if (isSingleSlideMode) {
+        btn.textContent = 'Chế độ: Trình chiếu từng mục';
+        selectSection(currentSectionId);
+      } else {
+        btn.textContent = 'Chế độ: Xem tất cả';
+        selectSection('all');
+      }
+    }
+
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(23, Math.max(14, currentFontSize + delta));
+      document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    /* ---------- 2. ẨN / HIỆN ĐÁP ÁN TỰ LUẬN SGK ---------- */
+    function toggleSingleAnswer(btn) {
+      const answerBox = btn.nextElementSibling;
+      const isShowing = answerBox.classList.toggle('show');
+      if (isShowing) {
+        btn.classList.add('opened');
+        btn.textContent = '🙈 Ẩn đáp án';
+      } else {
+        btn.classList.remove('opened');
+        btn.textContent = '👁 Xem đáp án';
+      }
+    }
+
+    function toggleAllAnswers() {
+      allAnswersOpened = !allAnswersOpened;
+      const btnMain = document.getElementById('btn-all-answers');
+      btnMain.textContent = allAnswersOpened ? 'Ẩn hết đáp án' : 'Mở hết đáp án';
+
+      document.querySelectorAll('.btn-answer').forEach(btn => {
+        const answerBox = btn.nextElementSibling;
+        if (allAnswersOpened) {
+          answerBox.classList.add('show');
+          btn.classList.add('opened');
+          btn.textContent = '🙈 Ẩn đáp án';
+        } else {
+          answerBox.classList.remove('show');
+          btn.classList.remove('opened');
+          btn.textContent = '👁 Xem đáp án';
+        }
+      });
+    }
+
+    /* ---------- 3. ÂM THANH PHẢN HỒI & TRẮC NGHIỆM ---------- */
+    function playQuizSound(isCorrect) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (isCorrect) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(185, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    function checkQuizOption(btn, chosenLetter) {
+      const card = btn.closest('.quiz-card');
+      const correctLetter = card.getAttribute('data-correct');
+      const explanation = card.getAttribute('data-explain');
+      const feedback = card.querySelector('.quiz-feedback');
+      const allBtns = card.querySelectorAll('.option-btn');
+
+      allBtns.forEach(b => {
+        b.classList.remove('correct', 'wrong');
+      });
+
+      if (chosenLetter === correctLetter) {
+        btn.classList.add('correct');
+        feedback.className = 'quiz-feedback show ok';
+        feedback.innerHTML = '🎉 <strong>Chính xác!</strong> ' + explanation;
+        playQuizSound(true);
+      } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => {
+          if (b.textContent.trim().startsWith(correctLetter + '.')) {
+            b.classList.add('correct');
+          }
+        });
+        feedback.className = 'quiz-feedback show err';
+        feedback.innerHTML = '❌ <strong>Chưa chính xác!</strong> Đáp án đúng là <strong>' + correctLetter + '</strong>. ' + explanation;
+        playQuizSound(false);
+      }
+    }
+
+    /* ---------- 4. VẼ VẠCH CHIA ĐỘ & MÔ PHỎNG KHỞI ĐỘNG ---------- */
+    function drawProtractorTicks(groupId, cx, cy, rOuter, rInner) {
+      const group = document.getElementById(groupId);
+      if (!group) return;
+      let html = '';
+      for (let deg = 0; deg < 360; deg += 10) {
+        const rad = (deg * Math.PI) / 180;
+        const isMajor = deg % 30 === 0;
+        const rStart = isMajor ? rInner - 4 : rInner;
+        const x1 = cx + rStart * Math.cos(rad);
+        const y1 = cy + rStart * Math.sin(rad);
+        const x2 = cx + rOuter * Math.cos(rad);
+        const y2 = cy + rOuter * Math.sin(rad);
+        html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? '#475569' : '#94A3B8'}" stroke-width="${isMajor ? '1.3' : '0.9'}" />`;
+      }
+      group.innerHTML = html;
+    }
+
+    function setIntroAngle(deg) {
+      const cx = 240, cy = 160, len = 135;
+      const rad = (deg * Math.PI) / 180;
+
+      const incX = cx - len * Math.sin(rad);
+      const incY = cy + len * Math.cos(rad);
+      const refX = cx + len * Math.sin(rad);
+      const refY = cy + len * Math.cos(rad);
+
+      const incLine = document.getElementById('intro-inc');
+      const refLine = document.getElementById('intro-ref');
+      const recLine = document.getElementById('intro-rec');
+      const lamp = document.getElementById('intro-lamp');
+      const labelI = document.getElementById('intro-label-i');
+      const labelState = document.getElementById('intro-label-state');
+
+      incLine.setAttribute('x1', incX.toFixed(1));
+      incLine.setAttribute('y1', incY.toFixed(1));
+      refLine.setAttribute('x2', refX.toFixed(1));
+      refLine.setAttribute('y2', refY.toFixed(1));
+
+      const lampAngle = -(90 - deg);
+      lamp.setAttribute('transform', `translate(${incX.toFixed(1)}, ${incY.toFixed(1)}) rotate(${lampAngle})`);
+
+      if (deg === 41) {
+        document.getElementById('btn-intro-41').classList.add('active');
+        document.getElementById('btn-intro-60').classList.remove('active');
+        refLine.setAttribute('stroke-width', '2.4');
+        refLine.setAttribute('stroke-opacity', '0.7');
+        recLine.style.display = 'block';
+        labelI.textContent = 'Góc tới i = 41°';
+        labelState.textContent = 'Tia khúc xạ sát mặt phân cách (r ≈ 90°)';
+        labelState.setAttribute('fill', '#7E5109');
+      } else {
+        document.getElementById('btn-intro-60').classList.add('active');
+        document.getElementById('btn-intro-41').classList.remove('active');
+        refLine.setAttribute('stroke-width', '4.2');
+        refLine.setAttribute('stroke-opacity', '1');
+        recLine.style.display = 'none';
+        labelI.textContent = 'Góc tới i = 60° > i_th';
+        labelState.textContent = 'Phản xạ toàn phần: Mất tia khúc xạ!';
+        labelState.setAttribute('fill', '#C0392B');
+      }
+    }
+
+    /* ---------- 5. MÔ PHỎNG THÍ NGHIỆM HÌNH 6.1 ---------- */
+    function setLabAngle(deg) {
+      document.getElementById('lab-angle').value = deg;
+      updateLabSimulation();
+    }
+
+    function setLabCritical() {
+      const n1 = parseFloat(document.getElementById('lab-medium').value);
+      const ithDeg = (Math.asin(1.0 / n1) * 180) / Math.PI;
+      document.getElementById('lab-angle').value = ithDeg.toFixed(1);
+      updateLabSimulation();
+    }
+
+    function updateLabSimulation() {
+      const n1 = parseFloat(document.getElementById('lab-medium').value);
+      const n2 = 1.0;
+      const iDeg = parseFloat(document.getElementById('lab-angle').value);
+
+      document.getElementById('lab-angle-val').textContent = iDeg.toFixed(1).replace('.0', '') + '°';
+      document.getElementById('lab-env1-text').textContent =
+        n1 > 1.4
+          ? 'Môi trường 1: Thuỷ tinh (n₁ = 1,50)'
+          : 'Môi trường 1: Nước (n₁ = 4/3 ≈ 1,33)';
+
+      const ithRad = Math.asin(n2 / n1);
+      const ithDeg = (ithRad * 180) / Math.PI;
+      document.getElementById('lab-ith-val').textContent = ithDeg.toFixed(1).replace('.', ',') + '°';
+
+      const cx = 260, cy = 175, len = 148;
+      const iRad = (iDeg * Math.PI) / 180;
+
+      const incX = cx - len * Math.sin(iRad);
+      const incY = cy + len * Math.cos(iRad);
+      const refX = cx + len * Math.sin(iRad);
+      const refY = cy + len * Math.cos(iRad);
+
+      const incLine = document.getElementById('lab-inc-ray');
+      const refLine = document.getElementById('lab-ref-ray');
+      const recLine = document.getElementById('lab-rec-ray');
+      const lamp = document.getElementById('lab-lamp');
+      const textI = document.getElementById('lab-text-i');
+      const textR = document.getElementById('lab-text-r');
+      const rValEl = document.getElementById('lab-r-val');
+      const banner = document.getElementById('lab-status-banner');
+      const arcI = document.getElementById('lab-arc-i');
+      const arcR = document.getElementById('lab-arc-r');
+
+      incLine.setAttribute('x1', incX.toFixed(1));
+      incLine.setAttribute('y1', incY.toFixed(1));
+      refLine.setAttribute('x2', refX.toFixed(1));
+      refLine.setAttribute('y2', refY.toFixed(1));
+
+      const lampAngle = -(90 - iDeg);
+      lamp.setAttribute('transform', `translate(${incX.toFixed(1)}, ${incY.toFixed(1)}) rotate(${lampAngle})`);
+      textI.textContent = 'i = ' + iDeg.toFixed(1).replace('.0', '') + '°';
+
+      // Vẽ cung góc tới i
+      if (iDeg > 2) {
+        const rArc = 34;
+        const ax = cx - rArc * Math.sin(iRad);
+        const ay = cy + rArc * Math.cos(iRad);
+        arcI.setAttribute('d', `M ${cx} ${cy + rArc} A ${rArc} ${rArc} 0 0 1 ${ax.toFixed(1)} ${ay.toFixed(1)}`);
+      } else {
+        arcI.setAttribute('d', '');
+      }
+
+      const sinR = (n1 / n2) * Math.sin(iRad);
+
+      if (sinR < 0.9995) {
+        const rRad = Math.asin(sinR);
+        const rDeg = (rRad * 180) / Math.PI;
+        const recX = cx + len * Math.sin(rRad);
+        const recY = cy - len * Math.cos(rRad);
+
+        recLine.style.display = 'block';
+        recLine.setAttribute('x2', recX.toFixed(1));
+        recLine.setAttribute('y2', recY.toFixed(1));
+
+        if (rDeg > 2) {
+          const rArc = 34;
+          const bx = cx + rArc * Math.sin(rRad);
+          const by = cy - rArc * Math.cos(rRad);
+          arcR.setAttribute('d', `M ${cx} ${cy - rArc} A ${rArc} ${rArc} 0 0 1 ${bx.toFixed(1)} ${by.toFixed(1)}`);
+        } else {
+          arcR.setAttribute('d', '');
+        }
+
+        const ratio = Math.min(1, iDeg / ithDeg);
+        const recOpacity = Math.max(0.2, 1 - 0.78 * ratio);
+        const refOpacity = Math.min(1, 0.25 + 0.75 * ratio);
+
+        recLine.setAttribute('stroke-opacity', recOpacity.toFixed(2));
+        recLine.setAttribute('stroke-width', (3.6 - 1.5 * ratio).toFixed(1));
+        refLine.setAttribute('stroke-opacity', refOpacity.toFixed(2));
+        refLine.setAttribute('stroke-width', (1.8 + 2.0 * ratio).toFixed(1));
+
+        textR.style.display = 'block';
+        textR.textContent = 'r = ' + rDeg.toFixed(1).replace('.', ',') + '°';
+        rValEl.textContent = rDeg.toFixed(1).replace('.', ',') + '°';
+
+        banner.style.background = '#EBF5FB';
+        banner.style.color = '#1B4F72';
+        banner.textContent = iDeg === 0
+          ? 'Chiếu vuông góc (i = 0°): Tia sáng truyền thẳng qua mặt phân cách (r = 0°).'
+          : 'Khúc xạ & phản xạ đồng thời (r > i). Tăng i thì tia khúc xạ mờ dần.';
+      } else {
+        recLine.style.display = 'none';
+        arcR.setAttribute('d', '');
+        refLine.setAttribute('stroke-opacity', '1');
+        refLine.setAttribute('stroke-width', '4.2');
+        textR.style.display = 'none';
+        rValEl.textContent = 'Không có (PXTP)';
+
+        banner.style.background = '#FDEDEC';
+        banner.style.color = '#922B21';
+        banner.textContent = '⚡ PHẢN XẠ TOÀN PHẦN (i ≥ i_th): Không còn tia khúc xạ, toàn bộ tia sáng phản xạ trở lại!';
+      }
+    }
+
+    /* ---------- 6. HÌNH MINH HỌA ẢO ẢNH & SỢI QUANG ---------- */
+    function setMirageView(mode) {
+      const farGroup = document.getElementById('mirage-far-group');
+      const nearGroup = document.getElementById('mirage-near-group');
+      const btnFar = document.getElementById('btn-mirage-far');
+      const btnNear = document.getElementById('btn-mirage-near');
+
+      if (mode === 'far') {
+        farGroup.style.display = 'block';
+        nearGroup.style.display = 'none';
+        btnFar.classList.add('active');
+        btnNear.classList.remove('active');
+      } else {
+        farGroup.style.display = 'none';
+        nearGroup.style.display = 'block';
+        btnFar.classList.remove('active');
+        btnNear.classList.add('active');
+      }
+    }
+
+    let fiberPulsing = false;
+    function toggleFiberPulse() {
+      fiberPulsing = !fiberPulsing;
+      const ray = document.getElementById('fiber-ray');
+      const btn = document.getElementById('btn-fiber-pulse');
+      if (fiberPulsing) {
+        ray.classList.add('fiber-pulse');
+        btn.classList.add('active');
+        btn.textContent = '⏸ Dừng xung ánh sáng';
+      } else {
+        ray.classList.remove('fiber-pulse');
+        btn.classList.remove('active');
+        btn.textContent = '▶ Chạy xung ánh sáng';
+      }
+    }
+
+    /* ---------- 7. QUẢN LÝ KHO TƯ LIỆU: VIDEO YOUTUBE & LINK TRANG WEB ---------- */
+    const LS_KEY_VIDEOS = 'khtn9_bai6_videos_store_v2';
+    const LS_KEY_WEBLINKS = 'khtn9_bai6_weblinks_store_v2';
+
+    /* BEGIN_EMBEDDED_RESOURCES */
+    const DEFAULT_VIDEOS = [
+  {
+    "id": "yt_1795837103187",
+    "title": "III. Sợi Quang",
+    "url": "https://youtu.be/uT6zvRW03wg?si=UU1tBOwSP3dF9K_1",
+    "videoId": "uT6zvRW03wg"
+  },
+  {
+    "id": "yt_1795837081859",
+    "title": "III. Giải thích ảnh ảo trên Sa mạc",
+    "url": "https://www.youtube.com/watch?v=H4JhNF3rMTk",
+    "videoId": "H4JhNF3rMTk"
+  },
+  {
+    "id": "yt_1795837050491",
+    "title": "I. Thí nghiệm Phản xạ toàn phần",
+    "url": "https://youtu.be/H0q3hv6g1UU?si=CaHVvU4waBPl96NV",
+    "videoId": "H0q3hv6g1UU"
+  },
+  {
+    "id": "yt_1795837020939",
+    "title": "I. Thí nghiệm ảo pxtp",
+    "url": "https://youtu.be/CGSkkGB_R2k?si=0-yvF9zHNE1SUo0j",
+    "videoId": "CGSkkGB_R2k"
+  }
+];
+
+    const DEFAULT_LINKS = [
+  {
+    "id": "web_1795837230627",
+    "title": "Hệ thống luyện tập Vật lý 9",
+    "url": "https://thaythoc2.github.io/vatly9/",
+    "host": "thaythoc2.github.io"
+  },
+  {
+    "id": "web_1795837183971",
+    "title": "Mô Phỏng khúc xạ, phản xạ toàn phần",
+    "url": "https://l9-kxa-pxatoanphan-thanhtram.netlify.app/",
+    "host": "l9-kxa-pxatoanphan-thanhtram.netlify.app"
+  },
+  {
+    "id": "web_1795837136324",
+    "title": "Sách giáo khoa bài 6",
+    "url": "https://drive.google.com/drive/folders/1BzjqHyzMPygr2w2kC1-OYOHde5o8Ngi_",
+    "host": "drive.google.com"
+  }
+];
+    /* END_EMBEDDED_RESOURCES */
+
+    let videoList = [];
+    let webLinkList = [];
+
+    function parseYoutubeVideoId(rawUrl) {
+      if (!rawUrl) return null;
+      const pattern = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
+      const match = rawUrl.trim().match(pattern);
+      return match ? match[1] : null;
+    }
+
+    function normalizeUrl(rawUrl) {
+      let url = rawUrl.trim();
+      if (!url) return null;
+      if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+      try {
+        const u = new URL(url);
+        return u.href;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function escapeText(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadStoredResources() {
+      try {
+        const vData = localStorage.getItem(LS_KEY_VIDEOS);
+        if (vData !== null) {
+          const parsedV = JSON.parse(vData);
+          const mergedV = [...parsedV];
+          DEFAULT_VIDEOS.forEach(defItem => {
+            if (!mergedV.some(item => item.videoId === defItem.videoId || item.id === defItem.id)) {
+              mergedV.push(defItem);
+            }
+          });
+          videoList = parsedV.length === 0 && vData === '[]' ? [] : mergedV;
+        } else {
+          videoList = DEFAULT_VIDEOS.map(item => ({ ...item }));
+        }
+      } catch (e) {
+        videoList = DEFAULT_VIDEOS.map(item => ({ ...item }));
+      }
+
+      try {
+        const wData = localStorage.getItem(LS_KEY_WEBLINKS);
+        if (wData !== null) {
+          const parsedW = JSON.parse(wData);
+          const mergedW = [...parsedW];
+          DEFAULT_LINKS.forEach(defItem => {
+            if (!mergedW.some(item => item.url === defItem.url || item.id === defItem.id)) {
+              mergedW.push(defItem);
+            }
+          });
+          webLinkList = parsedW.length === 0 && wData === '[]' ? [] : mergedW;
+        } else {
+          webLinkList = DEFAULT_LINKS.map(item => ({ ...item }));
+        }
+      } catch (e) {
+        webLinkList = DEFAULT_LINKS.map(item => ({ ...item }));
+      }
+
+      updateAllResourceBadges();
+      renderVideos();
+      renderWebLinks();
+    }
+
+    function resetToDefaultResources() {
+      videoList = DEFAULT_VIDEOS.map(item => ({ ...item }));
+      webLinkList = DEFAULT_LINKS.map(item => ({ ...item }));
+      try {
+        localStorage.removeItem(LS_KEY_VIDEOS);
+        localStorage.removeItem(LS_KEY_WEBLINKS);
+      } catch (e) {}
+      updateAllResourceBadges();
+      renderVideos();
+      renderWebLinks();
+      showNotice('notice-yt', '✅ Đã khôi phục đầy đủ danh sách video và trang web mặc định!', false);
+    }
+
+    function exportStandaloneHtml() {
+      try {
+        stopPlayer();
+        const rawDocHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const embeddedBlock =
+          '/* BEGIN_EMBEDDED_RESOURCES */\n' +
+          '    const DEFAULT_VIDEOS = ' + JSON.stringify(videoList, null, 2) + ';\n\n' +
+          '    const DEFAULT_LINKS = ' + JSON.stringify(webLinkList, null, 2) + ';\n' +
+          '    /* END_EMBEDDED_RESOURCES */';
+
+        const updatedHtml = rawDocHtml.replace(
+          /\/\* BEGIN_EMBEDDED_RESOURCES \*\/[\s\S]*?\/\* END_EMBEDDED_RESOURCES \*\//,
+          embeddedBlock
+        );
+
+        const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+        const downloadUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = downloadUrl;
+        link.download = 'Bai6_PhanXaToanPhan_DongGoi.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
+
+        showNotice('notice-yt', '🎉 Đã tải về file "Bai6_PhanXaToanPhan_DongGoi.html" chứa trọn bộ link của thầy!', false);
+      } catch (err) {
+        showNotice('notice-yt', '⚠️ Không thể xuất file tự động trên trình duyệt này.', true);
+      }
+    }
+
+    function persistVideos() {
+      try {
+        localStorage.setItem(LS_KEY_VIDEOS, JSON.stringify(videoList));
+      } catch (e) {}
+      updateAllResourceBadges();
+    }
+
+    function persistWebLinks() {
+      try {
+        localStorage.setItem(LS_KEY_WEBLINKS, JSON.stringify(webLinkList));
+      } catch (e) {}
+      updateAllResourceBadges();
+    }
+
+    function updateAllResourceBadges() {
+      document.getElementById('nav-total-count').textContent = videoList.length + webLinkList.length;
+      document.getElementById('yt-badge-count').textContent = videoList.length + ' video';
+      document.getElementById('web-badge-count').textContent = webLinkList.length + ' trang web';
+    }
+
+    function openResourceModal() {
+      document.getElementById('resource-modal').classList.add('open');
+      renderVideos();
+      renderWebLinks();
+    }
+
+    function closeResourceModal() {
+      document.getElementById('resource-modal').classList.remove('open');
+      stopPlayer();
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'resource-modal') {
+        closeResourceModal();
+      }
+    }
+
+    function stopPlayer() {
+      document.getElementById('yt-player-iframe').src = '';
+      document.getElementById('player-stage').classList.remove('active');
+    }
+
+    function showNotice(elementId, message, isError) {
+      const el = document.getElementById(elementId);
+      el.textContent = message;
+      el.style.color = isError ? '#C0392B' : '#0E6251';
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3500);
+    }
+
+    function handleAddVideo() {
+      const titleInput = document.getElementById('input-yt-title');
+      const urlInput = document.getElementById('input-yt-url');
+      const rawUrl = urlInput.value.trim();
+      const videoId = parseYoutubeVideoId(rawUrl);
+
+      if (!videoId) {
+        showNotice('notice-yt', '⚠️ Đường link YouTube chưa đúng định dạng. Vui lòng kiểm tra lại!', true);
+        return;
+      }
+
+      const title = titleInput.value.trim() || ('Video bài giảng #' + (videoList.length + 1));
+      videoList.unshift({
+        id: 'yt_' + Date.now(),
+        title: title,
+        url: rawUrl,
+        videoId: videoId
+      });
+
+      titleInput.value = '';
+      urlInput.value = '';
+      persistVideos();
+      renderVideos();
+      playVideoItem(videoId, title, rawUrl);
+      showNotice('notice-yt', '✅ Đã lưu video YouTube vào bài giảng!', false);
+    }
+
+    function playVideoItem(videoId, title, rawUrl) {
+      const stage = document.getElementById('player-stage');
+      const iframe = document.getElementById('yt-player-iframe');
+      const titleEl = document.getElementById('player-title');
+      const extLink = document.getElementById('player-ext-link');
+
+      stage.classList.add('active');
+      iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+      titleEl.textContent = '🎬 ' + title;
+      extLink.href = rawUrl || ('https://www.youtube.com/watch?v=' + videoId);
+    }
+
+    function removeVideoItem(id) {
+      videoList = videoList.filter(item => item.id !== id);
+      persistVideos();
+      renderVideos();
+    }
+
+    function renderVideos() {
+      const container = document.getElementById('list-yt');
+      if (videoList.length === 0) {
+        container.innerHTML = '<div style="grid-column: 1 / -1; font-size: 0.85rem; color: #64748B; font-style: italic; background: #FFFFFF; padding: 12px 14px; border-radius: 10px; border: 1px dashed #F5B7B1;">Chưa có video YouTube nào được lưu. Thầy hãy nhập tên gợi nhớ và dán link YouTube ở phía trên rồi bấm "+ Lưu video".</div>';
+        return;
+      }
+
+      container.innerHTML = videoList.map(item => {
+        const safeTitle = escapeText(item.title);
+        const safeUrl = escapeText(item.url);
+        const jsTitle = item.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsUrl = item.url.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        return `
+          <div class="res-item">
+            <img class="res-thumb" src="https://img.youtube.com/vi/${item.videoId}/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('${item.videoId}', '${jsTitle}', '${jsUrl}')" title="Bấm để phát video" />
+            <div class="res-info">
+              <div class="res-title" title="${safeTitle}">${safeTitle}</div>
+              <div class="res-actions">
+                <button type="button" class="btn-mini play" onclick="playVideoItem('${item.videoId}', '${jsTitle}', '${jsUrl}')">▶ Phát video</button>
+                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+                <button type="button" class="btn-mini del" onclick="removeVideoItem('${item.id}')" title="Xóa video">🗑</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleAddWebLink() {
+      const titleInput = document.getElementById('input-web-title');
+      const urlInput = document.getElementById('input-web-url');
+      const validUrl = normalizeUrl(urlInput.value);
+
+      if (!validUrl) {
+        showNotice('notice-web', '⚠️ Địa chỉ trang web chưa hợp lệ. Vui lòng nhập đúng URL (VD: https://phet.colorado.edu/...).', true);
+        return;
+      }
+
+      let host = '';
+      try {
+        host = new URL(validUrl).hostname.replace(/^www\./, '');
+      } catch (e) {}
+
+      const title = titleInput.value.trim() || host || ('Trang web tư liệu #' + (webLinkList.length + 1));
+      webLinkList.unshift({
+        id: 'web_' + Date.now(),
+        title: title,
+        url: validUrl,
+        host: host
+      });
+
+      titleInput.value = '';
+      urlInput.value = '';
+      persistWebLinks();
+      renderWebLinks();
+      showNotice('notice-web', '✅ Đã lưu link trang web vào kho tư liệu!', false);
+    }
+
+    function removeWebLink(id) {
+      webLinkList = webLinkList.filter(item => item.id !== id);
+      persistWebLinks();
+      renderWebLinks();
+    }
+
+    function renderWebLinks() {
+      const container = document.getElementById('list-web');
+      if (webLinkList.length === 0) {
+        container.innerHTML = '<div style="grid-column: 1 / -1; font-size: 0.85rem; color: #64748B; font-style: italic; background: #FFFFFF; padding: 12px 14px; border-radius: 10px; border: 1px dashed #AED6F1;">Chưa có link trang web nào được lưu. Thầy có thể lưu nhanh link mô phỏng PhET, Azota, Google Forms... ở khung phía trên.</div>';
+        return;
+      }
+
+      container.innerHTML = webLinkList.map(item => {
+        const safeTitle = escapeText(item.title);
+        const safeUrl = escapeText(item.url);
+        const safeHost = escapeText(item.host || item.url);
+
+        return `
+          <div class="res-item">
+            <div class="res-info">
+              <div class="res-title" title="${safeTitle}">🌐 ${safeTitle}</div>
+              <div class="res-meta">${safeHost}</div>
+            </div>
+            <div class="res-actions">
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-mini open-web">↗ Mở trang web</a>
+              <button type="button" class="btn-mini del" onclick="removeWebLink('${item.id}')" title="Xóa link">🗑</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------- KHỞI CHẠY KHI TẢI TRANG ---------- */
+    window.onload = function () {
+      drawProtractorTicks('intro-ticks', 240, 160, 122, 114);
+      drawProtractorTicks('lab-ticks', 260, 175, 134, 125);
+      setIntroAngle(41);
+      updateLabSimulation();
+      loadStoredResources();
+    };
+  </script>
+
+</body></html>

@@ -14,12 +14,16 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Thanh điều hướng về Trang chủ -->
   <header class="bg-blue-900 text-white shadow sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <a href="index.html" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
-        ← Trang chủ (17 bài)
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          ← Trang chủ (17 bài)
+        </a>
+        <a href="bai7_lythuyet.html" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition shadow-sm">
+          🎬 Bài giảng Lý thuyết
+        </a>
+      </div>
       <span id="lessonTopic" class="text-xs font-semibold bg-blue-700 px-3 py-1 rounded-full">Quang học</span>
     </div>
   </header>
@@ -27,35 +31,32 @@
   <main class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full">
     <h1 id="lessonTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4">Bài 7. Lăng kính</h1>
 
-    <!-- Nhập nhanh tên lớp -->
     <div class="bg-white p-3.5 rounded-2xl border border-slate-200 mb-5 flex flex-wrap gap-2.5 items-center justify-between">
       <div class="flex flex-wrap gap-2 flex-1">
-        <input id="stuName" type="text" placeholder="Họ và tên học sinh..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm flex-1 min-w-[180px]">
-        <select id="stuClass" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white">
-          <option value="">-- Lớp --</option>
-          <option value="9/1">9/1</option><option value="9/2">9/2</option>
-          <option value="9/3">9/3</option><option value="9/4">9/4</option>
-          <option value="9/5">9/5</option><option value="9/6">9/6</option>
-          <option value="9/7">9/7</option><option value="9/8">9/8</option>
-        </select>
+        <input id="stuName" type="text" placeholder="Họ và tên học sinh..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm flex-1 min-w-[180px] focus:ring-2 focus:ring-blue-500 outline-none">
+        <input id="stuClass" type="text" placeholder="Lớp (vd: 9A1, 9D3...)" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm w-36 uppercase font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
       </div>
-      <div class="flex gap-2">
-        <button id="btnTabTheory" onclick="switchTab('theory')" class="px-4 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200">📖 Lý thuyết</button>
+      <div class="flex flex-wrap gap-2">
+        <a href="bai7_lythuyet.html" class="px-4 py-2 rounded-xl font-bold text-sm bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300 flex items-center gap-1.5 transition">
+          🖥️ Dạy Lý thuyết (bai7_lythuyet.html)
+        </a>
+        <button id="btnTabTheory" onclick="switchTab('theory')" class="px-4 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200">📖 Tóm tắt</button>
         <button id="btnTabQuiz" onclick="switchTab('quiz')" class="px-4 py-2 rounded-xl font-bold text-sm bg-blue-700 text-white shadow">✍️ Luyện tập & Kiểm tra</button>
       </div>
     </div>
 
-    <!-- Tab 1: Tóm tắt lý thuyết -->
     <section id="tabTheory" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm leading-relaxed space-y-3">
       <div id="theoryContent"></div>
-      <div class="pt-4 border-t">
+      <div class="pt-4 border-t flex flex-wrap gap-3">
+        <a href="bai7_lythuyet.html" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-5 py-2.5 rounded-xl font-bold text-sm inline-flex items-center gap-1.5">
+          🎬 Mở trang bài giảng chi tiết (bai7_lythuyet.html)
+        </a>
         <button onclick="switchTab('quiz')" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl font-bold text-sm">
           Chuyển sang làm bài tập →
         </button>
       </div>
     </section>
 
-    <!-- Tab 2: Luyện tập & Kiểm tra -->
     <section id="tabQuiz">
       <div id="resultBanner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl p-5 mb-5 shadow-md">
         <div class="flex flex-wrap items-center justify-between gap-4">
@@ -66,7 +67,7 @@
             <div id="syncStatus" class="text-xs mt-1.5 font-semibold bg-black/20 inline-block px-2.5 py-1 rounded-lg"></div>
           </div>
           <button onclick="startQuiz(currentMode)" class="bg-white text-emerald-800 hover:bg-emerald-50 px-4 py-2 rounded-xl font-bold text-sm shadow">
-            🔄 Làm đề mới (Xáo câu)
+            🔄 Làm lại (Đề mới)
           </button>
         </div>
       </div>
@@ -74,74 +75,386 @@
       <div class="bg-white p-3.5 rounded-2xl border border-slate-200 mb-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <span class="text-xs font-bold text-slate-500">Chế độ:</span>
-          <button id="btnModePractice" onclick="startQuiz('practice')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Luyện tập (Xem giải ngay)</button>
-          <button id="btnModeExam" onclick="startQuiz('exam')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">Kiểm tra (Tính giờ)</button>
+          <button id="btnModePractice" onclick="startQuiz('practice')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Luyện tập (Theo mục SGK)</button>
+          <button id="btnModeExam" onclick="startQuiz('exam')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">Kiểm tra (Xáo câu & tính giờ)</button>
         </div>
         <div id="timerBox" class="hidden text-sm font-extrabold text-rose-600 bg-rose-50 px-3 py-1 rounded-lg border border-rose-200">
-          ⏱️ Còn lại: <span id="timerText">10:00</span>
+          ⏱️ Thời gian làm bài: <span id="timerText">00:00</span>
         </div>
       </div>
 
       <div id="questionList" class="space-y-4"></div>
 
       <div class="mt-6 text-center">
-        <button id="submitBtn" onclick="submitQuiz(false)" class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-3.5 rounded-2xl font-extrabold text-base shadow-lg transition">
+        <button id="submitBtn" onclick="submitQuiz()" class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-3.5 rounded-2xl font-extrabold text-base shadow-lg transition">
           📩 NỘP BÀI & CHẤM ĐIỂM
         </button>
       </div>
     </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- DỮ LIỆU RIÊNG CỦA BÀI HỌC (Thầy chỉnh sửa / thêm câu hỏi tại đây)     -->
-  <!-- ===================================================================== -->
   <script>
     const LESSON_DATA = {
-  "id": 7,
-  "topic": "Quang học",
-  "title": "Bài 7. Lăng kính",
-  "examMinutes": 10,
-  "theoryHTML": "\n      <h3 class=\"font-bold text-lg text-blue-800\">I. Cấu tạo và đường truyền tia sáng qua lăng kính</h3>\n      <ul class=\"list-disc pl-5 space-y-1 text-sm\">\n        <li>Lăng kính là một khối chất trong suốt, đồng chất (thủy tinh, nhựa...), thường có dạng lăng trụ tam giác.</li>\n        <li>Khi chiếu tia sáng đơn sắc từ không khí tới mặt bên của lăng kính, tia ló ra khỏi lăng kính luôn bị <strong>lệch về phía đáy</strong> so với tia tới.</li>\n      </ul>\n      <h3 class=\"font-bold text-lg text-blue-800 mt-3\">II. Sự tán sắc ánh sáng</h3>\n      <p class=\"text-sm\">Khi chiếu chùm ánh sáng trắng hẹp qua lăng kính, chùm tia ló bị tách thành dải màu biến thiên liên tục từ đỏ đến tím (đỏ, cam, vàng, lục, lam, chàm, tím). Tia đỏ lệch ít nhất, tia tím lệch nhiều nhất.</p>\n    ",
-  "questions": [
-    {
-      "type": "mcq",
-      "question": "Khi chiếu một tia sáng đơn sắc qua lăng kính đặt trong không khí, tia ló ra khỏi lăng kính có đặc điểm gì?",
-      "options": [
-        "Lệch về phía đáy của lăng kính so với tia tới",
-        "Lệch về phía đỉnh (cạnh) của lăng kính",
-        "Luôn truyền thẳng không đổi hướng",
-        "Bị phản xạ ngược lại hoàn toàn"
-      ],
-      "answer": 0,
-      "explanation": "Do chiết suất lăng kính lớn hơn không khí nên qua hai lần khúc xạ, tia ló luôn bị lệch về phía đáy lăng kính."
-    },
-    {
-      "type": "mcq",
-      "question": "Trong hiện tượng tán sắc ánh sáng trắng qua lăng kính, ánh sáng đơn sắc nào bị lệch ít nhất?",
-      "options": [
-        "Ánh sáng đỏ",
-        "Ánh sáng tím",
-        "Ánh sáng lục",
-        "Ánh sáng vàng"
-      ],
-      "answer": 0,
-      "explanation": "Chiết suất của thủy tinh đối với ánh sáng đỏ là nhỏ nhất nên tia đỏ bị lệch ít nhất, tia tím bị lệch nhiều nhất."
-    },
-    {
-      "type": "tf",
-      "question": "Lăng kính tạo ra màu sắc bằng cách nhuộm màu cho ánh sáng trắng chứ bản thân ánh sáng trắng chỉ có một màu duy nhất.",
-      "answer": false,
-      "explanation": "Sai. Ánh sáng trắng là hỗn hợp của vô số ánh sáng đơn sắc có màu biến thiên liên tục từ đỏ đến tím; lăng kính chỉ có tác dụng tách các màu đó ra."
-    },
-    {
-      "type": "short",
-      "question": "Trong dải màu cầu vồng cơ bản thu được khi tán sắc ánh sáng trắng qua lăng kính (đỏ, cam, vàng, lục, lam, chàm, tím) có bao nhiêu màu đặc trưng?",
-      "answer": "7",
-      "unit": "màu",
-      "explanation": "Có 7 màu cơ bản: Đỏ, cam, vàng, lục, lam, chàm, tím."
-    }
-  ]
-};
+      id: 7,
+      topic: 'Quang học',
+      title: 'Bài 7. Lăng kính',
+      theoryHTML: `
+        <h3 class="font-bold text-lg text-blue-800">I. Cấu tạo của lăng kính</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm">
+          <li><strong>Khái niệm:</strong> Lăng kính là một khối trong suốt, đồng chất (thủy tinh, nhựa,...), được giới hạn bởi hai mặt phẳng không song song, thường có dạng lăng trụ hình tam giác.</li>
+          <li><strong>Các phần tử:</strong> Hai mặt bên, cạnh (giao tuyến hai mặt bên), đáy (mặt đối diện cạnh), góc chiết quang $A$ (góc hợp bởi hai mặt bên) và mặt phẳng tiết diện chính (vuông góc với các cạnh).</li>
+          <li><strong>Đặc trưng quang học:</strong> Góc chiết quang $A$ và chiết suất $n$ của chất làm lăng kính.</li>
+        </ul>
+
+        <h3 class="font-bold text-lg text-blue-800 mt-4">II. Hiện tượng tán sắc ánh sáng</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm">
+          <li><strong>Tán sắc ánh sáng:</strong> Khi chiếu chùm sáng trắng hẹp qua lăng kính, ta thu được dải màu liên tục từ đỏ đến tím (đỏ, da cam, vàng, lục, lam, chàm, tím) gọi là quang phổ của ánh sáng trắng. Lăng kính có tác dụng tách riêng các chùm sáng màu có sẵn trong ánh sáng trắng.</li>
+          <li><strong>Ánh sáng đơn sắc:</strong> Là ánh sáng có một màu nhất định và không bị tán sắc khi đi qua lăng kính.</li>
+        </ul>
+
+        <h3 class="font-bold text-lg text-blue-800 mt-4">III. Sự truyền ánh sáng đơn sắc qua lăng kính</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm">
+          <li>Khi tia sáng truyền từ không khí vào mặt bên của lăng kính, tia khúc xạ lệch lại gần pháp tuyến; khi truyền từ lăng kính ra không khí, tia ló lệch xa pháp tuyến. Kết quả là <strong>tia ló luôn bị lệch về phía đáy</strong> so với tia tới.</li>
+          <li><strong>Giải thích tán sắc:</strong> Chiết suất của lăng kính đối với các ánh sáng đơn sắc là khác nhau: nhỏ nhất với tia đỏ (lệch ít nhất) và lớn nhất với tia tím (lệch nhiều nhất).</li>
+        </ul>
+
+        <h3 class="font-bold text-lg text-blue-800 mt-4">IV. Màu sắc của vật</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm">
+          <li>Màu sắc của vật được nhìn thấy phụ thuộc vào màu sắc của ánh sáng bị vật đó hấp thụ và phản xạ.</li>
+          <li>Dưới ánh sáng trắng, vật có màu nào là do nó phản xạ ánh sáng màu đó vào mắt và hấp thụ các màu còn lại. Vật màu trắng phản xạ hầu hết các màu; vật màu đen hấp thụ tất cả các ánh sáng màu và không có ánh sáng phản xạ.</li>
+          <li><strong>Tấm lọc màu:</strong> Tấm lọc màu nào thì hấp thụ ít ánh sáng màu đó và hấp thụ mạnh ánh sáng các màu khác.</li>
+        </ul>
+      `,
+      questions: [
+        // ==========================================
+        // MỤC I. CẤU TẠO CỦA LĂNG KÍNH (5 TN, 1 Đ/S)
+        // ==========================================
+        {
+          type: 'mcq', section: 'I. Cấu tạo của lăng kính', level: 'Biết',
+          question: 'Lăng kính là một khối chất trong suốt, đồng chất, thường có dạng hình gì?',
+          options: [
+            'Lăng trụ tam giác.',
+            'Hình cầu rỗng.',
+            'Hình trụ tròn xoay.',
+            'Hình chóp tứ giác đều.'
+          ],
+          answer: 0, // A
+          explanation: 'Theo mục I SGK, lăng kính là một khối trong suốt, đồng chất, được giới hạn bởi hai mặt phẳng không song song, thường có dạng lăng trụ hình tam giác.'
+        },
+        {
+          type: 'mcq', section: 'I. Cấu tạo của lăng kính', level: 'Biết',
+          question: 'Về phương diện quang học, một lăng kính được đặc trưng bởi hai đại lượng nào sau đây?',
+          options: [
+            'Khối lượng và chiều cao của lăng kính.',
+            'Góc chiết quang $A$ và chiết suất $n$ của chất làm lăng kính.',
+            'Diện tích đáy và màu sắc của lăng kính.',
+            'Thể tích và khối lượng riêng của chất làm lăng kính.'
+          ],
+          answer: 1, // B
+          explanation: 'Về phương diện quang học, một lăng kính được đặc trưng bởi góc chiết quang $A$ và chiết suất $n$ của chất làm lăng kính.'
+        },
+        {
+          type: 'mcq', section: 'I. Cấu tạo của lăng kính', level: 'Biết',
+          question: 'Góc hợp bởi hai mặt bên của lăng kính được gọi là:',
+          options: [
+            'Góc tới hạn.',
+            'Góc khúc xạ.',
+            'Góc chiết quang (hay góc ở đỉnh).',
+            'Góc lệch của tia sáng.'
+          ],
+          answer: 2, // C
+          explanation: 'Góc $A$ hợp bởi hai mặt bên của lăng kính được gọi là góc chiết quang hay góc ở đỉnh của lăng kính.'
+        },
+        {
+          type: 'mcq', section: 'I. Cấu tạo của lăng kính', level: 'Biết',
+          question: 'Trong cấu tạo của lăng kính, giao tuyến của hai mặt bên được gọi là gì?',
+          options: [
+            'Đáy của lăng kính.',
+            'Tiết diện chính của lăng kính.',
+            'Pháp tuyến của lăng kính.',
+            'Cạnh của lăng kính.'
+          ],
+          answer: 3, // D
+          explanation: 'Hai mặt phẳng giới hạn là các mặt bên; giao tuyến của hai mặt bên gọi là cạnh của lăng kính; mặt đối diện với cạnh là đáy.'
+        },
+        {
+          type: 'mcq', section: 'I. Cấu tạo của lăng kính', level: 'Hiểu',
+          question: 'Mặt phẳng tiết diện chính của lăng kính là mặt phẳng có đặc điểm nào sau đây?',
+          options: [
+            'Vuông góc với các cạnh của lăng kính.',
+            'Song song với một trong hai mặt bên của lăng kính.',
+            'Chứa cạnh của lăng kính và vuông góc với đáy.',
+            'Trùng với mặt đáy của lăng kính.'
+          ],
+          answer: 0, // A
+          explanation: 'Một mặt phẳng bất kì vuông góc với các cạnh của lăng kính được gọi là mặt phẳng tiết diện chính (thường biểu diễn bằng tam giác $ABC$).'
+        },
+        {
+          type: 'tf_group', section: 'I. Cấu tạo của lăng kính', level: 'Biết',
+          question: 'Quan sát hình dạng và cấu tạo của lăng kính (Hình 7.1, 7.2, 7.3 SGK), hãy xác định tính đúng/sai của các phát biểu sau:',
+          items: [
+            { text: 'a) Lăng kính là một khối chất trong suốt, đồng chất (thủy tinh, nhựa,...) giới hạn bởi hai mặt phẳng không song song.', answer: true },
+            { text: 'b) Mặt đối diện với cạnh của lăng kính được gọi là đáy của lăng kính.', answer: true },
+            { text: 'c) Góc chiết quang $A$ là góc hợp bởi một mặt bên và mặt đáy của lăng kính.', answer: false },
+            { text: 'd) Khi xét đường truyền tia sáng trong mặt phẳng tiết diện chính, lăng kính được biểu diễn bằng một tam giác.', answer: true }
+          ],
+          explanation: 'a) Đúng. b) Đúng. c) Sai, góc chiết quang $A$ là góc hợp bởi hai mặt bên của lăng kính. d) Đúng.'
+        },
+
+        // ==========================================
+        // MỤC II. HIỆN TƯỢNG TÁN SẮC ÁNH SÁNG (5 TN, 1 Đ/S)
+        // ==========================================
+        {
+          type: 'mcq', section: 'II. Hiện tượng tán sắc ánh sáng', level: 'Biết',
+          question: 'Khi chiếu một chùm sáng trắng hẹp đi qua lăng kính, thứ tự các màu trong quang phổ thu được trên màn (từ phía đỉnh về phía đáy lăng kính) là:',
+          options: [
+            'Tím, chàm, lam, lục, vàng, da cam, đỏ.',
+            'Đỏ, da cam, vàng, lục, lam, chàm, tím.',
+            'Đỏ, vàng, da cam, lục, lam, tím, chàm.',
+            'Lục, vàng, đỏ, da cam, lam, chàm, tím.'
+          ],
+          answer: 1, // B
+          explanation: 'Quang phổ của ánh sáng trắng gồm dải màu biến thiên liên tục: đỏ, da cam, vàng, lục, lam, chàm, tím (tia đỏ lệch ít nhất, tia tím lệch nhiều nhất).'
+        },
+        {
+          type: 'mcq', section: 'II. Hiện tượng tán sắc ánh sáng', level: 'Biết',
+          question: 'Ánh sáng đơn sắc là ánh sáng có đặc điểm nào sau đây?',
+          options: [
+            'Gồm bảy màu cơ bản trộn lẫn với nhau.',
+            'Luôn bị tách thành dải màu cầu vồng khi đi qua lăng kính.',
+            'Có một màu nhất định và không bị tán sắc khi đi qua lăng kính.',
+            'Chỉ truyền thẳng, không bị khúc xạ khi đi qua lăng kính.'
+          ],
+          answer: 2, // C
+          explanation: 'Theo mục II SGK: Ánh sáng đơn sắc là ánh sáng có một màu nhất định và không bị tán sắc khi đi qua lăng kính.'
+        },
+        {
+          type: 'mcq', section: 'II. Hiện tượng tán sắc ánh sáng', level: 'Hiểu',
+          question: 'Trong hiện tượng tán sắc ánh sáng trắng qua lăng kính, vai trò thực sự của lăng kính là gì?',
+          options: [
+            'Nhuộm màu cho chùm ánh sáng trắng thành nhiều màu khác nhau.',
+            'Tạo ra các màu sắc mới chưa có trong ánh sáng trắng.',
+            'Hấp thụ toàn bộ ánh sáng trắng rồi tự phát ra ánh sáng màu.',
+            'Tách riêng các chùm sáng màu có sẵn trong chùm sáng trắng cho mỗi chùm đi theo một phương khác nhau.'
+          ],
+          answer: 3, // D
+          explanation: 'Ánh sáng trắng là hỗn hợp nhiều ánh sáng màu; lăng kính chỉ có tác dụng tách riêng các chùm sáng màu có sẵn đó theo các phương khác nhau.'
+        },
+        {
+          type: 'mcq', section: 'II. Hiện tượng tán sắc ánh sáng', level: 'Hiểu',
+          question: 'Trong Thí nghiệm 2 (SGK), khi lần lượt chắn khe sáng bằng tấm kính lọc sắc màu đỏ rồi màu tím trước khi chiếu qua lăng kính, ta quan sát thấy điều gì?',
+          options: [
+            'Cả hai tia đều không bị tách thành nhiều màu, tia tím lệch về phía đáy nhiều hơn tia đỏ.',
+            'Cả hai tia đều bị tách thành dải màu từ đỏ đến tím.',
+            'Tia đỏ bị lệch về phía đáy nhiều hơn tia tím.',
+            'Cả hai tia đều truyền thẳng không bị lệch khỏi phương ban đầu.'
+          ],
+          answer: 0, // A
+          explanation: 'Ánh sáng đỏ và tím qua tấm lọc sắc là ánh sáng đơn sắc nên không bị tán sắc; tia tím có góc lệch lớn hơn tia đỏ.'
+        },
+        {
+          type: 'mcq', section: 'II. Hiện tượng tán sắc ánh sáng', level: 'Vận dụng',
+          question: 'Hiện tượng cầu vồng xuất hiện trên bầu trời sau cơn mưa khi có nắng là kết quả của các hiện tượng vật lí nào xảy ra bên trong các giọt nước mưa li ti?',
+          options: [
+            'Chỉ có hiện tượng truyền thẳng ánh sáng.',
+            'Khúc xạ, phản xạ toàn phần và tán sắc ánh sáng.',
+            'Chỉ có hiện tượng hấp thụ ánh sáng của giọt nước.',
+            'Hiện tượng giao thoa và phát quang của không khí.'
+          ],
+          answer: 1, // B
+          explanation: 'Bên trong các giọt nước mưa li ti, tia sáng mặt trời bị khúc xạ, phản xạ toàn phần và tán sắc, tạo thành dải cung tròn nhiều màu gọi là cầu vồng.'
+        },
+        {
+          type: 'tf_group', section: 'II. Hiện tượng tán sắc ánh sáng', level: 'Hiểu',
+          question: 'Xét Thí nghiệm 1 và Thí nghiệm 2 về hiện tượng tán sắc ánh sáng qua lăng kính (SGK trang 35–36), hãy chọn Đúng hoặc Sai cho mỗi nhận định:',
+          items: [
+            { text: 'a) Dải màu biến thiên liên tục từ đỏ đến tím thu được trên màn gọi là quang phổ của ánh sáng trắng.', answer: true },
+            { text: 'b) Ánh sáng trắng phát ra từ Mặt Trời hay đèn sợi đốt là ánh sáng đơn sắc.', answer: false },
+            { text: 'c) Khi chiếu tia sáng màu đỏ qua lăng kính, tia ló vẫn có màu đỏ nhưng bị lệch về phía đáy lăng kính.', answer: true },
+            { text: 'd) Nếu quay nhanh đĩa bìa cứng tô đủ 7 màu cầu vồng (Hình 7.12), mắt ta sẽ thấy đĩa gần như có màu trắng.', answer: true }
+          ],
+          explanation: 'a) Đúng. b) Sai, ánh sáng trắng là hỗn hợp của nhiều ánh sáng màu khác nhau. c) Đúng, ánh sáng đỏ là đơn sắc nên không tán sắc nhưng vẫn bị khúc xạ lệch về đáy. d) Đúng, 7 màu kết hợp tạo lại cảm giác ánh sáng trắng.'
+        },
+
+        // ==========================================
+        // MỤC III. SỰ TRUYỀN ÁNH SÁNG ĐƠN SẮC QUA LĂNG KÍNH (5 TN, 1 Đ/S, 4 TLN)
+        // ==========================================
+        {
+          type: 'mcq', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Biết',
+          question: 'Khi một tia sáng đơn sắc truyền từ không khí tới mặt bên của lăng kính thủy tinh rồi ló ra ngoài không khí, tia ló có đặc điểm nào sau đây?',
+          options: [
+            'Lệch về phía đỉnh (cạnh) của lăng kính so với tia tới.',
+            'Luôn truyền thẳng cùng phương với tia tới.',
+            'Lệch về phía đáy của lăng kính so với tia tới.',
+            'Luôn song song với mặt đáy của lăng kính.'
+          ],
+          answer: 2, // C
+          explanation: 'Theo mục III SGK, khi tia sáng truyền từ không khí đến mặt bên của lăng kính thì tia ló ra khỏi lăng kính luôn lệch về phía đáy so với tia tới.'
+        },
+        {
+          type: 'mcq', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Biết',
+          question: 'Góc lệch $D$ của tia sáng khi đi qua lăng kính là góc hợp bởi:',
+          options: [
+            'Tia tới và pháp tuyến tại mặt bên thứ nhất.',
+            'Hai mặt bên của lăng kính.',
+            'Tia khúc xạ bên trong lăng kính và mặt đáy.',
+            'Phương của tia tới $SI$ và phương của tia ló $JR$.'
+          ],
+          answer: 3, // D
+          explanation: 'Theo Hình 7.6 SGK, góc $D$ hợp bởi tia tới $SI$ và tia ló $JR$ được gọi là góc lệch của tia sáng khi đi qua lăng kính.'
+        },
+        {
+          type: 'mcq', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Hiểu',
+          question: 'Khi tia sáng đơn sắc truyền từ không khí vào mặt bên $AB$ của lăng kính thủy tinh, tại sao tia khúc xạ $IJ$ lại lệch gần pháp tuyến hơn so với tia tới $SI$?',
+          options: [
+            'Vì thủy tinh có chiết suất lớn hơn không khí ($n > 1$) nên $r_1 < i_1$.',
+            'Vì thủy tinh có chiết suất nhỏ hơn không khí ($n < 1$) nên $r_1 < i_1$.',
+            'Vì tia sáng đi vuông góc với mặt bên $AB$ của lăng kính.',
+            'Vì xảy ra hiện tượng phản xạ toàn phần tại mặt bên $AB$.'
+          ],
+          answer: 0, // A
+          explanation: 'Ánh sáng truyền từ không khí ($n_0 \\approx 1$) sang thủy tinh ($n > 1$) nên $\\sin r_1 = \\frac{\\sin i_1}{n} < \\sin i_1 \\Rightarrow r_1 < i_1$, tia khúc xạ lệch gần pháp tuyến.'
+        },
+        {
+          type: 'mcq', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Hiểu',
+          question: 'Nguyên nhân nào gây ra hiện tượng tán sắc ánh sáng trắng khi đi qua lăng kính?',
+          options: [
+            'Chiết suất của lăng kính như nhau đối với mọi ánh sáng màu.',
+            'Chiết suất của lăng kính đối với các ánh sáng đơn sắc khác nhau là khác nhau (nhỏ nhất với tia đỏ, lớn nhất với tia tím).',
+            'Góc chiết quang của lăng kính thay đổi theo từng màu ánh sáng.',
+            'Tia đỏ bị hấp thụ trong lăng kính còn tia tím truyền thẳng.'
+          ],
+          answer: 1, // B
+          explanation: 'Do chiết suất của lăng kính tăng dần từ màu đỏ đến màu tím nên các tia màu khác nhau bị khúc xạ với góc lệch khác nhau (đỏ lệch ít nhất, tím lệch nhiều nhất).'
+        },
+        {
+          type: 'mcq', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Vận dụng',
+          question: 'Xét đường đi của tia sáng đơn sắc qua lăng kính đặt trong không khí: tại mặt bên thứ nhất (từ không khí vào lăng kính) và mặt bên thứ hai (từ lăng kính ra không khí), chiều lệch của tia sáng so với pháp tuyến lần lượt là:',
+          options: [
+            'Lệch xa pháp tuyến ở mặt 1, lệch gần pháp tuyến ở mặt 2.',
+            'Đều lệch gần pháp tuyến ở cả hai mặt bên.',
+            'Lệch gần pháp tuyến ở mặt 1, lệch xa pháp tuyến ở mặt 2.',
+            'Đều lệch xa pháp tuyến ở cả hai mặt bên.'
+          ],
+          answer: 2, // C
+          explanation: 'Vào lăng kính ($n_1 < n_2$): lệch gần pháp tuyến; ra khỏi lăng kính ($n_1 > n_2$): lệch xa pháp tuyến. Cả hai lần khúc xạ đều bẻ tia sáng về phía đáy.'
+        },
+        {
+          type: 'tf_group', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Vận dụng',
+          question: 'Chiếu một chùm sáng hẹp gồm hai ánh sáng đơn sắc đỏ và tím từ không khí tới mặt bên $AB$ của một lăng kính thủy tinh đặt trong không khí (cùng góc tới $i_1$). Xét tính đúng/sai của các phát biểu sau:',
+          items: [
+            { text: 'a) Khi đi vào lăng kính, tia tím bị khúc xạ lệch gần pháp tuyến hơn tia đỏ ($r_{1\\text{ tím}} < r_{1\\text{ đỏ}}$).', answer: true },
+            { text: 'b) Khi ló ra khỏi mặt bên $AC$, cả hai tia đều bị lệch về phía đáy của lăng kính.', answer: true },
+            { text: 'c) Góc lệch của tia sáng màu đỏ lớn hơn góc lệch của tia sáng màu tím.', answer: false },
+            { text: 'd) Khi truyền từ lăng kính ra không khí tại mặt bên $AC$, tia khúc xạ $JR$ lệch xa pháp tuyến hơn so với tia tới $IJ$.', answer: true }
+          ],
+          explanation: 'a) Đúng, vì $n_{\\text{tím}} > n_{\\text{đỏ}}$ nên $\\sin r_{1\\text{ tím}} < \\sin r_{1\\text{ đỏ}}$. b) Đúng. c) Sai, tia tím bị lệch nhiều nhất nên $D_{\\text{tím}} > D_{\\text{đỏ}}$. d) Đúng, vì truyền từ thủy tinh ra không khí.'
+        },
+        {
+          type: 'short', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Vận dụng',
+          question: 'Một lăng kính thủy tinh có chiết suất $n = 1,41$ đặt trong không khí ($n_0 = 1$). Chiếu tia sáng đơn sắc tới mặt bên $AB$ của lăng kính với góc tới $i_1 = 45^\\circ$ (bài tập 2 trang 37 SGK). Tính góc khúc xạ $r_1$ tại mặt bên $AB$ theo đơn vị độ (làm tròn đến 1 chữ số thập phân, gồm 4 kí tự).',
+          answer: '30,1',
+          unit: 'độ',
+          explanation: 'Áp dụng định luật khúc xạ tại $I$: $\\sin r_1 = \\frac{\\sin i_1}{n} = \\frac{\\sin 45^\\circ}{1,41} \\approx \\frac{0,7071}{1,41} \\approx 0,5015 \\Rightarrow r_1 \\approx 30,1^\\circ$ (4 kí tự: 30,1).'
+        },
+        {
+          type: 'short', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Vận dụng',
+          question: 'Một lăng kính có mặt phẳng tiết diện chính là tam giác đều ($A = 60^\\circ$). Tia sáng đơn sắc đi vào mặt bên $AB$ có góc khúc xạ $r_1 = 25,5^\\circ$. Biết hệ thức hình học trong lăng kính là $r_1 + i_2 = A$. Tính góc tới $i_2$ của tia sáng tại mặt bên $AC$ theo đơn vị độ (gồm 4 kí tự).',
+          answer: '34,5',
+          unit: 'độ',
+          explanation: 'Ta có $i_2 = A - r_1 = 60^\\circ - 25,5^\\circ = 34,5^\\circ$ (4 kí tự: 34,5).'
+        },
+        {
+          type: 'short', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Vận dụng',
+          question: 'Một tia sáng đơn sắc đi qua lăng kính có góc chiết quang $A = 60^\\circ$ với góc tới mặt bên thứ nhất $i_1 = 45^\\circ$ và góc ló tại mặt bên thứ hai $r_2 = 45^\\circ$. Biết góc lệch tính bằng $D = i_1 + r_2 - A$. Tính góc lệch $D$ theo đơn vị độ (viết dạng số thập phân gồm 4 kí tự, có 1 chữ số sau dấu phẩy).',
+          answer: '30,0',
+          unit: 'độ',
+          explanation: 'Góc lệch của tia sáng qua lăng kính: $D = 45^\\circ + 45^\\circ - 60^\\circ = 30,0^\\circ$ (4 kí tự: 30,0).'
+        },
+        {
+          type: 'short', section: 'III. Sự truyền ánh sáng đơn sắc qua lăng kính', level: 'Vận dụng',
+          question: 'Chiếu một tia sáng đơn sắc từ không khí ($n_0 = 1$) vào mặt bên của một lăng kính với góc tới $i_1 = 60^\\circ$, đo được góc khúc xạ bên trong lăng kính là $r_1 = 35^\\circ$. Tính chiết suất $n$ của chất làm lăng kính đối với ánh sáng đó (làm tròn đến 2 chữ số thập phân, gồm 4 kí tự).',
+          answer: '1,51',
+          unit: '',
+          explanation: 'Chiết suất của lăng kính: $n = \\frac{\\sin i_1}{\\sin r_1} = \\frac{\\sin 60^\\circ}{\\sin 35^\\circ} \\approx \\frac{0,8660}{0,5736} \\approx 1,51$ (4 kí tự: 1,51).'
+        },
+
+        // ==========================================
+        // MỤC IV. MÀU SẮC CỦA VẬT (5 TN, 1 Đ/S)
+        // ==========================================
+        {
+          type: 'mcq', section: 'IV. Màu sắc của vật', level: 'Biết',
+          question: 'Màu sắc của một vật được nhìn thấy phụ thuộc vào yếu tố nào?',
+          options: [
+            'Khối lượng và kích thước của vật.',
+            'Nhiệt độ của không khí xung quanh vật.',
+            'Khoảng cách từ vật đến nguồn điện.',
+            'Màu sắc của ánh sáng bị vật đó hấp thụ và phản xạ.'
+          ],
+          answer: 3, // D
+          explanation: 'Theo mục IV SGK: Màu sắc của một vật được nhìn thấy phụ thuộc vào màu sắc của ánh sáng bị vật đó hấp thụ và phản xạ.'
+        },
+        {
+          type: 'mcq', section: 'IV. Màu sắc của vật', level: 'Biết',
+          question: 'Vào ban ngày (dưới ánh sáng trắng), một vật có màu đen là do:',
+          options: [
+            'Vật hấp thụ tất cả các ánh sáng màu và không có ánh sáng phản xạ.',
+            'Vật phản xạ tất cả các ánh sáng màu truyền tới mắt.',
+            'Vật tự phát ra ánh sáng màu đen truyền tới mắt.',
+            'Vật chỉ phản xạ ánh sáng màu tím và màu chàm.'
+          ],
+          answer: 0, // A
+          explanation: 'Vật màu đen hấp thụ tất cả các ánh sáng màu và không có ánh sáng phản xạ. Ta nhận ra vật màu đen vì nó đặt cạnh các vật có màu sắc khác.'
+        },
+        {
+          type: 'mcq', section: 'IV. Màu sắc của vật', level: 'Hiểu',
+          question: 'Dưới ánh sáng Mặt Trời (ánh sáng trắng), ta nhìn thấy cánh hoa hướng dương có màu vàng và lá cây có màu xanh lục vì:',
+          options: [
+            'Cánh hoa hấp thụ ánh sáng vàng, còn lá cây hấp thụ ánh sáng xanh lục.',
+            'Cánh hoa phản xạ ánh sáng vàng (hấp thụ các màu khác), còn lá cây phản xạ ánh sáng xanh lục (hấp thụ các màu khác).',
+            'Cánh hoa và lá cây đều tự phát ra ánh sáng màu vàng và màu xanh lục.',
+            'Cánh hoa và lá cây đều phản xạ toàn bộ ánh sáng trắng.'
+          ],
+          answer: 1, // B
+          explanation: 'Dưới ánh sáng trắng, vật có màu nào là do nó phản xạ ánh sáng màu đó vào mắt ta và hấp thụ các màu còn lại.'
+        },
+        {
+          type: 'mcq', section: 'IV. Màu sắc của vật', level: 'Hiểu',
+          question: 'Khi chiếu chùm ánh sáng trắng qua một tấm lọc màu lục (Hình 7.11 SGK), ánh sáng ló ra sau tấm lọc có màu lục là do tấm lọc màu lục:',
+          options: [
+            'Hấp thụ mạnh ánh sáng màu lục và cho các màu khác đi qua.',
+            'Nhuộm tất cả các màu khác biến thành màu lục.',
+            'Hấp thụ ít ánh sáng màu lục và hấp thụ mạnh ánh sáng các màu khác.',
+            'Phản xạ toàn phần mọi ánh sáng màu khác.'
+          ],
+          answer: 2, // C
+          explanation: 'Theo SGK trang 38: Tấm lọc màu nào thì hấp thụ ít ánh sáng có màu đó nhưng hấp thụ mạnh ánh sáng có màu khác.'
+        },
+        {
+          type: 'mcq', section: 'IV. Màu sắc của vật', level: 'Vận dụng',
+          question: 'Đặt một bông hoa hồng có cánh màu đỏ (dưới ánh sáng trắng) vào trong phòng tối, rồi chiếu vào bông hoa một chùm ánh sáng đơn sắc màu lục. Khi đó ta nhìn thấy cánh hoa có màu gì?',
+          options: [
+            'Màu đỏ rực.',
+            'Màu lục sáng.',
+            'Màu trắng.',
+            'Gần như màu đen.'
+          ],
+          answer: 3, // D
+          explanation: 'Cánh hoa màu đỏ chỉ phản xạ tốt ánh sáng màu đỏ và hấp thụ mạnh các màu khác (trong đó có màu lục). Khi chỉ có ánh sáng lục chiếu tới, hoa hấp thụ hầu hết ánh sáng lục nên hầu như không có ánh sáng phản xạ tới mắt, ta thấy hoa gần như màu đen.'
+        },
+        {
+          type: 'tf_group', section: 'IV. Màu sắc của vật', level: 'Vận dụng',
+          question: 'Xét sự nhìn thấy màu sắc của các vật trong thực tế, hãy xác định tính đúng/sai của các nhận định sau:',
+          items: [
+            { text: 'a) Ban đêm, trong phòng kín hoàn toàn không có nguồn sáng, ta nhìn thấy mọi vật đều có màu đen.', answer: true },
+            { text: 'b) Dưới ánh sáng trắng, tờ giấy màu trắng phản xạ hầu hết tất cả các ánh sáng màu tới mắt ta.', answer: true },
+            { text: 'c) Chiếu ánh sáng đơn sắc màu đỏ vào một vật có bề mặt màu trắng, ta sẽ nhìn thấy vật đó có màu trắng.', answer: false },
+            { text: 'd) Chiếu ánh sáng trắng qua tấm lọc màu đỏ, ta thu được ánh sáng màu đỏ phía sau tấm lọc.', answer: true }
+          ],
+          explanation: 'a) Đúng, không có ánh sáng từ vật truyền vào mắt nên ta thấy tối đen. b) Đúng. c) Sai, vật màu trắng phản xạ tốt mọi ánh sáng màu chiếu tới nó nên khi chiếu ánh sáng đỏ, vật phản xạ ánh sáng đỏ và ta thấy vật màu đỏ. d) Đúng.'
+        }
+      ]
+    };
   </script>
 
   <script src="engine.js"></script>

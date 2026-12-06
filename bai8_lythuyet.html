@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 8: Thấu Kính – Khoa học tự nhiên 9 (KNTT)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --base-font-size: 17px;
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --indigo: #4338ca;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --warning-bg: #fffbeb;
+      --warning-border: #f59e0b;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: var(--base-font-size); }
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ==================== STICKY TOP NAVBAR ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #3730a3 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.3);
+      padding: 10px 18px;
+    }
+    .navbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #0f172a;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .nav-btn-resource {
+      background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+      border-color: #fbbf24;
+      font-weight: 700;
+    }
+    .nav-btn-resource:hover { background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%); }
+    .badge-count {
+      background: #ffffff;
+      color: #b45309;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .nav-btn-mode { background: var(--accent); border-color: #2dd4bf; }
+    .nav-btn-mode:hover { background: #115e59; }
+
+    /* ==================== MAIN LAYOUT & CARDS ==================== */
+    .container {
+      max-width: 1280px;
+      margin: 24px auto 64px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .lesson-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    .lesson-card.hidden-slide { display: none; }
+    .card-header {
+      background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 55%, #4338ca 100%);
+      color: #ffffff;
+      padding: 17px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-header.accent-header {
+      background: linear-gradient(90deg, #0f766e 0%, #0d9488 55%, #1e40af 100%);
+    }
+    .card-header h2 { font-size: 1.18rem; font-weight: 800; line-height: 1.35; }
+    .card-body { padding: 26px; display: flex; flex-direction: column; gap: 24px; }
+
+    .slide-nav-footer {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow);
+    }
+    .slide-nav-footer.show { display: flex; }
+    .slide-nav-btn {
+      appearance: none;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .slide-nav-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+
+    /* ==================== BOARD & TYPOGRAPHY ==================== */
+    .sub-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 5px solid var(--indigo);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+    .board-box {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .board-box-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .board-list { margin-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    .grid-lab { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px; align-items: stretch; }
+    @media (max-width: 960px) { .grid-2, .grid-lab { grid-template-columns: 1fr; } }
+
+    /* ==================== DARK SCIENTIFIC LAB PANEL ==================== */
+    .dark-lab-panel {
+      background: #090f1d;
+      border: 2px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(9, 15, 29, 0.35);
+    }
+    .dark-lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dark-lab-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .svg-frame {
+      width: 100%;
+      background: #090f1d;
+      border-radius: 12px;
+      border: 1.5px solid #1e293b;
+      overflow: hidden;
+    }
+    .svg-frame.light { background: #ffffff; border-color: #cbd5e1; }
+    .svg-frame svg { width: 100%; height: auto; display: block; }
+
+    .toggle-btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .dark-pill {
+      appearance: none;
+      border: 1.5px solid #334155;
+      background: #131d31;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dark-pill:hover { background: #1e293b; border-color: #64748b; }
+    .dark-pill.active {
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      border-color: #5eead4;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.35);
+    }
+    .dark-pill.amber-active {
+      background: linear-gradient(135deg, #d97706, #dc2626);
+      border-color: #fde047;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
+    }
+
+    .lab-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fde047;
+      background: #111a2e;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid #1e293b;
+    }
+
+    .control-card {
+      background: #111a2e;
+      border: 1px solid #26344d;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #e2e8f0;
+    }
+    .control-card label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+      height: 7px;
+    }
+    .readout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .readout-item {
+      background: #090f1d;
+      border: 1px solid #26344d;
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .readout-item span { display: block; font-size: 0.72rem; color: #94a3b8; }
+    .readout-item strong { font-size: 0.96rem; color: #38bdf8; }
+
+    /* ==================== TABLES ==================== */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-color); }
+    table.data-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.94rem; }
+    table.data-table th {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+    }
+    table.data-table td { padding: 11px 14px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+    table.data-table tr:nth-child(even) td { background: #f8fafc; }
+
+    /* ==================== SGK ESSAY QUESTIONS ==================== */
+    .sgk-box {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sgk-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+    }
+    .sgk-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sgk-question { font-style: italic; color: #0f172a; font-weight: 500; }
+    .sgk-question strong { font-style: normal; color: var(--primary-dark); }
+    .btn-answer {
+      align-self: flex-start;
+      appearance: none;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-answer:hover { background: var(--primary-dark); }
+    .btn-answer.opened { background: var(--accent); }
+    .sgk-answer {
+      display: none;
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 13px 16px;
+      border-radius: 8px;
+      color: #134e4a;
+      font-size: 0.94rem;
+    }
+    .sgk-answer.show { display: block; animation: fadeIn 0.25s ease; }
+
+    /* ==================== MULTIPLE CHOICE QUIZZES ==================== */
+    .quiz-section {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .quiz-section-title { font-weight: 800; color: var(--primary-dark); font-size: 1rem; }
+    .quiz-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .quiz-q-text { font-weight: 700; color: #0f172a; }
+    .level-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .level-know { background: #dbeafe; color: #1e40af; }
+    .level-understand { background: #fef3c7; color: #92400e; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 720px) { .options-grid { grid-template-columns: 1fr; } }
+    .option-btn {
+      appearance: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover { background: var(--primary-light); border-color: var(--primary); }
+    .option-btn.correct { background: var(--success-bg); border-color: var(--success-border); color: #065f46; font-weight: 700; }
+    .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger-border); color: #991b1b; font-weight: 600; }
+    .quiz-feedback { display: none; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-bg); color: #065f46; border: 1px solid #6ee7b7; }
+    .quiz-feedback.err { background: var(--danger-bg); color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* ==================== MODAL: KHO TƯ LIỆU & VIDEO ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal-dialog {
+      background: #ffffff;
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-top {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-top h3 { font-size: 1.12rem; font-weight: 800; }
+    .modal-top p { font-size: 0.8rem; color: #bfdbfe; margin-top: 2px; }
+    .btn-close-modal {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-close-modal:hover { background: #ef4444; }
+    .modal-content { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+    .portable-toolbar {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .portable-info { font-size: 0.85rem; color: #064e3b; max-width: 530px; line-height: 1.45; }
+    .btn-export-html {
+      appearance: none;
+      border: 1.5px solid #10b981;
+      background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-reset-default {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .player-stage { display: none; background: #0f172a; border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
+    .player-stage.active { display: block; }
+    .player-aspect { position: relative; width: 100%; padding-top: 52%; background: #000; }
+    .player-aspect iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .player-bar {
+      padding: 10px 16px;
+      background: #1e293b;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .resource-box { border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .resource-box.yt-box { background: #fef2f2; border: 1.5px solid #fecaca; }
+    .resource-box.web-box { background: #eff6ff; border: 1.5px solid #bfdbfe; }
+    .resource-box-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 10px; }
+    @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+    .text-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .btn-save {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-save.yt { background: #dc2626; }
+    .btn-save.web { background: var(--primary); }
+    .resource-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 760px) { .resource-list { grid-template-columns: 1fr; } }
+    .res-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .res-thumb { width: 96px; height: 58px; border-radius: 8px; object-fit: cover; background: #0f172a; flex-shrink: 0; cursor: pointer; }
+    .res-info { flex-grow: 1; min-width: 0; }
+    .res-title { font-weight: 700; font-size: 0.89rem; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+    .res-meta { font-size: 0.77rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .res-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-mini {
+      appearance: none;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-mini.play { background: #dc2626; color: #ffffff; }
+    .btn-mini.open-web { background: var(--primary); color: #ffffff; }
+    .btn-mini.ext { background: #e2e8f0; color: #1e293b; }
+    .btn-mini.del { background: #fee2e2; color: #dc2626; }
+    .form-notice { font-size: 0.82rem; font-weight: 700; display: none; }
+    .form-notice.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-badge">KHTN 9 • KNTT</span>
+        <span>Bài 8: Thấu Kính</span>
+      </div>
+      <nav class="nav-group" aria-label="Điều hướng bài giảng">
+        <button type="button" class="nav-btn active" id="btn-nav-sec-intro" onclick="selectSection('sec-intro')">Khởi động</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-m1" onclick="selectSection('sec-m1')">Mục I</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-m2" onclick="selectSection('sec-m2')">Mục II</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-m3" onclick="selectSection('sec-m3')">Mục III</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-m4" onclick="selectSection('sec-m4')">Mục IV</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-sum" onclick="selectSection('sec-sum')">Tổng kết</button>
+
+        <button type="button" class="nav-btn nav-btn-resource" onclick="openResourceModal()">
+          <span>📂 Tư liệu &amp; Video</span>
+          <span class="badge-count" id="nav-total-count">5</span>
+        </button>
+
+        <button type="button" class="nav-btn nav-btn-mode" id="btn-slide-mode" onclick="togglePresentationMode()">
+          Xem tất cả
+        </button>
+        <button type="button" class="nav-btn" id="btn-all-answers" onclick="toggleAllAnswers()">
+          Mở hết đáp án
+        </button>
+        <button type="button" class="nav-btn" onclick="changeFontSize(-1)" title="Thu nhỏ chữ">A-</button>
+        <button type="button" class="nav-btn" onclick="changeFontSize(1)" title="Phóng to chữ">A+</button>
+        <button type="button" class="nav-btn" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== KHỞI ĐỘNG ==================== -->
+    <section class="lesson-card" id="sec-intro">
+      <div class="card-header accent-header">
+        <h2>MỤC TIÊU BÀI HỌC &amp; HOẠT ĐỘNG KHỞI ĐỘNG (Trang 40 SGK)</h2>
+      </div>
+      <div class="card-body">
+        <div class="board-box">
+          <div class="board-box-title">🎯 Yêu cầu cần đạt</div>
+          <ul class="board-list">
+            <li>Nêu được các khái niệm: quang tâm, trục chính, tiêu điểm chính và tiêu cự của thấu kính.</li>
+            <li>Tiến hành thí nghiệm rút ra được đường đi một số tia sáng qua thấu kính (tia qua quang tâm, tia song song quang trục chính).</li>
+            <li>Giải thích được nguyên lí hoạt động của một số thấu kính bằng việc sử dụng sự khúc xạ của các lăng kính nhỏ.</li>
+            <li>Vẽ được ảnh qua thấu kính.</li>
+            <li>Thực hiện thí nghiệm khẳng định được: Ảnh thật là ảnh hứng được trên màn; ảnh ảo là ảnh không hứng được trên màn.</li>
+          </ul>
+        </div>
+
+        <div class="sgk-box">
+          <div class="sgk-header">💡 Tình huống mở đầu (Trang 40 SGK)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Đề bài SGK:</strong> “Thấu kính có trong các dụng cụ quen thuộc như ống nhòm, kính lúp, kính hiển vi hay trong chính mắt của chúng ta. Ánh sáng truyền qua thấu kính có thể tạo thành ảnh của các vật như thế nào?”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Hướng dẫn trả lời:</strong> Khi ánh sáng từ vật truyền qua thấu kính sẽ bị khúc xạ và tạo thành ảnh của vật. Tùy vào loại thấu kính (hội tụ hay phân kì) và vị trí đặt vật mà thấu kính có thể tạo ra <strong>ảnh thật</strong> (ngược chiều với vật, hứng được trên màn chắn) hoặc <strong>ảnh ảo</strong> (cùng chiều với vật, không hứng được trên màn chắn, có thể lớn hơn hoặc nhỏ hơn vật).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC I: CẤU TẠO THẤU KÍNH VÀ PHÂN LOẠI ==================== -->
+    <section class="lesson-card" id="sec-m1">
+      <div class="card-header">
+        <h2>I. CẤU TẠO THẤU KÍNH VÀ PHÂN LOẠI (Trang 40 – 41 SGK)</h2>
+      </div>
+      <div class="card-body">
+        <div class="board-box">
+          <div class="board-box-title">📝 Nội dung ghi bảng</div>
+          <ul class="board-list">
+            <li><strong>Định nghĩa:</strong> Thấu kính là một khối đồng chất trong suốt (thuỷ tinh, nhựa,...) giới hạn bởi hai mặt cong hoặc một mặt cong và một mặt phẳng.</li>
+            <li><strong>Phân loại theo hình dạng:</strong> Gồm <strong>thấu kính rìa mỏng</strong> (phần rìa mỏng hơn phần giữa) và <strong>thấu kính rìa dày</strong> (phần rìa dày hơn phần giữa).</li>
+            <li><strong>Phân loại theo đường truyền ánh sáng (trong không khí):</strong>
+              <br>• <strong>Thấu kính hội tụ (rìa mỏng):</strong> Chiếu chùm sáng song song qua thấu kính cho chùm tia ló hội tụ.
+              <br>• <strong>Thấu kính phân kì (rìa dày):</strong> Chiếu chùm sáng song song qua thấu kính cho chùm tia ló phân kì.
+            </li>
+          </ul>
+        </div>
+
+        <!-- THÍ NGHIỆM ẢO 1 (HÌNH 8.2 & 8.3) -->
+        <div class="dark-lab-panel">
+          <div class="dark-lab-header">
+            <div class="dark-lab-title">🔬 Thí nghiệm ảo 1 (Hình 8.2 &amp; 8.3): Phân loại &amp; Chùm tia song song qua thấu kính</div>
+            <div class="toggle-btn-group">
+              <button type="button" class="dark-pill active" id="btn-m1-conv" onclick="setM1Lens('conv')">Thấu kính hội tụ (rìa mỏng)</button>
+              <button type="button" class="dark-pill" id="btn-m1-div" onclick="setM1Lens('div')">Thấu kính phân kì (rìa dày)</button>
+              <button type="button" class="dark-pill amber-active" id="btn-m1-laser" onclick="toggleM1Laser()">🔦 Đèn laser 3 tia: BẬT</button>
+              <button type="button" class="dark-pill active" id="btn-m1-sym" onclick="toggleM1Symbol()">📐 Xem tiết diện &amp; kí hiệu (H8.2)</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-m1" viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="m1-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#162238" stroke-width="1"></path>
+          </pattern>
+          <linearGradient id="m1-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55"></stop>
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"></stop>
+            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.48"></stop>
+          </linearGradient>
+        </defs>
+      <rect x="0" y="0" width="820" height="310" fill="#090f1d"></rect><rect x="0" y="0" width="820" height="310" fill="url(#m1-grid)"></rect><text x="205" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#38bdf8">Thấu kính rìa mỏng (Hội tụ)</text><path d="M 135 65 Q 168 155 135 245 Q 102 155 135 65 Z" fill="url(#m1-glass)" stroke="#7dd3fc" stroke-width="2.5"></path><text x="135" y="276" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Tiết diện (H8.2a)</text><line x1="265" y1="67" x2="265" y2="243" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"></line><polyline points="255,81 265,67 275,81" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="255,229 265,243 275,229" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><text x="265" y="276" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Kí hiệu (H8.2b)</text><line x1="410" y1="30" x2="410" y2="285" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"></line><text x="615" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#fbbf24">Thấu kính rìa dày (Phân kì)</text><path d="M 520 65 L 570 65 Q 550 155 570 245 L 520 245 Q 540 155 520 65 Z" fill="url(#m1-glass)" stroke="#fde047" stroke-width="2.5"></path><text x="545" y="276" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Tiết diện (H8.2c)</text><line x1="680" y1="67" x2="680" y2="243" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round"></line><polyline points="670,61 680,75 690,61" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="670,249 680,235 690,249" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><text x="680" y="276" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Kí hiệu (H8.2d)</text></svg>
+          </div>
+          <div class="lab-caption" id="m1-caption">Hình 8.2: Tiết diện thẳng và kí hiệu quy ước của thấu kính hội tụ (rìa mỏng) và thấu kính phân kì (rìa dày).</div>
+        </div>
+
+        <!-- HÌNH 8.4 TƯƠNG TÁC: ỐNG KÍNH MÁY ẢNH -->
+        <div class="dark-lab-panel">
+          <div class="dark-lab-header">
+            <div class="dark-lab-title">📷 Hình 8.4 tương tác: Nhận biết các thấu kính trong ống kính máy ảnh (Bấm vào từng thấu kính 1, 2, 3, 4)</div>
+            <button type="button" class="dark-pill" onclick="resetCameraQuiz()">↺ Làm lại</button>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-camera" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="760" height="220" fill="#090f1d"></rect>
+              <!-- Vỏ ống kính máy ảnh -->
+              <rect x="70" y="26" width="620" height="168" rx="14" fill="#111a2e" stroke="#334155" stroke-width="2"></rect>
+              <line x1="40" y1="110" x2="720" y2="110" stroke="#475569" stroke-width="1.3" stroke-dasharray="6,5"></line>
+
+              <!-- (1) Thấu kính rìa mỏng (hội tụ) -->
+              <g style="cursor: pointer;" onclick="inspectCameraLens(1)">
+                <path id="cam-lens-1" d="M 160 44 Q 196 110 160 176 Q 134 110 160 44 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="2.2"></path>
+                <text x="160" y="205" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">(1)</text>
+              </g>
+
+              <!-- (2) Thấu kính rìa dày (phân kì) -->
+              <g style="cursor: pointer;" onclick="inspectCameraLens(2)">
+                <path id="cam-lens-2" d="M 285 44 L 335 44 Q 315 110 335 176 L 285 176 Q 305 110 285 44 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="2.2"></path>
+                <text x="310" y="205" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">(2)</text>
+              </g>
+
+              <!-- (3) Thấu kính rìa mỏng (phẳng-lồi, hội tụ) -->
+              <g style="cursor: pointer;" onclick="inspectCameraLens(3)">
+                <path id="cam-lens-3" d="M 450 44 L 456 44 Q 488 110 456 176 L 450 176 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="2.2"></path>
+                <text x="462" y="205" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">(3)</text>
+              </g>
+
+              <!-- (4) Thấu kính rìa mỏng (hai mặt lồi, hội tụ) -->
+              <g style="cursor: pointer;" onclick="inspectCameraLens(4)">
+                <path id="cam-lens-4" d="M 595 44 Q 625 110 595 176 Q 565 110 595 44 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="2.2"></path>
+                <text x="595" y="205" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">(4)</text>
+              </g>
+
+              <text x="108" y="46" font-size="12" font-weight="700" fill="#94a3b8">Vỏ ống kính</text>
+              <text x="645" y="102" font-size="11.5" font-weight="700" fill="#94a3b8">Cảm biến</text>
+            </svg>
+          </div>
+          <div class="lab-caption" id="camera-caption">Nhấp chuột vào từng thấu kính (1), (2), (3), (4) trên hình để kiểm tra loại thấu kính.</div>
+        </div>
+
+        <!-- CÂU HỎI SGK MỤC I -->
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục I (Trang 41)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 1:</strong> “Quan sát để nhận ra độ dày, mỏng ở rìa so với phần giữa của các thấu kính có trong phòng thí nghiệm, phân loại chúng thành thấu kính hội tụ hay thấu kính phân kì.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong>
+              <br>• Các thấu kính có <strong>phần rìa mỏng hơn phần giữa</strong> (thấu kính rìa mỏng) là <strong>thấu kính hội tụ</strong>.
+              <br>• Các thấu kính có <strong>phần rìa dày hơn phần giữa</strong> (thấu kính rìa dày) là <strong>thấu kính phân kì</strong>.
+            </div>
+          </div>
+
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 2:</strong> “Ống kính máy ảnh có cấu tạo gồm nhiều thấu kính nhằm mục đích để thu được hình ảnh chất lượng rõ nét. Hình 8.4 mô tả hệ thống gồm các thấu kính ((1), (2), (3), (4)) trong ống kính của một máy ảnh. Hãy chỉ rõ đâu là thấu kính hội tụ và đâu là thấu kính phân kì trong hệ thống này.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong>
+              <br>• <strong>Thấu kính hội tụ (rìa mỏng):</strong> Các thấu kính <strong>(1), (3) và (4)</strong>.
+              <br>• <strong>Thấu kính phân kì (rìa dày):</strong> Thấu kính <strong>(2)</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- TRẮC NGHIỆM CỦNG CỐ MỤC I -->
+        <div class="quiz-section">
+          <div class="quiz-section-title">✅ Củng cố Mục I – Trắc nghiệm nhanh (Biết &amp; Hiểu)</div>
+          <div class="quiz-card" data-correct="A" data-explain="Trong không khí, thấu kính rìa mỏng (phần rìa mỏng hơn phần giữa) là thấu kính hội tụ.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-know">BIẾT</span>
+              Câu 1: Đặt trong không khí, thấu kính có phần rìa mỏng hơn phần giữa là loại thấu kính nào?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Thấu kính hội tụ.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Thấu kính phân kì.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Gương cầu lồi.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Lăng kính tam giác.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card" data-correct="C" data-explain="Khi chiếu chùm sáng song song qua thấu kính phân kì (rìa dày) đặt trong không khí, ta thu được chùm tia ló phân kì (loe rộng ra).">
+            <div class="quiz-q-text">
+              <span class="level-tag level-understand">HIỂU</span>
+              Câu 2: Chiếu một chùm tia sáng hẹp song song đi qua thấu kính rìa dày đặt trong không khí, chùm tia ló ra khỏi thấu kính có đặc điểm gì?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Hội tụ tại một điểm trên trục chính.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Tiếp tục truyền song song không đổi hướng.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Loe rộng ra (chùm tia phân kì).</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Bị phản xạ toàn phần trở lại nguồn sáng.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC II: TRỤC CHÍNH, QUANG TÂM, TIÊU ĐIỂM CHÍNH, TIÊU CỰ ==================== -->
+    <section class="lesson-card" id="sec-m2">
+      <div class="card-header">
+        <h2>II. TRỤC CHÍNH, QUANG TÂM, TIÊU ĐIỂM CHÍNH VÀ TIÊU CỰ (Trang 41 SGK)</h2>
+      </div>
+      <div class="card-body">
+        <div class="board-box">
+          <div class="board-box-title">📝 Nội dung ghi bảng</div>
+          <ul class="board-list">
+            <li><strong>Quang tâm O:</strong> Là một điểm O của thấu kính mà mọi tia sáng tới O đều <strong>truyền thẳng</strong> qua thấu kính.</li>
+            <li><strong>Trục chính (Δ):</strong> Là đường thẳng đi qua quang tâm O và vuông góc với tiết diện thẳng của thấu kính.</li>
+            <li><strong>Tiêu điểm chính (F):</strong> Một chùm tia tới song song với trục chính của thấu kính cho chùm tia ló hội tụ tại một điểm F nằm trên trục chính (với thấu kính hội tụ); hoặc đường kéo dài của chùm tia ló hội tụ tại một điểm F nằm trên trục chính (với thấu kính phân kì).</li>
+            <li><strong>Tiêu cự (f):</strong> Khoảng cách từ quang tâm O đến tiêu điểm chính F của thấu kính: <strong>OF = f</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- BẢNG QUANG HỌC HÌNH 8.5 -->
+        <div class="dark-lab-panel">
+          <div class="dark-lab-header">
+            <div class="dark-lab-title">📏 Bảng quang học (Hình 8.5): Khám phá các yếu tố đặc trưng của thấu kính</div>
+            <div class="toggle-btn-group">
+              <button type="button" class="dark-pill active" id="btn-m2-conv" onclick="setM2Type('conv')">TK Hội tụ (Hình 8.5a)</button>
+              <button type="button" class="dark-pill" id="btn-m2-div" onclick="setM2Type('div')">TK Phân kì (Hình 8.5b)</button>
+            </div>
+          </div>
+          <div class="toggle-btn-group">
+            <button type="button" class="dark-pill active" id="btn-m2-hl-all" onclick="setM2Highlight('all')">Tất cả</button>
+            <button type="button" class="dark-pill" id="btn-m2-hl-O" onclick="setM2Highlight('O')">Quang tâm O</button>
+            <button type="button" class="dark-pill" id="btn-m2-hl-axis" onclick="setM2Highlight('axis')">Trục chính Δ</button>
+            <button type="button" class="dark-pill" id="btn-m2-hl-F" onclick="setM2Highlight('F')">Tiêu điểm chính F</button>
+            <button type="button" class="dark-pill" id="btn-m2-hl-f" onclick="setM2Highlight('f')">Tiêu cự f = OF</button>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-m2" viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="m2-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#162238" stroke-width="1"></path>
+          </pattern>
+          <linearGradient id="m2-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55"></stop>
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"></stop>
+            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.48"></stop>
+          </linearGradient>
+        </defs>
+      <rect x="0" y="0" width="820" height="300" fill="#090f1d"></rect><rect x="0" y="0" width="820" height="300" fill="url(#m2-grid)"></rect><line x1="40" y1="150" x2="780" y2="150" stroke="#38bdf8" stroke-width="1.8"></line><text x="735" y="140" font-size="13" font-weight="800" fill="#38bdf8">Trục chính Δ</text><line x1="410" y1="45" x2="410" y2="255" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"></line><polyline points="400,59 410,45 420,59" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="400,241 410,255 420,241" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        <line x1="75.0" y1="92.0" x2="410.0" y2="92.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="75.0" y1="92.0" x2="410.0" y2="92.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="75.0" y1="92.0" x2="410.0" y2="92.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="75.0" y1="92.0" x2="410.0" y2="92.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(242.5,92.0) rotate(0.0)"></polygon>
+        <line x1="410.0" y1="92.0" x2="745.0" y2="203.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="410.0" y1="92.0" x2="745.0" y2="203.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="410.0" y1="92.0" x2="745.0" y2="203.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="410.0" y1="92.0" x2="745.0" y2="203.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(506.3,123.9) rotate(18.3)"></polygon>
+        <line x1="75.0" y1="150.0" x2="410.0" y2="150.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="75.0" y1="150.0" x2="410.0" y2="150.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="75.0" y1="150.0" x2="410.0" y2="150.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="75.0" y1="150.0" x2="410.0" y2="150.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(242.5,150.0) rotate(0.0)"></polygon>
+        <line x1="410.0" y1="150.0" x2="745.0" y2="150.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="410.0" y1="150.0" x2="745.0" y2="150.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="410.0" y1="150.0" x2="745.0" y2="150.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="410.0" y1="150.0" x2="745.0" y2="150.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(506.3,150.0) rotate(0.0)"></polygon>
+        <line x1="75.0" y1="208.0" x2="410.0" y2="208.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="75.0" y1="208.0" x2="410.0" y2="208.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="75.0" y1="208.0" x2="410.0" y2="208.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="75.0" y1="208.0" x2="410.0" y2="208.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(242.5,208.0) rotate(0.0)"></polygon>
+        <line x1="410.0" y1="208.0" x2="745.0" y2="97.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="410.0" y1="208.0" x2="745.0" y2="97.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="410.0" y1="208.0" x2="745.0" y2="97.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="410.0" y1="208.0" x2="745.0" y2="97.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(506.3,176.1) rotate(-18.3)"></polygon><circle cx="410" cy="150" r="6" fill="#ffffff"></circle><text x="392" y="174" font-size="15" font-weight="800" fill="#ffffff">O</text><circle cx="585" cy="150" r="6" fill="#fde047"></circle><text x="585" y="134" text-anchor="middle" font-size="15" font-weight="800" fill="#fde047">F</text><line x1="410" y1="160" x2="410" y2="218" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3"></line><line x1="585" y1="160" x2="585" y2="218" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3"></line><line x1="410" y1="212" x2="585" y2="212" stroke="#34d399" stroke-width="2.2"></line><text x="497.5" y="204" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">Tiêu cự f = OF</text></svg>
+          </div>
+          <div class="lab-caption" id="m2-caption">Hiển thị đầy đủ Quang tâm O, Trục chính Δ, Tiêu điểm chính F và Tiêu cự f = OF.</div>
+        </div>
+
+        <!-- CÂU HỎI SGK MỤC II -->
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục II (Trang 41)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Đề bài SGK:</strong> “Hãy chỉ ra đâu là trục chính, quang tâm, tiêu điểm chính của các thấu kính trong Hình 8.3.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong> Trong Hình 8.3 (cả Hình 8.3a và 8.3b):
+              <br>• <strong>Trục chính:</strong> Trùng với đường truyền thẳng của tia sáng chính giữa đi qua thấu kính mà không bị đổi hướng.
+              <br>• <strong>Quang tâm O:</strong> Là giao điểm giữa trục chính và mặt phẳng tiết diện chính giữa của thấu kính.
+              <br>• <strong>Tiêu điểm chính F:</strong> Ở Hình 8.3a (TKHT) là điểm hội tụ của chùm tia ló phía sau thấu kính; ở Hình 8.3b (TKPK) là giao điểm đường kéo dài của chùm tia ló nằm phía trước thấu kính.
+            </div>
+          </div>
+        </div>
+
+        <!-- TRẮC NGHIỆM CỦNG CỐ MỤC II -->
+        <div class="quiz-section">
+          <div class="quiz-section-title">✅ Củng cố Mục II – Trắc nghiệm nhanh (Biết &amp; Hiểu)</div>
+          <div class="quiz-card" data-correct="B" data-explain="Quang tâm O là điểm đặc biệt của thấu kính mà mọi tia sáng đi qua nó đều truyền thẳng không bị đổi hướng.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-know">BIẾT</span>
+              Câu 1: Điểm O của thấu kính mà mọi tia sáng tới O đều truyền thẳng qua thấu kính được gọi là gì?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Tiêu điểm chính.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Quang tâm.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Tâm mặt cầu.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Đỉnh thấu kính.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card" data-correct="D" data-explain="Tiêu cự của thấu kính là khoảng cách từ quang tâm O đến tiêu điểm chính F (OF = f). Do đó tiêu cự bằng 15 cm.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-understand">HIỂU</span>
+              Câu 2: Chiếu chùm tia sáng song song với trục chính tới một thấu kính hội tụ, chùm tia ló hội tụ tại một điểm trên trục chính cách quang tâm O một đoạn 15 cm. Tiêu cự của thấu kính này là:
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. 7,5 cm.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. 30 cm.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. 10 cm.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. 15 cm.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC III: ĐƯỜNG TRUYỀN CỦA TIA SÁNG QUA THẤU KÍNH ==================== -->
+    <section class="lesson-card" id="sec-m3">
+      <div class="card-header">
+        <h2>III. ĐƯỜNG TRUYỀN CỦA TIA SÁNG QUA THẤU KÍNH (Trang 42 – 43 SGK)</h2>
+      </div>
+      <div class="card-body">
+
+        <!-- III.1 THÍ NGHIỆM QUAN SÁT -->
+        <div>
+          <h3 class="sub-heading">1. Thí nghiệm quan sát đường truyền ánh sáng qua thấu kính (Hình 8.6)</h3>
+          <div class="dark-lab-panel">
+            <div class="dark-lab-header">
+              <div class="dark-lab-title">🔦 Thí nghiệm ảo 2 (Hình 8.6): Đường truyền 2 tia sáng đặc biệt qua thấu kính</div>
+              <div class="toggle-btn-group">
+                <button type="button" class="dark-pill active" id="btn-m3-conv" onclick="setM3Lens('conv')">Thấu kính hội tụ</button>
+                <button type="button" class="dark-pill" id="btn-m3-div" onclick="setM3Lens('div')">Thấu kính phân kì</button>
+              </div>
+            </div>
+            <div class="toggle-btn-group">
+              <button type="button" class="dark-pill active" id="btn-m3-r1" onclick="setM3RayMode('parallel')">1. Tia song song trục chính</button>
+              <button type="button" class="dark-pill" id="btn-m3-r2" onclick="setM3RayMode('center')">2. Tia qua quang tâm O</button>
+              <button type="button" class="dark-pill" id="btn-m3-r3" onclick="setM3RayMode('both')">3. Chiếu cả 2 tia từ điểm S</button>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-m3" viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="m3-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#162238" stroke-width="1"></path>
+          </pattern>
+          <linearGradient id="m3-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55"></stop>
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"></stop>
+            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.48"></stop>
+          </linearGradient>
+        </defs>
+      <rect x="0" y="0" width="820" height="310" fill="#090f1d"></rect><rect x="0" y="0" width="820" height="310" fill="url(#m3-grid)"></rect><line x1="40" y1="165" x2="780" y2="165" stroke="#475569" stroke-width="1.5"></line><line x1="410" y1="50" x2="410" y2="280" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"></line><polyline points="400,64 410,50 420,64" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="400,266 410,280 420,266" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="410" cy="165" r="5.5" fill="#ffffff"></circle><text x="394" y="187" font-size="14" font-weight="800" fill="#ffffff">O</text><circle cx="575" cy="165" r="6" fill="#fde047"></circle><text x="575" y="151" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">F</text><circle cx="140" cy="110" r="7" fill="#fde047"></circle><text x="122" y="100" font-size="14" font-weight="800" fill="#fde047">S</text>
+        <line x1="140.0" y1="110.0" x2="410.0" y2="110.0" stroke="#ef4444" stroke-width="10.2" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="140.0" y1="110.0" x2="410.0" y2="110.0" stroke="#ef4444" stroke-width="6.2" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="140.0" y1="110.0" x2="410.0" y2="110.0" stroke="#ef4444" stroke-width="3.2" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="140.0" y1="110.0" x2="410.0" y2="110.0" stroke="#fecaca" stroke-width="1.1" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(275.0,110.0) rotate(0.0)"></polygon>
+        <line x1="410.0" y1="110.0" x2="760.0" y2="226.7" stroke="#ef4444" stroke-width="10.2" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="410.0" y1="110.0" x2="760.0" y2="226.7" stroke="#ef4444" stroke-width="6.2" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="410.0" y1="110.0" x2="760.0" y2="226.7" stroke="#ef4444" stroke-width="3.2" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="410.0" y1="110.0" x2="760.0" y2="226.7" stroke="#fecaca" stroke-width="1.1" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(500.8,140.3) rotate(18.4)"></polygon></svg>
+            </div>
+            <div class="control-card">
+              <label for="m3-height">
+                <span>Điều chỉnh độ cao tia tới h:</span>
+                <strong id="m3-h-val" style="color: #fde047;">55 px</strong>
+              </label>
+              <input type="range" id="m3-height" min="20" max="95" step="1" value="55" oninput="renderM3Lab()">
+            </div>
+          </div>
+
+          <div class="sgk-box" style="margin-top: 16px;">
+            <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục III.1 (Trang 42)</div>
+            <div class="sgk-item">
+              <p class="sgk-question"><strong>Câu 1:</strong> “Biểu diễn đường đi của tia sáng qua thấu kính bằng hình vẽ.”</p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Đáp án:</strong> Sử dụng kí hiệu thấu kính hội tụ (mũi tên 2 đầu hướng ra ngoài) hoặc phân kì (mũi tên 2 đầu hướng vào trong), vẽ trục chính qua quang tâm O, lấy tiêu điểm chính F và biểu diễn đúng 2 tia đặc biệt như trên thí nghiệm ảo 2.
+              </div>
+            </div>
+            <div class="sgk-item">
+              <p class="sgk-question"><strong>Câu 2:</strong> “Đường đi của các tia sáng tới quang tâm và tia sáng song song với trục chính của thấu kính có đặc điểm gì?”</p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Đáp án:</strong>
+                <br>• <strong>Tia tới qua quang tâm O:</strong> Tiếp tục <strong>truyền thẳng</strong> qua thấu kính (không bị đổi hướng).
+                <br>• <strong>Tia tới song song với trục chính:</strong> Cho tia ló đi qua tiêu điểm chính F (đối với thấu kính hội tụ) hoặc có đường kéo dài đi qua tiêu điểm chính F (đối với thấu kính phân kì).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- III.2 GIẢI THÍCH BẰNG MÔ HÌNH GHÉP LĂNG KÍNH NHỎ -->
+        <div>
+          <h3 class="sub-heading">2. Giải thích sự truyền ánh sáng qua thấu kính bằng mô hình lăng kính nhỏ (Hình 8.7 &amp; 8.8)</h3>
+          <div class="board-box" style="margin-bottom: 14px;">
+            <div class="board-box-title">📝 Nội dung ghi bảng</div>
+            <ul class="board-list">
+              <li>Có thể hình dung thấu kính được tạo thành từ <strong>các lăng kính nhỏ ghép liền nhau</strong>, ở giữa là một khối trong suốt có hai mặt song song.</li>
+              <li><strong>Thấu kính hội tụ (Hình 8.7):</strong> Các lăng kính nhỏ có <strong>đáy hướng về trục chính</strong> ⇒ các tia sáng qua lăng kính bị khúc xạ lệch về phía đáy (hướng về trục chính), tia giữa truyền thẳng ⇒ tạo chùm tia ló hội tụ.</li>
+              <li><strong>Thấu kính phân kì (Hình 8.8):</strong> Các lăng kính nhỏ có <strong>đáy hướng ra xa trục chính</strong> ⇒ các tia sáng bị lệch ra xa trục chính, tia giữa truyền thẳng ⇒ tạo chùm tia ló phân kì.</li>
+            </ul>
+          </div>
+
+          <div class="dark-lab-panel">
+            <div class="dark-lab-header">
+              <div class="dark-lab-title">🔺 Thí nghiệm ảo 3 (Hình 8.7 &amp; 8.8): Mô hình ghép 5 lăng kính nhỏ</div>
+              <div class="toggle-btn-group">
+                <button type="button" class="dark-pill active" id="btn-pm-conv" onclick="setPrismModel('conv')">Thấu kính hội tụ (H8.7)</button>
+                <button type="button" class="dark-pill" id="btn-pm-div" onclick="setPrismModel('div')">Thấu kính phân kì (H8.8)</button>
+                <button type="button" class="dark-pill" id="btn-pm-split" onclick="togglePrismSplit()">🧩 Tách các lăng kính</button>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-pm" viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="pm-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#162238" stroke-width="1"></path>
+          </pattern>
+          <linearGradient id="pm-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55"></stop>
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"></stop>
+            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.48"></stop>
+          </linearGradient>
+        </defs>
+      <rect x="0" y="0" width="820" height="320" fill="#090f1d"></rect><rect x="0" y="0" width="820" height="320" fill="url(#pm-grid)"></rect><line x1="40" y1="160" x2="780" y2="160" stroke="#475569" stroke-width="1.3" stroke-dasharray="6,5"></line><rect x="359" y="138" width="42" height="44" fill="url(#pm-glass)" stroke="#7dd3fc" stroke-width="2"></rect><polygon points="359,138 401,138 392,96 368,96" fill="url(#pm-glass)" stroke="#7dd3fc" stroke-width="2"></polygon><polygon points="368,96 392,96 380,52" fill="url(#pm-glass)" stroke="#7dd3fc" stroke-width="2"></polygon><polygon points="359,182 401,182 392,224 368,224" fill="url(#pm-glass)" stroke="#7dd3fc" stroke-width="2"></polygon><polygon points="368,224 392,224 380,268" fill="url(#pm-glass)" stroke="#7dd3fc" stroke-width="2"></polygon>
+        <line x1="75.0" y1="78.0" x2="380.0" y2="78.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="75.0" y1="78.0" x2="380.0" y2="78.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="75.0" y1="78.0" x2="380.0" y2="78.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="75.0" y1="78.0" x2="380.0" y2="78.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(227.5,78.0) rotate(0.0)"></polygon>
+        <line x1="380.0" y1="78.0" x2="755.0" y2="208.9" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="380.0" y1="78.0" x2="755.0" y2="208.9" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="380.0" y1="78.0" x2="755.0" y2="208.9" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="380.0" y1="78.0" x2="755.0" y2="208.9" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(509.3,123.1) rotate(19.2)"></polygon>
+        <line x1="75.0" y1="117.0" x2="380.0" y2="117.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="75.0" y1="117.0" x2="380.0" y2="117.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="75.0" y1="117.0" x2="380.0" y2="117.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="75.0" y1="117.0" x2="380.0" y2="117.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(227.5,117.0) rotate(0.0)"></polygon>
+        <line x1="380.0" y1="117.0" x2="755.0" y2="185.6" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="380.0" y1="117.0" x2="755.0" y2="185.6" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="380.0" y1="117.0" x2="755.0" y2="185.6" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="380.0" y1="117.0" x2="755.0" y2="185.6" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(509.3,140.7) rotate(10.4)"></polygon>
+        <line x1="75.0" y1="160.0" x2="380.0" y2="160.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="75.0" y1="160.0" x2="380.0" y2="160.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="75.0" y1="160.0" x2="380.0" y2="160.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="75.0" y1="160.0" x2="380.0" y2="160.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(227.5,160.0) rotate(0.0)"></polygon>
+        <line x1="380.0" y1="160.0" x2="755.0" y2="160.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="380.0" y1="160.0" x2="755.0" y2="160.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="380.0" y1="160.0" x2="755.0" y2="160.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="380.0" y1="160.0" x2="755.0" y2="160.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(509.3,160.0) rotate(0.0)"></polygon>
+        <line x1="75.0" y1="203.0" x2="380.0" y2="203.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="75.0" y1="203.0" x2="380.0" y2="203.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="75.0" y1="203.0" x2="380.0" y2="203.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="75.0" y1="203.0" x2="380.0" y2="203.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(227.5,203.0) rotate(0.0)"></polygon>
+        <line x1="380.0" y1="203.0" x2="755.0" y2="134.4" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="380.0" y1="203.0" x2="755.0" y2="134.4" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="380.0" y1="203.0" x2="755.0" y2="134.4" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="380.0" y1="203.0" x2="755.0" y2="134.4" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(509.3,179.3) rotate(-10.4)"></polygon>
+        <line x1="75.0" y1="242.0" x2="380.0" y2="242.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="75.0" y1="242.0" x2="380.0" y2="242.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="75.0" y1="242.0" x2="380.0" y2="242.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="75.0" y1="242.0" x2="380.0" y2="242.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(227.5,242.0) rotate(0.0)"></polygon>
+        <line x1="380.0" y1="242.0" x2="755.0" y2="111.1" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="380.0" y1="242.0" x2="755.0" y2="111.1" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="380.0" y1="242.0" x2="755.0" y2="111.1" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="380.0" y1="242.0" x2="755.0" y2="111.1" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(509.3,196.9) rotate(-19.2)"></polygon><circle cx="615" cy="160" r="11" fill="#fde047" fill-opacity="0.28"></circle><circle cx="615" cy="160" r="6" fill="#fde047"></circle><text x="615" y="144" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">F</text></svg>
+            </div>
+            <div class="lab-caption" id="pm-caption">Thấu kính hội tụ: Các lăng kính nhỏ có ĐÁY HƯỚNG VỀ TRỤC CHÍNH ⇒ Tia ló lệch về trục chính (tia gần rìa lệch nhiều hơn).</div>
+          </div>
+
+          <div class="sgk-box" style="margin-top: 16px;">
+            <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục III.2 (Trang 43)</div>
+            <div class="sgk-item">
+              <p class="sgk-question"><strong>Câu 1:</strong> “Hãy phân tích tương tự và giải thích sự truyền ánh sáng qua thấu kính phân kì (Hình 8.8).”</p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Đáp án:</strong> Thấu kính phân kì được hình dung gồm các lăng kính nhỏ ghép liền nhau có <strong>đáy hướng ra xa trục chính</strong> và ở giữa là khối trong suốt hai mặt song song. Khi chiếu chùm sáng song song, tia chính giữa đi vuông góc nên truyền thẳng, còn các tia qua các lăng kính nhỏ đều bị khúc xạ lệch về phía đáy (tức lệch ra xa trục chính) nên chùm tia ló trở thành chùm phân kì.
+              </div>
+            </div>
+            <div class="sgk-item">
+              <p class="sgk-question"><strong>Câu 2:</strong> “So sánh độ lệch của tia sáng ở gần rìa thấu kính với tia sáng ở gần trục chính của thấu kính sau khi đi qua thấu kính.”</p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Đáp án:</strong> Tia sáng đi ở <strong>gần rìa thấu kính bị lệch nhiều hơn</strong> so với tia sáng ở gần trục chính (vì các lăng kính nhỏ ở phía ngoài rìa có góc chiết quang lớn hơn nên làm tia sáng lệch nhiều hơn).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRẮC NGHIỆM CỦNG CỐ MỤC III -->
+        <div class="quiz-section">
+          <div class="quiz-section-title">✅ Củng cố Mục III – Trắc nghiệm nhanh (Biết &amp; Hiểu)</div>
+          <div class="quiz-card" data-correct="C" data-explain="Tia tới song song với trục chính của thấu kính hội tụ cho tia ló đi qua tiêu điểm chính F.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-know">BIẾT</span>
+              Câu 1: Tia tới song song với trục chính của một thấu kính hội tụ thì tia ló có đặc điểm nào?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Truyền thẳng không đổi hướng.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Đi qua quang tâm O.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Đi qua tiêu điểm chính F.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Song song với trục chính.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card" data-correct="B" data-explain="Trong mô hình ghép lăng kính nhỏ của thấu kính phân kì, các lăng kính nhỏ có đáy hướng ra xa trục chính nên tia ló bị lệch ra xa trục chính.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-understand">HIỂU</span>
+              Câu 2: Khi giải thích sự truyền sáng qua thấu kính phân kì bằng mô hình các lăng kính nhỏ ghép lại, đáy của các lăng kính nhỏ hướng về phía nào?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Hướng về phía trục chính.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Hướng ra xa trục chính.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Song song với trục chính.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Hướng ngẫu nhiên về mọi phía.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC IV: SỰ TẠO ẢNH CỦA MỘT VẬT QUA THẤU KÍNH ==================== -->
+    <section class="lesson-card" id="sec-m4">
+      <div class="card-header">
+        <h2>IV. SỰ TẠO ẢNH CỦA MỘT VẬT QUA THẤU KÍNH (Trang 43 – 46 SGK)</h2>
+      </div>
+      <div class="card-body">
+        <div class="board-box">
+          <div class="board-box-title">📝 Nội dung ghi bảng</div>
+          <ul class="board-list">
+            <li><strong>Ảnh thật:</strong> Là ảnh <strong>hứng được trên màn chắn</strong> (tạo bởi giao điểm của các tia ló), quy ước vẽ bằng mũi tên <strong>nét liền</strong>.</li>
+            <li><strong>Ảnh ảo:</strong> Là ảnh <strong>không hứng được trên màn chắn</strong> (tạo bởi giao điểm đường kéo dài của các tia ló), quy ước vẽ bằng mũi tên <strong>nét đứt</strong>.</li>
+            <li><strong>Cách dựng ảnh vật phẳng AB vuông góc trục chính:</strong> Từ B vẽ 2 tia đặc biệt (tia qua quang tâm O truyền thẳng và tia song song trục chính) cắt nhau tại ảnh B'; từ B' hạ vuông góc xuống trục chính tại A' thu được ảnh A'B'.</li>
+          </ul>
+        </div>
+
+        <!-- SIÊU PHÒNG THÍ NGHIỆM ẢO TẠO ẢNH (HÌNH 8.9, 8.11, 8.12) -->
+        <div class="dark-lab-panel">
+          <div class="dark-lab-header">
+            <div class="dark-lab-title">⚡ SIÊU PHÒNG THÍ NGHIỆM ẢO TẠO ẢNH QUA THẤU KÍNH (Hình 8.9, 8.11 &amp; 8.12)</div>
+            <div class="toggle-btn-group">
+              <button type="button" class="dark-pill active" id="btn-sim-mode-ray" onclick="setSimViewMode('ray')">1. Sơ đồ vẽ ảnh AB (H8.11)</button>
+              <button type="button" class="dark-pill" id="btn-sim-mode-bench" onclick="setSimViewMode('bench')">2. Giá quang học &amp; Màn chắn chữ F (H8.12)</button>
+            </div>
+          </div>
+
+          <div class="grid-lab">
+            <div class="svg-frame">
+              <svg id="svg-sim" viewBox="0 0 820 370" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="sim-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#162238" stroke-width="1"></path>
+          </pattern>
+          <linearGradient id="sim-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55"></stop>
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"></stop>
+            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.48"></stop>
+          </linearGradient>
+        </defs>
+      <rect x="0" y="0" width="820" height="370" fill="#090f1d"></rect><rect x="0" y="0" width="820" height="370" fill="url(#sim-grid)"></rect><line x1="25" y1="195" x2="795" y2="195" stroke="#64748b" stroke-width="1.5"></line><line x1="410" y1="73" x2="410" y2="317" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"></line><polyline points="400,87 410,73 420,87" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="400,303 410,317 420,303" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="410" cy="195" r="5" fill="#ffffff"></circle><text x="395" y="215" font-size="13" font-weight="800" fill="#ffffff">O</text><circle cx="308.0" cy="195" r="5" fill="#fde047"></circle><text x="308.0" y="215" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">F</text><circle cx="512.0" cy="195" r="5" fill="#fde047"></circle><text x="512.0" y="215" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">F'</text><line x1="206.0" y1="195" x2="206.0" y2="139" stroke="#34d399" stroke-width="4" stroke-linecap="round"></line><polygon points="200.0,149 206.0,137 212.0,149" fill="#34d399"></polygon><text x="206.0" y="215" text-anchor="middle" font-size="13" font-weight="800" fill="#34d399">A</text><text x="206.0" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#34d399">B</text>
+        <line x1="206.0" y1="139.0" x2="410.0" y2="139.0" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="206.0" y1="139.0" x2="410.0" y2="139.0" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="206.0" y1="139.0" x2="410.0" y2="139.0" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="206.0" y1="139.0" x2="410.0" y2="139.0" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(308.0,139.0) rotate(0.0)"></polygon>
+        <line x1="410.0" y1="139.0" x2="790.0" y2="347.6" stroke="#ef4444" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="410.0" y1="139.0" x2="790.0" y2="347.6" stroke="#ef4444" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="410.0" y1="139.0" x2="790.0" y2="347.6" stroke="#ef4444" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="410.0" y1="139.0" x2="790.0" y2="347.6" stroke="#fecaca" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(466.1,169.8) rotate(28.8)"></polygon>
+        <line x1="206.0" y1="139.0" x2="790.0" y2="299.3" stroke="#38bdf8" stroke-width="9.8" stroke-opacity="0.22" stroke-linecap="round"></line>
+        <line x1="206.0" y1="139.0" x2="790.0" y2="299.3" stroke="#38bdf8" stroke-width="5.8" stroke-opacity="0.45" stroke-linecap="round"></line>
+        <line x1="206.0" y1="139.0" x2="790.0" y2="299.3" stroke="#38bdf8" stroke-width="2.8" stroke-opacity="1" stroke-linecap="round"></line>
+        <line x1="206.0" y1="139.0" x2="790.0" y2="299.3" stroke="#e0f2fe" stroke-width="1.0" stroke-opacity="0.85" stroke-linecap="round"></line>
+      <polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(308.0,167.0) rotate(15.4)"></polygon><polygon points="-6,-4.2 5.5,0 -6,4.2" fill="#ffffff" transform="translate(581.0,241.9) rotate(15.4)"></polygon><line x1="614.0" y1="195" x2="614.0" y2="251.0" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"></line><polygon points="608.0,241.0 614.0,253.0 620.0,241.0" fill="#f43f5e"></polygon><text x="614.0" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#fb7185">A'</text><text x="614.0" y="269" text-anchor="middle" font-size="13" font-weight="800" fill="#fb7185">B'</text></svg>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="control-card">
+                <div class="toggle-btn-group" style="justify-content: flex-start;">
+                  <button type="button" class="dark-pill active" id="btn-sim-conv" onclick="setSimLens('conv')">TK Hội tụ</button>
+                  <button type="button" class="dark-pill" id="btn-sim-div" onclick="setSimLens('div')">TK Phân kì</button>
+                </div>
+
+                <label for="sim-d">
+                  <span>Khoảng cách vật d:</span>
+                  <strong id="sim-d-val" style="color: #fde047;">24 cm</strong>
+                </label>
+                <input type="range" id="sim-d" min="5" max="40" step="0.5" value="24" oninput="renderImageSim()">
+
+                <label for="sim-f">
+                  <span>Tiêu cự thấu kính f:</span>
+                  <strong id="sim-f-val" style="color: #38bdf8;">12 cm</strong>
+                </label>
+                <input type="range" id="sim-f" min="8" max="18" step="0.5" value="12" oninput="renderImageSim()">
+
+                <div id="screen-slider-wrap" style="display: none; border-top: 1px solid #26344d; padding-top: 8px;">
+                  <label for="sim-screen">
+                    <span>Kéo vị trí Màn chắn:</span>
+                    <strong id="sim-screen-val" style="color: #34d399;">24 cm</strong>
+                  </label>
+                  <input type="range" id="sim-screen" min="5" max="45" step="0.5" value="24" oninput="renderImageSim()">
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px;">
+                  <button type="button" class="dark-pill" style="padding: 4px 9px; font-size: 0.74rem;" onclick="applySimPreset('gt2f')">d &gt; 2f</button>
+                  <button type="button" class="dark-pill" style="padding: 4px 9px; font-size: 0.74rem;" onclick="applySimPreset('eq2f')">d = 2f</button>
+                  <button type="button" class="dark-pill" style="padding: 4px 9px; font-size: 0.74rem;" onclick="applySimPreset('f2f')">f &lt; d &lt; 2f</button>
+                  <button type="button" class="dark-pill" style="padding: 4px 9px; font-size: 0.74rem;" onclick="applySimPreset('ltf')">d &lt; f</button>
+                </div>
+              </div>
+
+              <div class="control-card">
+                <div class="readout-grid">
+                  <div class="readout-item"><span>Khoảng cách ảnh d'</span><strong id="out-dp">24,0 cm</strong></div>
+                  <div class="readout-item"><span>Độ phóng đại |k|</span><strong id="out-k">1,00 lần</strong></div>
+                  <div class="readout-item"><span>Loại ảnh</span><strong id="out-type" style="color: #34d399;">Ảnh thật</strong></div>
+                  <div class="readout-item"><span>Chiều &amp; Kích thước</span><strong id="out-prop" style="color: #fde047;">Ngược chiều, bằng vật</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lab-caption" id="sim-caption">TK Hội tụ (d = 24 cm, f = 12 cm): Tạo ẢNH THẬT (hứng được trên màn), ngược chiều, bằng vật.</div>
+        </div>
+
+        <!-- TRÌNH DIỄN DỰNG ẢNH ĐIỂM SÁNG S TỪNG BƯỚC (HÌNH 8.10) -->
+        <div class="dark-lab-panel">
+          <div class="dark-lab-header">
+            <div class="dark-lab-title">✏️ Trình diễn dựng ảnh điểm sáng S từng bước (Hình 8.10a, b, c – Trang 44)</div>
+            <div class="toggle-btn-group">
+              <button type="button" class="dark-pill active" id="btn-h810-a" onclick="setH810Case('a')">Hình 8.10a (TKHT, d&gt;f)</button>
+              <button type="button" class="dark-pill" id="btn-h810-b" onclick="setH810Case('b')">Hình 8.10b (TKHT, d&lt;f)</button>
+              <button type="button" class="dark-pill" id="btn-h810-c" onclick="setH810Case('c')">Hình 8.10c (TKPK)</button>
+            </div>
+          </div>
+          <div class="toggle-btn-group">
+            <button type="button" class="dark-pill active" id="btn-h810-s0" onclick="setH810Step(0)">Đề bài</button>
+            <button type="button" class="dark-pill" id="btn-h810-s1" onclick="setH810Step(1)">Bước 1: Tia qua O</button>
+            <button type="button" class="dark-pill" id="btn-h810-s2" onclick="setH810Step(2)">Bước 2: Tia // trục chính</button>
+            <button type="button" class="dark-pill" id="btn-h810-s3" onclick="setH810Step(3)">Bước 3: Xác định ảnh S'</button>
+          </div>
+          <div class="svg-frame">
+            <svg id="svg-h810" viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="h810-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#162238" stroke-width="1"></path>
+          </pattern>
+          <linearGradient id="h810-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55"></stop>
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"></stop>
+            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.48"></stop>
+          </linearGradient>
+        </defs>
+      <rect x="0" y="0" width="820" height="280" fill="#090f1d"></rect><rect x="0" y="0" width="820" height="280" fill="url(#h810-grid)"></rect><line x1="35" y1="145" x2="785" y2="145" stroke="#64748b" stroke-width="1.5"></line><line x1="410" y1="43" x2="410" y2="247" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"></line><polyline points="400,57 410,43 420,57" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="400,233 410,247 420,233" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="410" cy="145" r="5" fill="#ffffff"></circle><text x="394" y="165" font-size="13" font-weight="800" fill="#ffffff">O</text><circle cx="260" cy="145" r="5" fill="#fde047"></circle><text x="260" y="165" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">F</text><circle cx="560" cy="145" r="5" fill="#fde047"></circle><text x="560" y="165" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">F'</text><circle cx="175" cy="78" r="6.5" fill="#34d399"></circle><text x="175" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">S</text></svg>
+          </div>
+          <div class="lab-caption" id="h810-caption">Đề bài: Cho điểm sáng S trước thấu kính. Hãy bấm Bước 1, Bước 2, Bước 3 để dựng ảnh S'.</div>
+        </div>
+
+        <!-- CÂU HỎI SGK MỤC IV.1, IV.2, IV.3 -->
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục IV.1 (Trang 44)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 1:</strong> “Hãy dựng ảnh S' của điểm sáng S ở Hình 8.10 vào vở.”<br>
+              <strong>Câu 2:</strong> “Hãy chứng tỏ rằng điểm sáng đặt trên trục chính cũng cho ảnh nằm trên trục chính.”<br>
+              <strong>Câu 3:</strong> “Ảnh S' trong từng trường hợp ở Hình 8.10 là thật hay ảo?”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Hướng dẫn trả lời:</strong><br>
+              1. Xem cách dựng chi tiết từng bước ở bảng trình diễn Hình 8.10 phía trên.<br>
+              2. Khi điểm sáng S đặt trên trục chính, tia sáng từ S dọc theo trục chính đi qua quang tâm O nên truyền thẳng trùng với trục chính; các tia sáng khác từ S đi tới thấu kính sẽ khúc xạ và cắt trục chính (hoặc có đường kéo dài cắt trục chính) tại điểm S'. Do đó ảnh S' cũng nằm trên trục chính.<br>
+              3. <strong>Hình 8.10a:</strong> Ảnh thật S'; <strong>Hình 8.10b:</strong> Ảnh ảo S'; <strong>Hình 8.10c:</strong> Ảnh ảo S'.
+            </div>
+          </div>
+        </div>
+
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục IV.2: Bảng 8.1 &amp; Bảng 8.2 (Trang 45)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 1 &amp; Câu 2:</strong> “Vật AB đặt vuông góc trục chính của thấu kính hội tụ (Bảng 8.1) và thấu kính phân kì (Bảng 8.2) ứng với các trường hợp d &gt; f và d &lt; f. Dựng ảnh A'B' và nhận xét đặc điểm ảnh của vật.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án Bảng 8.1 &amp; 8.2</button>
+            <div class="sgk-answer">
+              <div class="grid-2">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th colspan="4">Bảng 8.1 – Thấu kính hội tụ</th></tr><tr><th>Vị trí d</th><th>Loại ảnh</th><th>Chiều</th><th>Kích thước</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>d &gt; f</strong></td><td>Ảnh thật</td><td>Ngược chiều</td><td>Lớn hơn (f&lt;d&lt;2f), bằng (d=2f), nhỏ hơn (d&gt;2f)</td></tr>
+                      <tr><td><strong>d &lt; f</strong></td><td>Ảnh ảo</td><td>Cùng chiều</td><td>Lớn hơn vật</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th colspan="4">Bảng 8.2 – Thấu kính phân kì</th></tr><tr><th>Vị trí d</th><th>Loại ảnh</th><th>Chiều</th><th>Kích thước</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>d &gt; f</strong></td><td>Ảnh ảo</td><td>Cùng chiều</td><td>Nhỏ hơn vật</td></tr>
+                      <tr><td><strong>d &lt; f</strong></td><td>Ảnh ảo</td><td>Cùng chiều</td><td>Nhỏ hơn vật</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục IV.3: Thí nghiệm kiểm tra (Trang 46)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Thí nghiệm 1 – Câu 1:</strong> “Đặt vật trong khoảng nào thì hứng được ảnh rõ nét trên màn chắn. Ảnh đó là ảnh thật hay ảnh ảo?”<br>
+              <strong>Thí nghiệm 1 – Câu 2:</strong> “Khi đặt vật trong khoảng tiêu cự, quan sát ảnh ảo bằng cách nào? Ảnh ảo có hứng được trên màn chắn không?”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong><br>
+              1. Đặt vật <strong>ngoài khoảng tiêu cự (d &gt; f)</strong> của thấu kính hội tụ thì hứng được ảnh rõ nét trên màn chắn. Ảnh đó là <strong>ảnh thật</strong>.<br>
+              2. Khi đặt vật trong khoảng tiêu cự (d &lt; f), ta quan sát ảnh ảo bằng cách <strong>đặt mắt nhìn trực tiếp qua thấu kính</strong> (từ phía sau thấu kính hướng về phía vật). Ảnh ảo <strong>không hứng được trên màn chắn</strong>.
+            </div>
+          </div>
+
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Thí nghiệm 2 – Câu 1:</strong> “Hãy cho biết ảnh ảo tạo bởi thấu kính hội tụ và thấu kính phân kì có gì giống và khác nhau.”<br>
+              <strong>Thí nghiệm 2 – Câu 2:</strong> “Nêu các cách phân biệt thấu kính hội tụ và thấu kính phân kì.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong><br>
+              1. <strong>Giống nhau:</strong> Đều là ảnh ảo (không hứng được trên màn chắn) và cùng chiều với vật.<br>
+              <strong>Khác nhau:</strong> Ảnh ảo của thấu kính hội tụ luôn <strong>lớn hơn vật</strong>; ảnh ảo của thấu kính phân kì luôn <strong>nhỏ hơn vật</strong>.<br>
+              2. <strong>Các cách phân biệt:</strong> (a) Sờ/quan sát hình dạng: rìa mỏng là TKHT, rìa dày là TKPK; (b) Đưa lại gần dòng chữ trên trang sách: thấy chữ to hơn là TKHT, nhỏ hơn là TKPK; (c) Chiếu chùm sáng song song: hội tụ lại một điểm là TKHT, loe rộng ra là TKPK.
+            </div>
+          </div>
+        </div>
+
+        <!-- TRẮC NGHIỆM CỦNG CỐ MỤC IV -->
+        <div class="quiz-section">
+          <div class="quiz-section-title">✅ Củng cố Mục IV – Trắc nghiệm nhanh (Biết &amp; Hiểu)</div>
+          <div class="quiz-card" data-correct="A" data-explain="Ảnh thật hứng được trên màn chắn, còn ảnh ảo không hứng được trên màn chắn.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-know">BIẾT</span>
+              Câu 1: Kết luận nào sau đây là đúng khi phân biệt ảnh thật và ảnh ảo qua thấu kính?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Ảnh thật hứng được trên màn chắn, ảnh ảo không hứng được trên màn chắn.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Ảnh ảo hứng được trên màn chắn, ảnh thật không hứng được.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Cả ảnh thật và ảnh ảo đều hứng được trên màn chắn.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Cả ảnh thật và ảnh ảo đều cùng chiều với vật.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card" data-correct="D" data-explain="Vật đặt trong khoảng tiêu cự (d = 8 cm &lt; f = 12 cm) của thấu kính hội tụ luôn cho ảnh ảo, cùng chiều và lớn hơn vật.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-understand">HIỂU</span>
+              Câu 2: Đặt một vật sáng nhỏ cách thấu kính hội tụ (tiêu cự f = 12 cm) một khoảng d = 8 cm. Ảnh thu được có đặc điểm gì?
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Ảnh thật, ngược chiều, lớn hơn vật.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Ảnh thật, ngược chiều, nhỏ hơn vật.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Ảnh ảo, cùng chiều, nhỏ hơn vật.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Ảnh ảo, cùng chiều, lớn hơn vật.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card" data-correct="C" data-explain="Vật đặt ở mọi vị trí trước thấu kính phân kì luôn cho ảnh ảo, cùng chiều và nhỏ hơn vật.">
+            <div class="quiz-q-text">
+              <span class="level-tag level-understand">HIỂU</span>
+              Câu 3: Đặt một vật sáng trước thấu kính phân kì ở khoảng cách bất kì, ảnh của vật tạo bởi thấu kính luôn là:
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'A')">A. Ảnh thật, ngược chiều, nhỏ hơn vật.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'B')">B. Ảnh ảo, cùng chiều, lớn hơn vật.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'C')">C. Ảnh ảo, cùng chiều, nhỏ hơn vật.</button>
+              <button type="button" class="option-btn" onclick="checkQuizOption(this, 'D')">D. Ảnh thật, cùng chiều, bằng vật.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TỔNG KẾT & GÓC STEM ==================== -->
+    <section class="lesson-card" id="sec-sum">
+      <div class="card-header accent-header">
+        <h2>TỔNG KẾT: EM ĐÃ HỌC &amp; EM CÓ THỂ (Trang 46 SGK)</h2>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Tiêu chí so sánh</th>
+                <th style="width: 38%;">Thấu kính hội tụ (TKHT)</th>
+                <th style="width: 38%;">Thấu kính phân kì (TKPK)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Hình dạng (trong không khí)</strong></td><td>Phần rìa mỏng hơn phần giữa (rìa mỏng).</td><td>Phần rìa dày hơn phần giữa (rìa dày).</td></tr>
+              <tr><td><strong>Chùm sáng song song</strong></td><td>Cho chùm tia ló hội tụ tại tiêu điểm chính F.</td><td>Cho chùm tia ló phân kì (đường kéo dài qua F).</td></tr>
+              <tr><td><strong>Đặc điểm ảnh của vật</strong></td><td>d &gt; f: Ảnh thật, ngược chiều.<br>d &lt; f: Ảnh ảo, cùng chiều, lớn hơn vật.</td><td>Mọi vị trí: Luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="board-box" style="background: #fffbeb; border-color: #fcd34d; border-left-color: #d97706;">
+          <div class="board-box-title" style="color: #b45309;">🧪 Góc Thực hành STEM: Chế tạo thấu kính hội tụ từ chai nhựa và nước</div>
+          <ul class="board-list">
+            <li><strong>Chuẩn bị:</strong> 1 chai nhựa trong suốt nhẵn (có phần thân/vai cong đều), kéo, keo nến (hoặc súng bắn keo) và nước sạch.</li>
+            <li><strong>Cách làm:</strong> Cắt lấy 2 mảnh tròn bằng nhau ở phần cong của vỏ chai nhựa, dán khít viền hai mảnh úp ngược vào nhau tạo thành khối rìa mỏng lồi hai mặt (chừa khe nhỏ), bơm đầy nước sạch vào trong rồi dán kín lại.</li>
+            <li><strong>Kiểm tra:</strong> Đưa thấu kính nước vừa chế tạo lại gần dòng chữ nhỏ trên sách — ta thấy chữ phóng to lên như kính lúp!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- THANH CHUYỂN SLIDE TRƯỚC / SAU -->
+    <div class="slide-nav-footer" id="slide-nav-footer">
+      <button type="button" class="slide-nav-btn" id="btn-prev-slide" onclick="stepSlide(-1)">⬅ Mục trước</button>
+      <strong id="slide-indicator" style="color: var(--primary-dark);">Mục 1 / 6</strong>
+      <button type="button" class="slide-nav-btn" id="btn-next-slide" onclick="stepSlide(1)">Mục tiếp theo ➡</button>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL: KHO TƯ LIỆU & VIDEO ==================== -->
+  <div class="modal-backdrop open" id="resource-modal" onclick="handleBackdropClick(event)">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <div>
+          <h3>📂 Kho Tư Liệu &amp; Video Bài Giảng – Bài 8: Thấu kính</h3>
+          <p>Đã nhúng sẵn tư liệu mẫu — Hỗ trợ lưu đóng gói thành file HTML mới mang đi mọi máy tính</p>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="closeResourceModal()" title="Đóng">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="portable-toolbar">
+          <div class="portable-info">
+            <strong>💾 Mang bài giảng đi máy tính khác:</strong> Sau khi thêm/xóa video và link web bên dưới, bấm nút bên cạnh để tải về file <code>Bai8_ThauKinh_DongGoi.html</code> đã <strong>nhúng cứng toàn bộ link</strong> vào mã nguồn.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <button type="button" class="btn-reset-default" onclick="resetToDefaultResources()">↺ Khôi phục mặc định</button>
+            <button type="button" class="btn-export-html" onclick="exportStandaloneHtml()">⬇ Lưu thành file HTML mới (Mang đi mọi máy)</button>
+          </div>
+        </div>
+
+        <div class="player-stage" id="player-stage">
+          <div class="player-aspect">
+            <iframe id="yt-player-iframe" src="" title="Trình phát Video YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+          </div>
+          <div class="player-bar">
+            <strong id="player-title" style="color: #fde047;">🎬 Thí nghiệm với 2 loại thấu kính</strong>
+            <div style="display: flex; gap: 8px;">
+              <a id="player-ext-link" href="https://youtube.com/shorts/iE9FfZ_zvMo?si=NTONhTC9PoHX5WXB" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ Mở trực tiếp trên YouTube</a>
+              <button type="button" class="btn-mini del" onclick="stopPlayer()">Đóng trình phát</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="resource-box yt-box">
+          <div class="resource-box-head">
+            <h4>🎬 1. Thêm Video YouTube mới vào bài giảng</h4>
+            <span class="badge-count" id="yt-badge-count">3 video</span>
+          </div>
+          <div class="form-grid">
+            <input type="text" id="input-yt-title" class="text-input" placeholder="Tên gợi nhớ / Tiêu đề video">
+            <input type="text" id="input-yt-url" class="text-input" placeholder="Dán đường link YouTube (https://www.youtube.com/watch?v=...)">
+            <button type="button" class="btn-save yt" onclick="handleAddVideo()">+ Lưu video</button>
+          </div>
+          <div class="form-notice" id="notice-yt" style="color: rgb(15, 118, 110);">✅ Đã lưu video YouTube vào bài giảng!</div>
+          <div class="resource-list" id="list-yt"><div class="res-item">
+          <img class="res-thumb" src="https://img.youtube.com/vi/iE9FfZ_zvMo/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('iE9FfZ_zvMo','Thí nghiệm với 2 loại thấu kính','https://youtube.com/shorts/iE9FfZ_zvMo?si=NTONhTC9PoHX5WXB')">
+          <div class="res-info">
+            <div class="res-title" title="Thí nghiệm với 2 loại thấu kính">Thí nghiệm với 2 loại thấu kính</div>
+            <div class="res-actions">
+              <button type="button" class="btn-mini play" onclick="playVideoItem('iE9FfZ_zvMo','Thí nghiệm với 2 loại thấu kính','https://youtube.com/shorts/iE9FfZ_zvMo?si=NTONhTC9PoHX5WXB')">▶ Phát</button>
+              <a href="https://youtube.com/shorts/iE9FfZ_zvMo?si=NTONhTC9PoHX5WXB" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+              <button type="button" class="btn-mini del" onclick="removeVideoItem('yt_1796027652779')">🗑</button>
+            </div>
+          </div>
+        </div><div class="res-item">
+          <img class="res-thumb" src="https://img.youtube.com/vi/cWimfOgGVdA/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('cWimfOgGVdA','Vì sao kính lúp gom nắng, còn kính cận làm nắng tỏa ra','https://www.youtube.com/watch?v=cWimfOgGVdA')">
+          <div class="res-info">
+            <div class="res-title" title="Vì sao kính lúp gom nắng, còn kính cận làm nắng tỏa ra">Vì sao kính lúp gom nắng, còn kính cận làm nắng tỏa ra</div>
+            <div class="res-actions">
+              <button type="button" class="btn-mini play" onclick="playVideoItem('cWimfOgGVdA','Vì sao kính lúp gom nắng, còn kính cận làm nắng tỏa ra','https://www.youtube.com/watch?v=cWimfOgGVdA')">▶ Phát</button>
+              <a href="https://www.youtube.com/watch?v=cWimfOgGVdA" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+              <button type="button" class="btn-mini del" onclick="removeVideoItem('yt_1796027545812')">🗑</button>
+            </div>
+          </div>
+        </div><div class="res-item">
+          <img class="res-thumb" src="https://img.youtube.com/vi/4zuB_dSJn1Y/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('4zuB_dSJn1Y','Thí nghiệm Thấu kính hội tụ &amp; Thấu kính phân kì','https://www.youtube.com/watch?v=4zuB_dSJn1Y')">
+          <div class="res-info">
+            <div class="res-title" title="Thí nghiệm Thấu kính hội tụ &amp; Thấu kính phân kì">Thí nghiệm Thấu kính hội tụ &amp; Thấu kính phân kì</div>
+            <div class="res-actions">
+              <button type="button" class="btn-mini play" onclick="playVideoItem('4zuB_dSJn1Y','Thí nghiệm Thấu kính hội tụ &amp; Thấu kính phân kì','https://www.youtube.com/watch?v=4zuB_dSJn1Y')">▶ Phát</button>
+              <a href="https://www.youtube.com/watch?v=4zuB_dSJn1Y" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+              <button type="button" class="btn-mini del" onclick="removeVideoItem('yt_b8_1')">🗑</button>
+            </div>
+          </div>
+        </div></div>
+        </div>
+
+        <div class="resource-box web-box">
+          <div class="resource-box-head">
+            <h4>🌐 2. Thêm Link Trang Web bất kỳ (PhET, Azota, Google Forms...)</h4>
+            <span class="badge-count" id="web-badge-count">2 trang web</span>
+          </div>
+          <div class="form-grid">
+            <input type="text" id="input-web-title" class="text-input" placeholder="Tên trang web / Mô tả gợi nhớ">
+            <input type="text" id="input-web-url" class="text-input" placeholder="Địa chỉ URL trang web (https://...)">
+            <button type="button" class="btn-save web" onclick="handleAddWebLink()">+ Lưu trang web</button>
+          </div>
+          <div class="form-notice" id="notice-web" style="color: rgb(15, 118, 110);">✅ Đã lưu link trang web vào kho tư liệu!</div>
+          <div class="resource-list" id="list-web">
+        <div class="res-item">
+          <div class="res-info">
+            <div class="res-title" title="Sách giáo khoa bài 8">🌐 Sách giáo khoa bài 8</div>
+            <div class="res-meta">drive.google.com</div>
+          </div>
+          <div class="res-actions">
+            <a href="https://drive.google.com/drive/folders/112MXIzdaK0hn49VbpMEReJQxYjiDwLLn" target="_blank" rel="noopener noreferrer" class="btn-mini open-web">↗ Mở web</a>
+            <button type="button" class="btn-mini del" onclick="removeWebLink('web_1796027439924')">🗑</button>
+          </div>
+        </div>
+        <div class="res-item">
+          <div class="res-info">
+            <div class="res-title" title="Mô phỏng Quang hình học PhET (Geometric Optics)">🌐 Mô phỏng Quang hình học PhET (Geometric Optics)</div>
+            <div class="res-meta">phet.colorado.edu</div>
+          </div>
+          <div class="res-actions">
+            <a href="https://phet.colorado.edu/vi/simulations/geometric-optics" target="_blank" rel="noopener noreferrer" class="btn-mini open-web">↗ Mở web</a>
+            <button type="button" class="btn-mini del" onclick="removeWebLink('web_b8_1')">🗑</button>
+          </div>
+        </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* ---------- 1. ĐIỀU HƯỚNG & CHẾ ĐỘ TRÌNH CHIẾU ---------- */
+    const SECTION_IDS = ['sec-intro', 'sec-m1', 'sec-m2', 'sec-m3', 'sec-m4', 'sec-sum'];
+    let isSingleSlideMode = false;
+    let currentSlideIndex = 0;
+    let allAnswersOpened = false;
+    let currentFontSize = 17;
+
+    function updateNavActive(sectionId) {
+      SECTION_IDS.forEach(id => {
+        const btn = document.getElementById('btn-nav-' + id);
+        if (btn) btn.classList.toggle('active', id === sectionId);
+      });
+    }
+
+    function selectSection(sectionId) {
+      const idx = SECTION_IDS.indexOf(sectionId);
+      if (idx !== -1) currentSlideIndex = idx;
+      updateNavActive(sectionId);
+      const cards = document.querySelectorAll('.lesson-card');
+      if (isSingleSlideMode) {
+        cards.forEach(c => c.classList.toggle('hidden-slide', c.id !== sectionId));
+        updateSlideFooter();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        cards.forEach(c => c.classList.remove('hidden-slide'));
+        const target = document.getElementById(sectionId);
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function togglePresentationMode() {
+      isSingleSlideMode = !isSingleSlideMode;
+      const btn = document.getElementById('btn-slide-mode');
+      const footer = document.getElementById('slide-nav-footer');
+      if (isSingleSlideMode) {
+        btn.textContent = 'Trình chiếu từng mục';
+        footer.classList.add('show');
+        selectSection(SECTION_IDS[currentSlideIndex]);
+      } else {
+        btn.textContent = 'Xem tất cả';
+        footer.classList.remove('show');
+        document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('hidden-slide'));
+      }
+    }
+
+    function stepSlide(delta) {
+      const next = currentSlideIndex + delta;
+      if (next >= 0 && next < SECTION_IDS.length) selectSection(SECTION_IDS[next]);
+    }
+
+    function updateSlideFooter() {
+      document.getElementById('slide-indicator').textContent = 'Mục ' + (currentSlideIndex + 1) + ' / ' + SECTION_IDS.length;
+      document.getElementById('btn-prev-slide').disabled = currentSlideIndex === 0;
+      document.getElementById('btn-next-slide').disabled = currentSlideIndex === SECTION_IDS.length - 1;
+    }
+
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(23, Math.max(14, currentFontSize + delta));
+      document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    /* ---------- 2. ẨN / HIỆN ĐÁP ÁN & TRẮC NGHIỆM ---------- */
+    function toggleSingleAnswer(btn) {
+      const box = btn.nextElementSibling;
+      const show = box.classList.toggle('show');
+      btn.classList.toggle('opened', show);
+      btn.textContent = show ? '🙈 Ẩn đáp án' : '👁 Xem đáp án';
+    }
+
+    function toggleAllAnswers() {
+      allAnswersOpened = !allAnswersOpened;
+      document.getElementById('btn-all-answers').textContent = allAnswersOpened ? 'Ẩn hết đáp án' : 'Mở hết đáp án';
+      document.querySelectorAll('.btn-answer').forEach(btn => {
+        const box = btn.nextElementSibling;
+        box.classList.toggle('show', allAnswersOpened);
+        btn.classList.toggle('opened', allAnswersOpened);
+        btn.textContent = allAnswersOpened ? '🙈 Ẩn đáp án' : '👁 Xem đáp án';
+      });
+    }
+
+    function playQuizSound(isCorrect) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (isCorrect) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start(); osc.stop(ctx.currentTime + 0.25);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(185, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start(); osc.stop(ctx.currentTime + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    function checkQuizOption(btn, chosen) {
+      const card = btn.closest('.quiz-card');
+      const correct = card.getAttribute('data-correct');
+      const explain = card.getAttribute('data-explain');
+      const fb = card.querySelector('.quiz-feedback');
+      const allBtns = card.querySelectorAll('.option-btn');
+      allBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+
+      if (chosen === correct) {
+        btn.classList.add('correct');
+        fb.className = 'quiz-feedback show ok';
+        fb.innerHTML = '🎉 <strong>Chính xác!</strong> ' + explain;
+        playQuizSound(true);
+      } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.textContent.trim().startsWith(correct + '.')) b.classList.add('correct'); });
+        fb.className = 'quiz-feedback show err';
+        fb.innerHTML = '❌ <strong>Chưa chính xác!</strong> Đáp án đúng là <strong>' + correct + '</strong>. ' + explain;
+        playQuizSound(false);
+      }
+    }
+
+    /* ---------- 3. HÀM ĐỒ HỌA TIA SÁNG 3 LỚP (KHÔNG DÙNG SVG FILTER) ---------- */
+    function getGridDefs(prefix) {
+      return `
+        <defs>
+          <pattern id="${prefix}-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#162238" stroke-width="1" />
+          </pattern>
+          <linearGradient id="${prefix}-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.48" />
+          </linearGradient>
+        </defs>
+      `;
+    }
+
+    // Kỹ thuật 3 lớp <line> chồng nhau -> KHÔNG BAO GIỜ mất tia nằm ngang (y1 = y2)
+    function drawGlowRay(x1, y1, x2, y2, color, coreWidth = 3, dashed = false) {
+      const a = Number(x1).toFixed(1), b = Number(y1).toFixed(1);
+      const c = Number(x2).toFixed(1), d = Number(y2).toFixed(1);
+      if (dashed) {
+        return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${coreWidth}" stroke-dasharray="6,5" stroke-linecap="round" stroke-opacity="0.92" />`;
+      }
+      const innerColor = color === '#ef4444' ? '#fecaca' : '#e0f2fe';
+      return `
+        <line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${(coreWidth + 7).toFixed(1)}" stroke-opacity="0.22" stroke-linecap="round" />
+        <line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${(coreWidth + 3).toFixed(1)}" stroke-opacity="0.45" stroke-linecap="round" />
+        <line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${coreWidth}" stroke-opacity="1" stroke-linecap="round" />
+        <line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${innerColor}" stroke-width="${Math.max(1, coreWidth * 0.35).toFixed(1)}" stroke-opacity="0.85" stroke-linecap="round" />
+      `;
+    }
+
+    function drawArrowMid(x1, y1, x2, y2, color, t = 0.5) {
+      const mx = x1 + (x2 - x1) * t;
+      const my = y1 + (y2 - y1) * t;
+      const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+      return `<polygon points="-6,-4.2 5.5,0 -6,4.2" fill="${color}" transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) rotate(${ang.toFixed(1)})" />`;
+    }
+
+    function drawLensSymbol(cx, cy, halfH, type, color = '#38bdf8') {
+      let s = `<line x1="${cx}" y1="${cy - halfH}" x2="${cx}" y2="${cy + halfH}" stroke="${color}" stroke-width="3.6" stroke-linecap="round" />`;
+      if (type === 'conv') {
+        s += `<polyline points="${cx - 10},${cy - halfH + 14} ${cx},${cy - halfH} ${cx + 10},${cy - halfH + 14}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />`;
+        s += `<polyline points="${cx - 10},${cy + halfH - 14} ${cx},${cy + halfH} ${cx + 10},${cy + halfH - 14}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />`;
+      } else {
+        s += `<polyline points="${cx - 10},${cy - halfH - 6} ${cx},${cy - halfH + 8} ${cx + 10},${cy - halfH - 6}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />`;
+        s += `<polyline points="${cx - 10},${cy + halfH + 6} ${cx},${cy + halfH - 8} ${cx + 10},${cy + halfH + 6}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />`;
+      }
+      return s;
+    }
+
+    /* ---------- 4. MỤC I: THÍ NGHIỆM ẢO 1 & ỐNG KÍNH MÁY ẢNH ---------- */
+    let m1Lens = 'conv', m1LaserOn = true, m1ShowSym = false;
+
+    function setM1Lens(t) {
+      m1Lens = t;
+      document.getElementById('btn-m1-conv').classList.toggle('active', t === 'conv');
+      document.getElementById('btn-m1-div').classList.toggle('active', t === 'div');
+      renderM1Lab();
+    }
+    function toggleM1Laser() {
+      m1LaserOn = !m1LaserOn;
+      const btn = document.getElementById('btn-m1-laser');
+      btn.classList.toggle('amber-active', m1LaserOn);
+      btn.textContent = '🔦 Đèn laser 3 tia: ' + (m1LaserOn ? 'BẬT' : 'TẮT');
+      renderM1Lab();
+    }
+    function toggleM1Symbol() {
+      m1ShowSym = !m1ShowSym;
+      document.getElementById('btn-m1-sym').classList.toggle('active', m1ShowSym);
+      renderM1Lab();
+    }
+
+    function renderM1Lab() {
+      const svg = document.getElementById('svg-m1');
+      const cap = document.getElementById('m1-caption');
+      const cx = 410, cy = 155;
+      let html = getGridDefs('m1');
+      html += `<rect x="0" y="0" width="820" height="310" fill="#090f1d" />`;
+      html += `<rect x="0" y="0" width="820" height="310" fill="url(#m1-grid)" />`;
+
+      if (m1ShowSym) {
+        // Hiển thị bảng tiết diện & kí hiệu Hình 8.2
+        html += `<text x="205" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#38bdf8">Thấu kính rìa mỏng (Hội tụ)</text>`;
+        html += `<path d="M 135 65 Q 168 155 135 245 Q 102 155 135 65 Z" fill="url(#m1-glass)" stroke="#7dd3fc" stroke-width="2.5" />`;
+        html += `<text x="135" y="276" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Tiết diện (H8.2a)</text>`;
+        html += drawLensSymbol(265, 155, 88, 'conv', '#38bdf8');
+        html += `<text x="265" y="276" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Kí hiệu (H8.2b)</text>`;
+
+        html += `<line x1="410" y1="30" x2="410" y2="285" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" />`;
+
+        html += `<text x="615" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#fbbf24">Thấu kính rìa dày (Phân kì)</text>`;
+        html += `<path d="M 520 65 L 570 65 Q 550 155 570 245 L 520 245 Q 540 155 520 65 Z" fill="url(#m1-glass)" stroke="#fde047" stroke-width="2.5" />`;
+        html += `<text x="545" y="276" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Tiết diện (H8.2c)</text>`;
+        html += drawLensSymbol(680, 155, 88, 'div', '#fbbf24');
+        html += `<text x="680" y="276" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Kí hiệu (H8.2d)</text>`;
+
+        cap.textContent = 'Hình 8.2: Tiết diện thẳng và kí hiệu quy ước của thấu kính hội tụ (rìa mỏng) và thấu kính phân kì (rìa dày).';
+        svg.innerHTML = html;
+        return;
+      }
+
+      // Trục chính
+      html += `<line x1="40" y1="${cy}" x2="790" y2="${cy}" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,5" />`;
+
+      // Đèn laser 3 tia bên trái
+      html += `<rect x="35" y="88" width="66" height="134" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2" />`;
+      [105, 155, 205].forEach(y => {
+        html += `<rect x="101" y="${y - 6}" width="11" height="12" rx="2" fill="${m1LaserOn ? '#ef4444' : '#475569'}" />`;
+      });
+      html += `<text x="68" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#cbd5e1">Đèn 3 tia</text>`;
+
+      // Hình khối thấu kính
+      if (m1Lens === 'conv') {
+        html += `<path d="M ${cx} 52 Q ${cx + 38} ${cy} ${cx} 258 Q ${cx - 38} ${cy} ${cx} 52 Z" fill="url(#m1-glass)" stroke="#7dd3fc" stroke-width="2.4" />`;
+      } else {
+        html += `<path d="M ${cx - 24} 52 L ${cx + 24} 52 Q ${cx + 6} ${cy} ${cx + 24} 258 L ${cx - 24} 258 Q ${cx - 6} ${cy} ${cx - 24} 52 Z" fill="url(#m1-glass)" stroke="#fde047" stroke-width="2.4" />`;
+      }
+
+      if (m1LaserOn) {
+        const ys = [105, 155, 205];
+        ys.forEach(y => {
+          html += drawGlowRay(112, y, cx, y, '#ef4444', 3.2, false);
+          html += drawArrowMid(112, y, cx, y, '#ffffff', 0.52);
+        });
+
+        if (m1Lens === 'conv') {
+          const fx = cx + 190;
+          ys.forEach(y => {
+            const xEnd = 785;
+            const yEnd = cy + ((y - cy) * (fx - xEnd)) / (fx - cx);
+            html += drawGlowRay(cx, y, xEnd, yEnd, '#ef4444', 3.2, false);
+            html += drawArrowMid(cx, y, fx, cy, '#ffffff', 0.55);
+          });
+          html += `<circle cx="${fx}" cy="${cy}" r="11" fill="#fde047" fill-opacity="0.28" />`;
+          html += `<circle cx="${fx}" cy="${cy}" r="6" fill="#fde047" />`;
+          html += `<text x="${fx}" y="${cy - 18}" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">Tiêu điểm F</text>`;
+          cap.textContent = 'Chùm 3 tia sáng song song màu đỏ đi qua thấu kính hội tụ (rìa mỏng) cho chùm tia ló màu đỏ hội tụ tại tiêu điểm chính F.';
+        } else {
+          const fx = cx - 170;
+          ys.forEach(y => {
+            const xEnd = 785;
+            const yEnd = cy + ((y - cy) * (xEnd - fx)) / (cx - fx);
+            html += drawGlowRay(cx, y, xEnd, yEnd, '#ef4444', 3.2, false);
+            html += drawArrowMid(cx, y, xEnd, yEnd, '#ffffff', 0.45);
+            if (y !== cy) {
+              html += drawGlowRay(fx, cy, cx, y, '#fca5a5', 1.8, true);
+            }
+          });
+          html += `<circle cx="${fx}" cy="${cy}" r="11" fill="#38bdf8" fill-opacity="0.28" />`;
+          html += `<circle cx="${fx}" cy="${cy}" r="6" fill="#38bdf8" />`;
+          html += `<text x="${fx}" y="${cy - 18}" text-anchor="middle" font-size="14" font-weight="800" fill="#38bdf8">Tiêu điểm ảo F</text>`;
+          cap.textContent = 'Chùm 3 tia sáng song song màu đỏ đi qua thấu kính phân kì (rìa dày) cho chùm tia ló màu đỏ loe rộng (đường kéo dài gặp nhau tại F ảo).';
+        }
+      } else {
+        cap.textContent = 'Đèn laser đang tắt. Bấm "Đèn laser 3 tia" để bật và quan sát chùm sáng.';
+      }
+      svg.innerHTML = html;
+    }
+
+    function inspectCameraLens(num) {
+      const info = {
+        1: { ok: 'Thấu kính (1): Rìa mỏng hơn phần giữa ⇒ THẤU KÍNH HỘI TỤ.', color: '#10b981' },
+        2: { ok: 'Thấu kính (2): Rìa dày hơn phần giữa ⇒ THẤU KÍNH PHÂN KÌ.', color: '#f59e0b' },
+        3: { ok: 'Thấu kính (3): Mặt phẳng – lồi, rìa mỏng hơn phần giữa ⇒ THẤU KÍNH HỘI TỤ.', color: '#10b981' },
+        4: { ok: 'Thấu kính (4): Hai mặt lồi, rìa mỏng hơn phần giữa ⇒ THẤU KÍNH HỘI TỤ.', color: '#10b981' }
+      };
+      const el = document.getElementById('cam-lens-' + num);
+      if (el) {
+        el.setAttribute('fill', info[num].color);
+        el.setAttribute('fill-opacity', '0.55');
+        el.setAttribute('stroke', '#ffffff');
+      }
+      document.getElementById('camera-caption').textContent = '🔍 ' + info[num].ok;
+      playQuizSound(true);
+    }
+
+    function resetCameraQuiz() {
+      [1, 2, 3, 4].forEach(n => {
+        const el = document.getElementById('cam-lens-' + n);
+        if (el) {
+          el.setAttribute('fill', '#38bdf8');
+          el.setAttribute('fill-opacity', '0.35');
+          el.setAttribute('stroke', '#7dd3fc');
+        }
+      });
+      document.getElementById('camera-caption').textContent = 'Nhấp chuột vào từng thấu kính (1), (2), (3), (4) trên hình để kiểm tra loại thấu kính.';
+    }
+
+    /* ---------- 5. MỤC II: BẢNG QUANG HỌC HÌNH 8.5 ---------- */
+    let m2Type = 'conv', m2HL = 'all';
+
+    function setM2Type(t) {
+      m2Type = t;
+      document.getElementById('btn-m2-conv').classList.toggle('active', t === 'conv');
+      document.getElementById('btn-m2-div').classList.toggle('active', t === 'div');
+      renderM2Lab();
+    }
+    function setM2Highlight(hl) {
+      m2HL = hl;
+      ['all', 'O', 'axis', 'F', 'f'].forEach(k => {
+        document.getElementById('btn-m2-hl-' + k).classList.toggle('active', k === hl);
+      });
+      renderM2Lab();
+    }
+
+    function renderM2Lab() {
+      const svg = document.getElementById('svg-m2');
+      const cap = document.getElementById('m2-caption');
+      const cx = 410, cy = 150, fPx = 175;
+      let html = getGridDefs('m2');
+      html += `<rect x="0" y="0" width="820" height="300" fill="#090f1d" />`;
+      html += `<rect x="0" y="0" width="820" height="300" fill="url(#m2-grid)" />`;
+
+      // Trục chính
+      const axisColor = (m2HL === 'axis' || m2HL === 'all') ? '#38bdf8' : '#475569';
+      html += `<line x1="40" y1="${cy}" x2="780" y2="${cy}" stroke="${axisColor}" stroke-width="${m2HL === 'axis' ? 3.5 : 1.8}" />`;
+      html += `<text x="735" y="${cy - 10}" font-size="13" font-weight="800" fill="${axisColor}">Trục chính Δ</text>`;
+
+      // Kí hiệu thấu kính
+      html += drawLensSymbol(cx, cy, 105, m2Type, m2Type === 'conv' ? '#38bdf8' : '#fbbf24');
+
+      // 3 tia song song (trên, giữa qua O, dưới) - đồng nhất màu đỏ laser
+      const ys = [92, cy, 208];
+      ys.forEach(y => {
+        html += drawGlowRay(75, y, cx, y, '#ef4444', 2.8, false);
+        html += drawArrowMid(75, y, cx, y, '#ffffff', 0.5);
+        if (m2Type === 'conv') {
+          const fx = cx + fPx, xEnd = 745;
+          const yEnd = cy + ((y - cy) * (fx - xEnd)) / (fx - cx);
+          html += drawGlowRay(cx, y, xEnd, yEnd, '#ef4444', 2.8, false);
+          html += drawArrowMid(cx, y, fx, cy, '#ffffff', 0.55);
+        } else {
+          const fx = cx - fPx, xEnd = 745;
+          const yEnd = cy + ((y - cy) * (xEnd - fx)) / (cx - fx);
+          html += drawGlowRay(cx, y, xEnd, yEnd, '#ef4444', 2.8, false);
+          html += drawArrowMid(cx, y, xEnd, yEnd, '#ffffff', 0.45);
+          if (y !== cy) html += drawGlowRay(fx, cy, cx, y, '#fca5a5', 1.7, true);
+        }
+      });
+
+      const fxMain = m2Type === 'conv' ? cx + fPx : cx - fPx;
+
+      // Quang tâm O
+      const oR = m2HL === 'O' ? 9 : 6;
+      if (m2HL === 'O') html += `<circle cx="${cx}" cy="${cy}" r="16" fill="#ffffff" fill-opacity="0.25" />`;
+      html += `<circle cx="${cx}" cy="${cy}" r="${oR}" fill="#ffffff" />`;
+      html += `<text x="${cx - 18}" y="${cy + 24}" font-size="15" font-weight="800" fill="#ffffff">O</text>`;
+
+      // Tiêu điểm chính F
+      const fR = m2HL === 'F' ? 9 : 6;
+      if (m2HL === 'F') html += `<circle cx="${fxMain}" cy="${cy}" r="16" fill="#fde047" fill-opacity="0.3" />`;
+      html += `<circle cx="${fxMain}" cy="${cy}" r="${fR}" fill="#fde047" />`;
+      html += `<text x="${fxMain}" y="${cy - 16}" text-anchor="middle" font-size="15" font-weight="800" fill="#fde047">F</text>`;
+
+      // Tiêu cự f = OF
+      if (m2HL === 'f' || m2HL === 'all') {
+        const yDim = cy + 62;
+        const xMin = Math.min(cx, fxMain), xMax = Math.max(cx, fxMain);
+        html += `<line x1="${xMin}" y1="${cy + 10}" x2="${xMin}" y2="${yDim + 6}" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3" />`;
+        html += `<line x1="${xMax}" y1="${cy + 10}" x2="${xMax}" y2="${yDim + 6}" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3" />`;
+        html += `<line x1="${xMin}" y1="${yDim}" x2="${xMax}" y2="${yDim}" stroke="#34d399" stroke-width="${m2HL === 'f' ? 3.4 : 2.2}" />`;
+        html += `<text x="${(xMin + xMax) / 2}" y="${yDim - 8}" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">Tiêu cự f = OF</text>`;
+      }
+
+      const capMap = {
+        all: 'Hiển thị đầy đủ Quang tâm O, Trục chính Δ, Tiêu điểm chính F và Tiêu cự f = OF.',
+        O: 'Quang tâm O: Mọi tia sáng đi qua O đều truyền thẳng không bị đổi hướng.',
+        axis: 'Trục chính Δ: Đường thẳng đi qua quang tâm O và vuông góc với tiết diện thẳng của thấu kính.',
+        F: 'Tiêu điểm chính F: Điểm hội tụ của chùm tia ló (TKHT) hoặc đường kéo dài chùm tia ló (TKPK) ứng với chùm tới song song trục chính.',
+        f: 'Tiêu cự f = OF: Khoảng cách từ quang tâm O đến tiêu điểm chính F.'
+      };
+      cap.textContent = capMap[m2HL];
+      svg.innerHTML = html;
+    }
+
+    /* ---------- 6. MỤC III.1: THÍ NGHIỆM ẢO 2 (HÌNH 8.6) ---------- */
+    let m3Lens = 'conv', m3RayMode = 'parallel';
+
+    function setM3Lens(t) {
+      m3Lens = t;
+      document.getElementById('btn-m3-conv').classList.toggle('active', t === 'conv');
+      document.getElementById('btn-m3-div').classList.toggle('active', t === 'div');
+      renderM3Lab();
+    }
+    function setM3RayMode(m) {
+      m3RayMode = m;
+      document.getElementById('btn-m3-r1').classList.toggle('active', m === 'parallel');
+      document.getElementById('btn-m3-r2').classList.toggle('active', m === 'center');
+      document.getElementById('btn-m3-r3').classList.toggle('active', m === 'both');
+      renderM3Lab();
+    }
+
+    function renderM3Lab() {
+      const h = parseInt(document.getElementById('m3-height').value, 10);
+      document.getElementById('m3-h-val').textContent = h + ' px';
+      const svg = document.getElementById('svg-m3');
+      const cx = 410, cy = 165, fPx = 165;
+      const sX = 140, sY = cy - h;
+
+      let html = getGridDefs('m3');
+      html += `<rect x="0" y="0" width="820" height="310" fill="#090f1d" />`;
+      html += `<rect x="0" y="0" width="820" height="310" fill="url(#m3-grid)" />`;
+
+      // Trục chính & Thấu kính
+      html += `<line x1="40" y1="${cy}" x2="780" y2="${cy}" stroke="#475569" stroke-width="1.5" />`;
+      html += drawLensSymbol(cx, cy, 115, m3Lens, m3Lens === 'conv' ? '#38bdf8' : '#fbbf24');
+
+      // Tiêu điểm F và O
+      const fx = m3Lens === 'conv' ? cx + fPx : cx - fPx;
+      html += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#ffffff" />`;
+      html += `<text x="${cx - 16}" y="${cy + 22}" font-size="14" font-weight="800" fill="#ffffff">O</text>`;
+      html += `<circle cx="${fx}" cy="${cy}" r="6" fill="#fde047" />`;
+      html += `<text x="${fx}" y="${cy - 14}" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">F</text>`;
+
+      // Nguồn sáng S
+      html += `<circle cx="${sX}" cy="${sY}" r="7" fill="#fde047" />`;
+      html += `<text x="${sX - 18}" y="${sY - 10}" font-size="14" font-weight="800" fill="#fde047">S</text>`;
+
+      if (m3RayMode === 'parallel' || m3RayMode === 'both') {
+        html += drawGlowRay(sX, sY, cx, sY, '#ef4444', 3.2, false);
+        html += drawArrowMid(sX, sY, cx, sY, '#ffffff', 0.5);
+        if (m3Lens === 'conv') {
+          const xEnd = 760;
+          const yEnd = cy + ((sY - cy) * (fx - xEnd)) / (fx - cx);
+          html += drawGlowRay(cx, sY, xEnd, yEnd, '#ef4444', 3.2, false);
+          html += drawArrowMid(cx, sY, fx, cy, '#ffffff', 0.55);
+        } else {
+          const xEnd = 760;
+          const yEnd = cy + ((sY - cy) * (xEnd - fx)) / (cx - fx);
+          html += drawGlowRay(cx, sY, xEnd, yEnd, '#ef4444', 3.2, false);
+          html += drawArrowMid(cx, sY, xEnd, yEnd, '#ffffff', 0.45);
+          html += drawGlowRay(fx, cy, cx, sY, '#fca5a5', 1.8, true);
+        }
+      }
+
+      if (m3RayMode === 'center' || m3RayMode === 'both') {
+        const xEnd = 760;
+        const yEnd = cy + ((cy - sY) * (xEnd - cx)) / (cx - sX);
+        html += drawGlowRay(sX, sY, xEnd, yEnd, '#ef4444', 3.2, false);
+        html += drawArrowMid(sX, sY, cx, cy, '#ffffff', 0.5);
+        html += drawArrowMid(cx, cy, xEnd, yEnd, '#ffffff', 0.5);
+      }
+
+      svg.innerHTML = html;
+    }
+
+    /* ---------- 7. MỤC III.2: THÍ NGHIỆM ẢO 3 (MÔ HÌNH 5 LĂNG KÍNH NHỎ) ---------- */
+    let pmType = 'conv', pmSplit = false;
+
+    function setPrismModel(t) {
+      pmType = t;
+      document.getElementById('btn-pm-conv').classList.toggle('active', t === 'conv');
+      document.getElementById('btn-pm-div').classList.toggle('active', t === 'div');
+      renderPrismModel();
+    }
+    function togglePrismSplit() {
+      pmSplit = !pmSplit;
+      const btn = document.getElementById('btn-pm-split');
+      btn.classList.toggle('active', pmSplit);
+      btn.textContent = pmSplit ? '🧩 Ghép liền lăng kính' : '🧩 Tách các lăng kính';
+      renderPrismModel();
+    }
+
+    function renderPrismModel() {
+      const svg = document.getElementById('svg-pm');
+      const cap = document.getElementById('pm-caption');
+      const cx = 380, cy = 160;
+      const gap = pmSplit ? 10 : 0;
+      const midH = 44;
+
+      let html = getGridDefs('pm');
+      html += `<rect x="0" y="0" width="820" height="320" fill="#090f1d" />`;
+      html += `<rect x="0" y="0" width="820" height="320" fill="url(#pm-grid)" />`;
+      html += `<line x1="40" y1="${cy}" x2="780" y2="${cy}" stroke="#475569" stroke-width="1.3" stroke-dasharray="6,5" />`;
+
+      // Khối chữ nhật ở giữa
+      const midW = pmType === 'conv' ? 42 : 24;
+      html += `<rect x="${cx - midW / 2}" y="${cy - midH / 2}" width="${midW}" height="${midH}" fill="url(#pm-glass)" stroke="${pmType === 'conv' ? '#7dd3fc' : '#fde047'}" stroke-width="2" />`;
+
+      if (pmType === 'conv') {
+        const y1b = cy - midH / 2 - gap, y1t = y1b - 42;
+        html += `<polygon points="${cx - 21},${y1b} ${cx + 21},${y1b} ${cx + 12},${y1t} ${cx - 12},${y1t}" fill="url(#pm-glass)" stroke="#7dd3fc" stroke-width="2" />`;
+        const y2b = y1t - gap, y2t = y2b - 44;
+        html += `<polygon points="${cx - 12},${y2b} ${cx + 12},${y2b} ${cx},${y2t}" fill="url(#pm-glass)" stroke="#7dd3fc" stroke-width="2" />`;
+
+        const y3t = cy + midH / 2 + gap, y3b = y3t + 42;
+        html += `<polygon points="${cx - 21},${y3t} ${cx + 21},${y3t} ${cx + 12},${y3b} ${cx - 12},${y3b}" fill="url(#pm-glass)" stroke="#7dd3fc" stroke-width="2" />`;
+        const y4t = y3b + gap, y4b = y4t + 44;
+        html += `<polygon points="${cx - 12},${y4t} ${cx + 12},${y4t} ${cx},${y4b}" fill="url(#pm-glass)" stroke="#7dd3fc" stroke-width="2" />`;
+
+        const fx = cx + 235;
+        const rayYs = [y2t + 26, y1t + 21, cy, y3t + 21, y4t + 18];
+        rayYs.forEach(y => {
+          html += drawGlowRay(75, y, cx, y, '#ef4444', 2.8, false);
+          html += drawArrowMid(75, y, cx, y, '#ffffff', 0.5);
+          const xEnd = 755;
+          const yEnd = cy + ((y - cy) * (fx - xEnd)) / (fx - cx);
+          html += drawGlowRay(cx, y, xEnd, yEnd, '#ef4444', 2.8, false);
+          html += drawArrowMid(cx, y, fx, cy, '#ffffff', 0.55);
+        });
+        html += `<circle cx="${fx}" cy="${cy}" r="11" fill="#fde047" fill-opacity="0.28" />`;
+        html += `<circle cx="${fx}" cy="${cy}" r="6" fill="#fde047" />`;
+        html += `<text x="${fx}" y="${cy - 16}" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">F</text>`;
+        cap.textContent = 'Thấu kính hội tụ: Các lăng kính nhỏ có ĐÁY HƯỚNG VỀ TRỤC CHÍNH ⇒ Tia ló lệch về trục chính (tia gần rìa lệch nhiều hơn).';
+      } else {
+        const y1b = cy - midH / 2 - gap, y1t = y1b - 42;
+        html += `<polygon points="${cx - 12},${y1b} ${cx + 12},${y1b} ${cx + 20},${y1t} ${cx - 20},${y1t}" fill="url(#pm-glass)" stroke="#fde047" stroke-width="2" />`;
+        const y2b = y1t - gap, y2t = y2b - 42;
+        html += `<polygon points="${cx - 20},${y2b} ${cx + 20},${y2b} ${cx + 28},${y2t} ${cx - 28},${y2t}" fill="url(#pm-glass)" stroke="#fde047" stroke-width="2" />`;
+
+        const y3t = cy + midH / 2 + gap, y3b = y3t + 42;
+        html += `<polygon points="${cx - 12},${y3t} ${cx + 12},${y3t} ${cx + 20},${y3b} ${cx - 20},${y3b}" fill="url(#pm-glass)" stroke="#fde047" stroke-width="2" />`;
+        const y4t = y3b + gap, y4b = y4t + 42;
+        html += `<polygon points="${cx - 20},${y4t} ${cx + 20},${y4t} ${cx + 28},${y4b} ${cx - 28},${y4b}" fill="url(#pm-glass)" stroke="#fde047" stroke-width="2" />`;
+
+        const fx = cx - 200;
+        const rayYs = [y2t + 21, y1t + 21, cy, y3t + 21, y4t + 21];
+        rayYs.forEach(y => {
+          html += drawGlowRay(75, y, cx, y, '#ef4444', 2.8, false);
+          html += drawArrowMid(75, y, cx, y, '#ffffff', 0.5);
+          const xEnd = 755;
+          const yEnd = cy + ((y - cy) * (xEnd - fx)) / (cx - fx);
+          html += drawGlowRay(cx, y, xEnd, yEnd, '#ef4444', 2.8, false);
+          html += drawArrowMid(cx, y, xEnd, yEnd, '#ffffff', 0.45);
+          if (y !== cy) html += drawGlowRay(fx, cy, cx, y, '#fca5a5', 1.5, true);
+        });
+        html += `<circle cx="${fx}" cy="${cy}" r="11" fill="#38bdf8" fill-opacity="0.28" />`;
+        html += `<circle cx="${fx}" cy="${cy}" r="6" fill="#38bdf8" />`;
+        html += `<text x="${fx}" y="${cy - 16}" text-anchor="middle" font-size="14" font-weight="800" fill="#38bdf8">F</text>`;
+        cap.textContent = 'Thấu kính phân kì: Các lăng kính nhỏ có ĐÁY HƯỚNG RA XA TRỤC CHÍNH ⇒ Tia ló lệch ra xa trục chính (tia gần rìa lệch nhiều hơn).';
+      }
+      svg.innerHTML = html;
+    }
+
+    /* ---------- 8. MỤC IV: SIÊU PHÒNG THÍ NGHIỆM ẢO TẠO ẢNH ---------- */
+    let simViewMode = 'ray', simLens = 'conv';
+
+    function setSimViewMode(m) {
+      simViewMode = m;
+      document.getElementById('btn-sim-mode-ray').classList.toggle('active', m === 'ray');
+      document.getElementById('btn-sim-mode-bench').classList.toggle('active', m === 'bench');
+      document.getElementById('screen-slider-wrap').style.display = m === 'bench' ? 'block' : 'none';
+      renderImageSim();
+    }
+    function setSimLens(t) {
+      simLens = t;
+      document.getElementById('btn-sim-conv').classList.toggle('active', t === 'conv');
+      document.getElementById('btn-sim-div').classList.toggle('active', t === 'div');
+      renderImageSim();
+    }
+    function applySimPreset(preset) {
+      const f = parseFloat(document.getElementById('sim-f').value);
+      let d = 24;
+      if (preset === 'gt2f') d = Math.min(40, f * 2.5);
+      else if (preset === 'eq2f') d = Math.min(40, f * 2);
+      else if (preset === 'f2f') d = f * 1.45;
+      else if (preset === 'ltf') d = Math.max(5, f * 0.65);
+      document.getElementById('sim-d').value = d.toFixed(1);
+      renderImageSim();
+    }
+
+    function renderImageSim() {
+      const d = parseFloat(document.getElementById('sim-d').value);
+      const fAbs = parseFloat(document.getElementById('sim-f').value);
+      const screenCm = parseFloat(document.getElementById('sim-screen').value);
+
+      document.getElementById('sim-d-val').textContent = d.toFixed(1).replace('.0', '') + ' cm';
+      document.getElementById('sim-f-val').textContent = fAbs.toFixed(1).replace('.0', '') + ' cm';
+      document.getElementById('sim-screen-val').textContent = screenCm.toFixed(1).replace('.0', '') + ' cm';
+
+      const f = simLens === 'conv' ? fAbs : -fAbs;
+      const scale = 8.5; // px per cm
+      const cx = 410, cy = 195;
+      const objH = 56;
+      const objX = cx - d * scale;
+      const objTopY = cy - objH;
+      const fLeftX = cx - fAbs * scale;
+      const fRightX = cx + fAbs * scale;
+
+      const svg = document.getElementById('svg-sim');
+      let html = getGridDefs('sim');
+      html += `<rect x="0" y="0" width="820" height="370" fill="#090f1d" />`;
+      html += `<rect x="0" y="0" width="820" height="370" fill="url(#sim-grid)" />`;
+
+      // Giá quang học ở chế độ bench
+      if (simViewMode === 'bench') {
+        html += `<rect x="35" y="318" width="750" height="16" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.5" />`;
+        html += `<text x="410" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">Giá quang học (chia độ cm)</text>`;
+      }
+
+      // Trục chính & Thấu kính
+      html += `<line x1="25" y1="${cy}" x2="795" y2="${cy}" stroke="#64748b" stroke-width="1.5" />`;
+      html += drawLensSymbol(cx, cy, 122, simLens, simLens === 'conv' ? '#38bdf8' : '#fbbf24');
+      html += `<circle cx="${cx}" cy="${cy}" r="5" fill="#ffffff" />`;
+      html += `<text x="${cx - 15}" y="${cy + 20}" font-size="13" font-weight="800" fill="#ffffff">O</text>`;
+
+      // Hai tiêu điểm F và F'
+      html += `<circle cx="${fLeftX.toFixed(1)}" cy="${cy}" r="5" fill="#fde047" />`;
+      html += `<text x="${fLeftX.toFixed(1)}" y="${cy + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">F</text>`;
+      html += `<circle cx="${fRightX.toFixed(1)}" cy="${cy}" r="5" fill="#fde047" />`;
+      html += `<text x="${fRightX.toFixed(1)}" y="${cy + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">F'</text>`;
+
+      // Vật AB hoặc chữ F
+      if (simViewMode === 'ray') {
+        html += `<line x1="${objX.toFixed(1)}" y1="${cy}" x2="${objX.toFixed(1)}" y2="${objTopY}" stroke="#34d399" stroke-width="4" stroke-linecap="round" />`;
+        html += `<polygon points="${(objX - 6).toFixed(1)},${objTopY + 10} ${objX.toFixed(1)},${objTopY - 2} ${(objX + 6).toFixed(1)},${objTopY + 10}" fill="#34d399" />`;
+        html += `<text x="${objX.toFixed(1)}" y="${cy + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#34d399">A</text>`;
+        html += `<text x="${objX.toFixed(1)}" y="${objTopY - 10}" text-anchor="middle" font-size="13" font-weight="800" fill="#34d399">B</text>`;
+      } else {
+        html += `<rect x="${(objX - 10).toFixed(1)}" y="${cy - 68}" width="20" height="72" rx="4" fill="#1e293b" stroke="#34d399" stroke-width="2" />`;
+        html += `<text x="${objX.toFixed(1)}" y="${cy - 18}" text-anchor="middle" font-size="42" font-weight="800" fill="#34d399">F</text>`;
+        html += `<line x1="${objX.toFixed(1)}" y1="${cy + 4}" x2="${objX.toFixed(1)}" y2="318" stroke="#64748b" stroke-width="4" />`;
+      }
+
+      // Vẽ 2 tia đặc biệt từ B: Tia 1 (đỏ #ef4444) xuyên suốt trước & sau TK; Tia 2 (xanh #38bdf8) xuyên suốt trước & sau TK
+      html += drawGlowRay(objX, objTopY, cx, objTopY, '#ef4444', 2.8, false);
+      html += drawArrowMid(objX, objTopY, cx, objTopY, '#ffffff', 0.5);
+
+      if (simLens === 'conv') {
+        const xEnd1 = 790;
+        const yEnd1 = cy + ((objTopY - cy) * (fRightX - xEnd1)) / (fRightX - cx);
+        html += drawGlowRay(cx, objTopY, xEnd1, yEnd1, '#ef4444', 2.8, false);
+        html += drawArrowMid(cx, objTopY, fRightX, cy, '#ffffff', 0.55);
+      } else {
+        const xEnd1 = 790;
+        const yEnd1 = cy + ((objTopY - cy) * (xEnd1 - fLeftX)) / (cx - fLeftX);
+        html += drawGlowRay(cx, objTopY, xEnd1, yEnd1, '#ef4444', 2.8, false);
+        html += drawArrowMid(cx, objTopY, xEnd1, yEnd1, '#ffffff', 0.45);
+        html += drawGlowRay(fLeftX, cy, cx, objTopY, '#fca5a5', 1.7, true);
+      }
+
+      // Tia 2: Qua quang tâm O truyền thẳng (xuyên suốt màu xanh dương sáng #38bdf8)
+      const xEnd2 = 790;
+      const yEnd2 = cy + ((cy - objTopY) * (xEnd2 - cx)) / (cx - objX);
+      html += drawGlowRay(objX, objTopY, xEnd2, yEnd2, '#38bdf8', 2.8, false);
+      html += drawArrowMid(objX, objTopY, cx, cy, '#ffffff', 0.5);
+      html += drawArrowMid(cx, cy, xEnd2, yEnd2, '#ffffff', 0.45);
+
+      // Tính toán vị trí ảnh theo 1/d + 1/d' = 1/f
+      const outDp = document.getElementById('out-dp');
+      const outK = document.getElementById('out-k');
+      const outType = document.getElementById('out-type');
+      const outProp = document.getElementById('out-prop');
+      const cap = document.getElementById('sim-caption');
+
+      if (simLens === 'conv' && Math.abs(d - fAbs) < 0.25) {
+        outDp.textContent = '∞ (Vô cực)';
+        outK.textContent = '∞';
+        outType.textContent = 'Không tạo ảnh rõ';
+        outProp.textContent = 'Tia ló song song';
+        cap.textContent = 'Khi đặt vật đúng tại tiêu điểm (d = f), chùm tia ló song song nên ảnh ở rất xa (vô cực).';
+      } else {
+        const dp = (d * f) / (d - f);
+        const k = -dp / d;
+        const isReal = dp > 0;
+        const imgX = cx + dp * scale;
+        const imgTopY = cy - objH * k;
+
+        // Đường kéo dài tạo ảnh ảo
+        if (!isReal) {
+          html += drawGlowRay(imgX, imgTopY, cx, objTopY, '#fca5a5', 1.7, true);
+          html += drawGlowRay(imgX, imgTopY, objX, objTopY, '#7dd3fc', 1.7, true);
+        }
+
+        // Vẽ ảnh A'B'
+        if (imgX > 15 && imgX < 805 && imgTopY > 10 && imgTopY < 360) {
+          if (isReal) {
+            html += `<line x1="${imgX.toFixed(1)}" y1="${cy}" x2="${imgX.toFixed(1)}" y2="${imgTopY.toFixed(1)}" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" />`;
+            html += `<polygon points="${(imgX - 6).toFixed(1)},${(imgTopY - 10).toFixed(1)} ${imgX.toFixed(1)},${(imgTopY + 2).toFixed(1)} ${(imgX + 6).toFixed(1)},${(imgTopY - 10).toFixed(1)}" fill="#f43f5e" />`;
+          } else {
+            html += `<line x1="${imgX.toFixed(1)}" y1="${cy}" x2="${imgX.toFixed(1)}" y2="${imgTopY.toFixed(1)}" stroke="#c084fc" stroke-width="3.6" stroke-dasharray="6,4" />`;
+            html += `<polygon points="${(imgX - 6).toFixed(1)},${(imgTopY + 10).toFixed(1)} ${imgX.toFixed(1)},${(imgTopY - 2).toFixed(1)} ${(imgX + 6).toFixed(1)},${(imgTopY + 10).toFixed(1)}" fill="#c084fc" />`;
+          }
+          html += `<text x="${imgX.toFixed(1)}" y="${isReal ? cy - 10 : cy + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="${isReal ? '#fb7185' : '#d8b4fe'}">A'</text>`;
+          html += `<text x="${imgX.toFixed(1)}" y="${isReal ? imgTopY + 18 : imgTopY - 10}" text-anchor="middle" font-size="13" font-weight="800" fill="${isReal ? '#fb7185' : '#d8b4fe'}">B'</text>`;
+        }
+
+        // Màn chắn ở chế độ Giá quang học (Hình 8.12)
+        if (simViewMode === 'bench') {
+          const scrX = Math.min(770, cx + screenCm * scale);
+          html += `<rect x="${(scrX - 6).toFixed(1)}" y="68" width="12" height="250" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="2" />`;
+          if (isReal) {
+            const diff = Math.abs(screenCm - dp);
+            const sharp = diff <= 1.2;
+            const blurOpacity = Math.max(0.18, 1 - diff * 0.08);
+            const fSize = Math.min(64, Math.max(18, 42 * Math.abs(k)));
+            html += `<text x="${(scrX + 20).toFixed(1)}" y="${(cy + fSize * 0.4).toFixed(1)}" font-size="${fSize.toFixed(0)}" font-weight="800" fill="#fb7185" fill-opacity="${blurOpacity.toFixed(2)}" transform="rotate(180 ${(scrX + 20).toFixed(1)} ${cy})">F</text>`;
+            html += `<text x="${scrX.toFixed(1)}" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="${sharp ? '#34d399' : '#fbbf24'}">${sharp ? '✓ ẢNH RÕ NÉT!' : 'Ảnh bị nhòe (kéo màn)'}</text>`;
+          } else {
+            html += `<text x="${scrX.toFixed(1)}" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#f87171">Không hứng được trên màn!</text>`;
+            html += `<ellipse cx="725" cy="145" rx="18" ry="11" fill="#ffffff" stroke="#38bdf8" stroke-width="2" /><circle cx="719" cy="145" r="5.5" fill="#0f172a" />`;
+            html += `<text x="725" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38bdf8">Đặt mắt nhìn qua TK</text>`;
+          }
+        }
+
+        const absK = Math.abs(k);
+        const sizeDesc = Math.abs(absK - 1) < 0.05 ? 'bằng vật' : (absK > 1 ? 'lớn hơn vật' : 'nhỏ hơn vật');
+        const dirDesc = k < 0 ? 'Ngược chiều' : 'Cùng chiều';
+
+        outDp.textContent = Math.abs(dp).toFixed(1).replace('.', ',') + ' cm';
+        outK.textContent = absK.toFixed(2).replace('.', ',') + ' lần';
+        outType.textContent = isReal ? 'Ảnh thật' : 'Ảnh ảo';
+        outType.style.color = isReal ? '#34d399' : '#d8b4fe';
+        outProp.textContent = dirDesc + ', ' + sizeDesc;
+
+        cap.textContent = `${simLens === 'conv' ? 'TK Hội tụ' : 'TK Phân kì'} (d = ${d} cm, f = ${fAbs} cm): Tạo ${isReal ? 'ẢNH THẬT (hứng được trên màn)' : 'ẢNH ẢO (không hứng được trên màn)'}, ${dirDesc.toLowerCase()}, ${sizeDesc}.`;
+      }
+      svg.innerHTML = html;
+    }
+
+    /* ---------- 9. TRÌNH DIỄN HÌNH 8.10 TỪNG BƯỚC ---------- */
+    let h810Case = 'a', h810Step = 0;
+
+    function setH810Case(c) {
+      h810Case = c;
+      ['a', 'b', 'c'].forEach(k => document.getElementById('btn-h810-' + k).classList.toggle('active', k === c));
+      renderH810();
+    }
+    function setH810Step(s) {
+      h810Step = s;
+      [0, 1, 2, 3].forEach(k => document.getElementById('btn-h810-s' + k).classList.toggle('active', k === s));
+      renderH810();
+    }
+
+    function renderH810() {
+      const svg = document.getElementById('svg-h810');
+      const cap = document.getElementById('h810-caption');
+      const cx = 410, cy = 145, fPx = 150;
+      const lensType = h810Case === 'c' ? 'div' : 'conv';
+      const sX = h810Case === 'a' ? cx - 235 : (h810Case === 'b' ? cx - 90 : cx - 190);
+      const sY = 78;
+
+      let html = getGridDefs('h810');
+      html += `<rect x="0" y="0" width="820" height="280" fill="#090f1d" />`;
+      html += `<rect x="0" y="0" width="820" height="280" fill="url(#h810-grid)" />`;
+      html += `<line x1="35" y1="${cy}" x2="785" y2="${cy}" stroke="#64748b" stroke-width="1.5" />`;
+      html += drawLensSymbol(cx, cy, 102, lensType, lensType === 'conv' ? '#38bdf8' : '#fbbf24');
+
+      html += `<circle cx="${cx}" cy="${cy}" r="5" fill="#ffffff" /><text x="${cx - 16}" y="${cy + 20}" font-size="13" font-weight="800" fill="#ffffff">O</text>`;
+      html += `<circle cx="${cx - fPx}" cy="${cy}" r="5" fill="#fde047" /><text x="${cx - fPx}" y="${cy + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">F</text>`;
+      html += `<circle cx="${cx + fPx}" cy="${cy}" r="5" fill="#fde047" /><text x="${cx + fPx}" y="${cy + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">F'</text>`;
+      html += `<circle cx="${sX}" cy="${sY}" r="6.5" fill="#34d399" /><text x="${sX}" y="${sY - 12}" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">S</text>`;
+
+      // Bước 1: Tia qua O
+      if (h810Step >= 1) {
+        const xEnd = 770;
+        const yEnd = cy + ((cy - sY) * (xEnd - cx)) / (cx - sX);
+        html += drawGlowRay(sX, sY, xEnd, yEnd, '#38bdf8', 2.8, false);
+        html += drawArrowMid(sX, sY, cx, cy, '#ffffff', 0.5);
+      }
+      // Bước 2: Tia // trục chính (xuyên suốt màu đỏ #ef4444)
+      if (h810Step >= 2) {
+        html += drawGlowRay(sX, sY, cx, sY, '#ef4444', 2.8, false);
+        html += drawArrowMid(sX, sY, cx, sY, '#ffffff', 0.5);
+        if (lensType === 'conv') {
+          const xEnd = 770, fx = cx + fPx;
+          const yEnd = cy + ((sY - cy) * (fx - xEnd)) / (fx - cx);
+          html += drawGlowRay(cx, sY, xEnd, yEnd, '#ef4444', 2.8, false);
+          html += drawArrowMid(cx, sY, fx, cy, '#ffffff', 0.55);
+        } else {
+          const xEnd = 770, fx = cx - fPx;
+          const yEnd = cy + ((sY - cy) * (xEnd - fx)) / (cx - fx);
+          html += drawGlowRay(cx, sY, xEnd, yEnd, '#ef4444', 2.8, false);
+          html += drawGlowRay(fx, cy, cx, sY, '#fca5a5', 1.8, true);
+        }
+      }
+      // Bước 3: Xác định S'
+      if (h810Step >= 3) {
+        const d = cx - sX;
+        const f = lensType === 'conv' ? fPx : -fPx;
+        const dp = (d * f) / (d - f);
+        const spX = cx + dp;
+        const spY = cy - (cy - sY) * (-dp / d);
+        if (dp < 0) {
+          html += drawGlowRay(spX, spY, cx, sY, '#fca5a5', 1.7, true);
+          html += drawGlowRay(spX, spY, sX, sY, '#7dd3fc', 1.7, true);
+        }
+        html += `<circle cx="${spX.toFixed(1)}" cy="${spY.toFixed(1)}" r="10" fill="${dp > 0 ? '#f43f5e' : '#c084fc'}" fill-opacity="0.3" />`;
+        html += `<circle cx="${spX.toFixed(1)}" cy="${spY.toFixed(1)}" r="6" fill="${dp > 0 ? '#f43f5e' : '#c084fc'}" />`;
+        html += `<text x="${spX.toFixed(1)}" y="${(spY + (dp > 0 ? 22 : -12)).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${dp > 0 ? '#fb7185' : '#d8b4fe'}">S' (${dp > 0 ? 'Ảnh thật' : 'Ảnh ảo'})</text>`;
+      }
+
+      const msgs = [
+        'Đề bài: Cho điểm sáng S trước thấu kính. Hãy bấm Bước 1, Bước 2, Bước 3 để dựng ảnh S\'.',
+        'Bước 1: Vẽ tia sáng từ S đi qua quang tâm O truyền thẳng không đổi hướng.',
+        'Bước 2: Vẽ tia sáng từ S song song với trục chính cho tia ló (hoặc đường kéo dài) đi qua tiêu điểm chính.',
+        h810Case === 'a'
+          ? 'Bước 3: Hai tia ló cắt nhau tại S\' phía sau thấu kính ⇒ S\' là ẢNH THẬT.'
+          : 'Bước 3: Đường kéo dài của hai tia ló cắt nhau tại S\' cùng phía với S ⇒ S\' là ẢNH ẢO.'
+      ];
+      cap.textContent = msgs[h810Step];
+      svg.innerHTML = html;
+    }
+
+    /* ---------- 10. KHO TƯ LIỆU & VIDEO (NHÚNG SẴN + XUẤT FILE HTML ĐÓNG GÓI) ---------- */
+    const LS_KEY_DATA = 'bai8_thau_kinh_data_v1';
+
+    /* BEGIN_EMBEDDED_RESOURCES */
+    const DEFAULT_VIDEOS = [
+  {
+    "id": "yt_1796027652779",
+    "title": "Thí nghiệm với 2 loại thấu kính",
+    "url": "https://youtube.com/shorts/iE9FfZ_zvMo?si=NTONhTC9PoHX5WXB",
+    "videoId": "iE9FfZ_zvMo"
+  },
+  {
+    "id": "yt_1796027545812",
+    "title": "Vì sao kính lúp gom nắng, còn kính cận làm nắng tỏa ra",
+    "url": "https://www.youtube.com/watch?v=cWimfOgGVdA",
+    "videoId": "cWimfOgGVdA"
+  },
+  {
+    "id": "yt_b8_1",
+    "title": "Thí nghiệm Thấu kính hội tụ & Thấu kính phân kì",
+    "url": "https://www.youtube.com/watch?v=4zuB_dSJn1Y",
+    "videoId": "4zuB_dSJn1Y"
+  }
+];
+
+    const DEFAULT_WEBS = [
+  {
+    "id": "web_1796027439924",
+    "title": "Sách giáo khoa bài 8",
+    "url": "https://drive.google.com/drive/folders/112MXIzdaK0hn49VbpMEReJQxYjiDwLLn",
+    "host": "drive.google.com"
+  },
+  {
+    "id": "web_b8_1",
+    "title": "Mô phỏng Quang hình học PhET (Geometric Optics)",
+    "url": "https://phet.colorado.edu/vi/simulations/geometric-optics",
+    "host": "phet.colorado.edu"
+  }
+];
+    /* END_EMBEDDED_RESOURCES */
+
+    let videoList = [], webLinkList = [];
+
+    function parseYoutubeId(url) {
+      const m = (url || '').trim().match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+      return m ? m[1] : null;
+    }
+    function normalizeUrl(raw) {
+      let u = (raw || '').trim();
+      if (!u) return null;
+      if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      try { return new URL(u).href; } catch (e) { return null; }
+    }
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function loadStoredResources() {
+      try {
+        const raw = localStorage.getItem(LS_KEY_DATA);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          videoList = Array.isArray(parsed.videos) ? parsed.videos : DEFAULT_VIDEOS.map(x => ({ ...x }));
+          webLinkList = Array.isArray(parsed.webs) ? parsed.webs : DEFAULT_WEBS.map(x => ({ ...x }));
+        } else {
+          videoList = DEFAULT_VIDEOS.map(x => ({ ...x }));
+          webLinkList = DEFAULT_WEBS.map(x => ({ ...x }));
+        }
+      } catch (e) {
+        videoList = DEFAULT_VIDEOS.map(x => ({ ...x }));
+        webLinkList = DEFAULT_WEBS.map(x => ({ ...x }));
+      }
+      updateBadges(); renderVideos(); renderWebLinks();
+    }
+
+    function persistResources() {
+      try { localStorage.setItem(LS_KEY_DATA, JSON.stringify({ videos: videoList, webs: webLinkList })); } catch (e) {}
+      updateBadges();
+    }
+
+    function resetToDefaultResources() {
+      videoList = DEFAULT_VIDEOS.map(x => ({ ...x }));
+      webLinkList = DEFAULT_WEBS.map(x => ({ ...x }));
+      try { localStorage.removeItem(LS_KEY_DATA); } catch (e) {}
+      updateBadges(); renderVideos(); renderWebLinks();
+      showNotice('notice-yt', '✅ Đã khôi phục danh sách video và trang web mặc định!', false);
+    }
+
+    function exportStandaloneHtml() {
+      try {
+        stopPlayer();
+        const rawDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const block =
+          '/* BEGIN_EMBEDDED_RESOURCES */\n' +
+          '    const DEFAULT_VIDEOS = ' + JSON.stringify(videoList, null, 2) + ';\n\n' +
+          '    const DEFAULT_WEBS = ' + JSON.stringify(webLinkList, null, 2) + ';\n' +
+          '    /* END_EMBEDDED_RESOURCES */';
+        const updated = rawDoc.replace(/\/\* BEGIN_EMBEDDED_RESOURCES \*\/[\s\S]*?\/\* END_EMBEDDED_RESOURCES \*\//, block);
+        const blob = new Blob([updated], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Bai8_ThauKinh_DongGoi.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showNotice('notice-yt', '🎉 Đã tải về file "Bai8_ThauKinh_DongGoi.html" chứa trọn bộ tư liệu của thầy!', false);
+      } catch (e) {
+        showNotice('notice-yt', '⚠️ Không thể xuất file tự động trên trình duyệt này.', true);
+      }
+    }
+
+    function updateBadges() {
+      document.getElementById('nav-total-count').textContent = videoList.length + webLinkList.length;
+      document.getElementById('yt-badge-count').textContent = videoList.length + ' video';
+      document.getElementById('web-badge-count').textContent = webLinkList.length + ' trang web';
+    }
+    function openResourceModal() { document.getElementById('resource-modal').classList.add('open'); renderVideos(); renderWebLinks(); }
+    function closeResourceModal() { document.getElementById('resource-modal').classList.remove('open'); stopPlayer(); }
+    function handleBackdropClick(e) { if (e.target.id === 'resource-modal') closeResourceModal(); }
+    function stopPlayer() { document.getElementById('yt-player-iframe').src = ''; document.getElementById('player-stage').classList.remove('active'); }
+    function showNotice(id, msg, err) {
+      const el = document.getElementById(id);
+      el.textContent = msg; el.style.color = err ? '#dc2626' : '#0f766e'; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3500);
+    }
+
+    function handleAddVideo() {
+      const tIn = document.getElementById('input-yt-title'), uIn = document.getElementById('input-yt-url');
+      const vid = parseYoutubeId(uIn.value);
+      if (!vid) { showNotice('notice-yt', '⚠️ Link YouTube chưa đúng định dạng!', true); return; }
+      const title = tIn.value.trim() || ('Video bài giảng #' + (videoList.length + 1));
+      const url = uIn.value.trim();
+      videoList.unshift({ id: 'yt_' + Date.now(), title, url, videoId: vid });
+      tIn.value = ''; uIn.value = '';
+      persistResources(); renderVideos(); playVideoItem(vid, title, url);
+      showNotice('notice-yt', '✅ Đã lưu video YouTube vào bài giảng!', false);
+    }
+    function playVideoItem(vid, title, url) {
+      document.getElementById('player-stage').classList.add('active');
+      document.getElementById('yt-player-iframe').src = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0';
+      document.getElementById('player-title').textContent = '🎬 ' + title;
+      document.getElementById('player-ext-link').href = url || ('https://www.youtube.com/watch?v=' + vid);
+    }
+    function removeVideoItem(id) { videoList = videoList.filter(x => x.id !== id); persistResources(); renderVideos(); }
+    function renderVideos() {
+      const box = document.getElementById('list-yt');
+      if (!videoList.length) { box.innerHTML = '<div style="grid-column:1/-1;font-size:0.85rem;color:#64748b;font-style:italic;">Chưa có video YouTube nào.</div>'; return; }
+      box.innerHTML = videoList.map(item => {
+        const jt = item.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const ju = item.url.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<div class="res-item">
+          <img class="res-thumb" src="https://img.youtube.com/vi/${item.videoId}/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('${item.videoId}','${jt}','${ju}')" />
+          <div class="res-info">
+            <div class="res-title" title="${esc(item.title)}">${esc(item.title)}</div>
+            <div class="res-actions">
+              <button type="button" class="btn-mini play" onclick="playVideoItem('${item.videoId}','${jt}','${ju}')">▶ Phát</button>
+              <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+              <button type="button" class="btn-mini del" onclick="removeVideoItem('${item.id}')">🗑</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function handleAddWebLink() {
+      const tIn = document.getElementById('input-web-title'), uIn = document.getElementById('input-web-url');
+      const valid = normalizeUrl(uIn.value);
+      if (!valid) { showNotice('notice-web', '⚠️ Địa chỉ trang web chưa hợp lệ!', true); return; }
+      let host = ''; try { host = new URL(valid).hostname.replace(/^www\./, ''); } catch (e) {}
+      const title = tIn.value.trim() || host || ('Trang web #' + (webLinkList.length + 1));
+      webLinkList.unshift({ id: 'web_' + Date.now(), title, url: valid, host });
+      tIn.value = ''; uIn.value = '';
+      persistResources(); renderWebLinks();
+      showNotice('notice-web', '✅ Đã lưu link trang web vào kho tư liệu!', false);
+    }
+    function removeWebLink(id) { webLinkList = webLinkList.filter(x => x.id !== id); persistResources(); renderWebLinks(); }
+    function renderWebLinks() {
+      const box = document.getElementById('list-web');
+      if (!webLinkList.length) { box.innerHTML = '<div style="grid-column:1/-1;font-size:0.85rem;color:#64748b;font-style:italic;">Chưa có trang web nào.</div>'; return; }
+      box.innerHTML = webLinkList.map(item => `
+        <div class="res-item">
+          <div class="res-info">
+            <div class="res-title" title="${esc(item.title)}">🌐 ${esc(item.title)}</div>
+            <div class="res-meta">${esc(item.host || item.url)}</div>
+          </div>
+          <div class="res-actions">
+            <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-mini open-web">↗ Mở web</a>
+            <button type="button" class="btn-mini del" onclick="removeWebLink('${item.id}')">🗑</button>
+          </div>
+        </div>`).join('');
+    }
+
+    /* ---------- KHỞI CHẠY TOÀN BỘ THÍ NGHIỆM ẢO ---------- */
+    window.onload = function () {
+      renderM1Lab();
+      renderM2Lab();
+      renderM3Lab();
+      renderPrismModel();
+      renderImageSim();
+      renderH810();
+      loadStoredResources();
+    };
+  </script>
+
+</body></html>

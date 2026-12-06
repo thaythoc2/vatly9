@@ -2,808 +2,1240 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Luyện Tập Bài 8: Thấu Kính - Vật Lý 9 | THCS Ninh Hòa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 8. Thấu kính | KHTN 9 - Vật lý</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --secondary: #4f46e5;
-      --success: #10b981;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --text: #1f2937;
-      --muted: #6b7280;
+      --navy: #1e3a8a;
+      --blue: #2563eb;
+      --indigo: #4f46e5;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #10b981;
+      --green-bg: #ecfdf5;
+      --red: #ef4444;
+      --red-bg: #fef2f2;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
     }
+
     body {
-      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #0284c7 100%);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 10px;
+      background: var(--bg);
       color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 50px;
     }
-    .app {
-      background: #ffffff;
-      width: 100%;
-      max-width: 500px;
-      border-radius: 22px;
-      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
-      overflow: hidden;
+
+    /* TOP BAR */
+    .topbar {
+      background: var(--navy);
+      padding: 12px 24px;
       display: flex;
-      flex-direction: column;
-      min-height: 88vh;
-    }
-    .header {
-      background: linear-gradient(135deg, #1e40af, #2563eb);
-      color: #fff;
-      padding: 13px 16px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-    }
-    .header-title h1 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 1.25;
-    }
-    .header-title p {
-      font-size: 0.74rem;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-    .home-link {
-      color: #fff;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .screen {
-      display: none;
-      padding: 16px;
-      flex: 1;
-      flex-direction: column;
       justify-content: space-between;
-    }
-    .screen.active {
-      display: flex;
-      animation: fadeIn 0.22s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .input-row {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 10px;
-      margin: 14px 0 12px;
-      text-align: left;
-    }
-    .input-group label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 4px;
-      font-size: 0.82rem;
-      color: #4b5563;
-    }
-    .input-group input {
-      width: 100%;
-      padding: 11px;
-      border: 2px solid #e5e7eb;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .input-group input:focus {
-      border-color: var(--primary);
-    }
-    .mode-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .mode-card {
-      border: 2px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 10px 8px;
-      cursor: pointer;
-      background: #f9fafb;
-      text-align: center;
-      transition: all 0.15s;
-    }
-    .mode-card.selected {
-      border-color: var(--primary);
-      background: #eff6ff;
-      color: #1e40af;
-    }
-    .mode-card .m-title {
-      font-size: 0.84rem;
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-    .mode-card .m-sub {
-      font-size: 0.72rem;
-      color: #64748b;
-    }
-    .btn-main {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-bottom: 9px;
-      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.3);
-    }
-    .btn-sub {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
-      background: #f8fafc;
-      color: #374151;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .stats {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8fafc;
-      padding: 9px 12px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      border: 1px solid #e2e8f0;
-      font-weight: 700;
-      font-size: 0.84rem;
-    }
-    .combo {
-      background: #dbeafe;
-      color: #1d4ed8;
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 0.78rem;
-    }
-    .p-wrap {
-      width: 100%;
-      height: 7px;
-      background: #e5e7eb;
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-    .p-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #2563eb, #38bdf8);
-      width: 0%;
-      transition: width 0.25s;
-    }
-    .badges-row {
-      display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
     }
-    .sec-badge {
-      display: inline-block;
-      background: #e0e7ff;
-      color: #3730a3;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 0.72rem;
-      font-weight: 800;
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .type-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #b45309;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
-    .ctx {
-      background: #eff6ff;
-      border-left: 4px solid #3b82f6;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      color: #1e3a8a;
-      margin-bottom: 10px;
-      display: none;
-      line-height: 1.45;
-    }
-    .q-text {
-      font-size: 1.02rem;
+
+    .nav-pill {
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
       font-weight: 700;
-      line-height: 1.48;
-      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .nav-pill:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .pill-home {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .pill-theory {
+      background: var(--amber);
       color: #111827;
     }
-    .opts {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 12px;
+
+    .pill-topic {
+      background: #2563eb;
+      color: #ffffff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      background: #f9fafb;
-      border: 2px solid #e5e7eb;
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1020px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+    }
+
+    .lesson-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 18px;
+    }
+
+    /* CONTROL CARD */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .info-input {
+      padding: 11px 16px;
+      border: 1.5px solid #cbd5e1;
       border-radius: 12px;
-      font-size: 0.93rem;
+      font-size: 0.96rem;
       color: var(--text);
-      cursor: pointer;
-      line-height: 1.38;
+      outline: none;
       transition: border-color 0.15s;
     }
-    .tf-grid {
+    .info-input:focus { border-color: var(--blue); }
+    .input-name { flex: 3; }
+    .input-class { flex: 1; min-width: 110px; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1.5px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .btn-theory-box {
+      background: var(--amber-bg);
+      border-color: #fcd34d;
+      color: #78350f;
+    }
+    .btn-theory-box:hover { background: #fde68a; }
+
+    .btn-tab {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .btn-tab:hover { background: #f8fafc; }
+
+    .btn-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    /* MODE BAR */
+    .mode-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .mode-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mode-label {
+      font-weight: 700;
+      color: #475569;
+      font-size: 0.92rem;
+    }
+
+    .mode-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #f1f5f9;
+      color: #475569;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.28);
+    }
+
+    .exam-timer {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--indigo);
+      background: #eef2ff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .exam-timer.show { display: inline-flex; }
+
+    /* SECTION HEADER */
+    .section-header {
+      background: #eef4ff;
+      border-left: 5px solid var(--blue);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 24px 0 14px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* QUESTION CARD */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .q-badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* MC OPTIONS - 2 COLUMNS */
+    .mc-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 12px;
     }
-    .tf-btn {
-      padding: 16px;
-      font-size: 1.08rem;
-      font-weight: 800;
-      border-radius: 14px;
-      border: 2px solid #e5e7eb;
-      background: #f9fafb;
-      cursor: pointer;
-    }
-    .sa-box {
+
+    .mc-opt {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .sa-input {
-      flex: 1;
-      padding: 13px;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-    }
-    .sa-input:focus {
-      border-color: var(--primary);
-    }
-    .sa-btn {
-      padding: 0 18px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      font-weight: 700;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
       cursor: pointer;
+      text-align: left;
+      font-size: 0.96rem;
+      color: #1e293b;
+      line-height: 1.4;
+      transition: all 0.15s;
     }
-    .correct {
-      background: #d1fae5 !important;
-      border-color: var(--success) !important;
+    .mc-opt:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+    .mc-opt:disabled { cursor: default; }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e0ecff;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mc-opt.selected {
+      border-color: var(--indigo);
+      background: #eef2ff;
+    }
+    .mc-opt.selected .opt-letter {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .mc-opt.correct {
+      border-color: var(--green) !important;
+      background: var(--green-bg) !important;
       color: #065f46 !important;
-      font-weight: 700;
+      font-weight: 600;
     }
-    .wrong {
-      background: #fee2e2 !important;
-      border-color: var(--danger) !important;
+    .mc-opt.correct .opt-letter {
+      background: var(--green) !important;
+      color: #fff !important;
+    }
+
+    .mc-opt.wrong {
+      border-color: var(--red) !important;
+      background: var(--red-bg) !important;
       color: #991b1b !important;
     }
-    .fb {
-      padding: 11px;
+    .mc-opt.wrong .opt-letter {
+      background: var(--red) !important;
+      color: #fff !important;
+    }
+
+    /* TRUE / FALSE LIST */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
       border-radius: 12px;
-      margin-bottom: 12px;
-      font-size: 0.86rem;
+    }
+
+    .tf-text {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #1e293b;
+      flex: 1;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tf-btn:hover:not(:disabled) { border-color: var(--blue); }
+    .tf-btn.selected { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .tf-btn.correct { background: var(--green) !important; border-color: var(--green) !important; color: #fff !important; }
+    .tf-btn.wrong { background: var(--red) !important; border-color: var(--red) !important; color: #fff !important; }
+
+    /* SHORT ANSWER */
+    .sa-row {
+      display: flex;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .sa-input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .sa-input:focus { border-color: var(--blue); }
+    .sa-input.correct { border-color: var(--green); background: var(--green-bg); color: #065f46; }
+    .sa-input.wrong { border-color: var(--red); background: var(--red-bg); color: #991b1b; }
+
+    .sa-check {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* FEEDBACK BOX */
+    .fb-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
       line-height: 1.45;
       display: none;
     }
-    .fb.show {
-      display: block;
-    }
-    .fb-ok {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-    }
-    .fb-no {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-    }
-    .next-btn {
-      width: 100%;
-      padding: 13px;
-      background: var(--secondary);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
+    .fb-box.show { display: block; }
+    .fb-ok { background: var(--green-bg); border: 1px solid #a7f3d0; color: #065f46; }
+    .fb-no { background: var(--red-bg); border: 1px solid #fecaca; color: #991b1b; }
+
+    /* EXAM FOOTER */
+    .exam-footer {
       display: none;
-      margin-top: auto;
-    }
-    .next-btn.show {
-      display: block;
-    }
-    .lb-box {
-      margin-top: 12px;
-      background: #f8fafc;
-      border-radius: 14px;
-      padding: 10px;
-      border: 1px solid #e2e8f0;
-      max-height: 210px;
-      overflow-y: auto;
-      text-align: left;
-    }
-    .lb-title {
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
       text-align: center;
+      margin-top: 20px;
     }
-    table {
+    .exam-footer.show { display: block; }
+
+    .btn-submit {
+      padding: 13px 32px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+
+    .result-banner {
+      display: none;
+      background: linear-gradient(135deg, #1e40af, #4f46e5);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .result-banner.show { display: flex; }
+
+    /* SUMMARY TAB */
+    #summaryPanel { display: none; }
+    .sum-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .sum-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .sum-box h3 {
+      font-size: 1rem;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+    .sum-box ul {
+      padding-left: 18px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .sum-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.8rem;
+      margin-top: 12px;
+      font-size: 0.92rem;
     }
-    th {
-      color: #6b7280;
-      padding: 5px 4px;
-      border-bottom: 1px solid #e2e8f0;
+    .sum-table th, .sum-table td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
       text-align: left;
     }
-    td {
-      padding: 6px 4px;
-      border-bottom: 1px solid #f1f5f9;
+    .sum-table th {
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+
+    @media (max-width: 720px) {
+      .mc-grid, .sum-grid { grid-template-columns: 1fr; }
+      .tf-row { flex-direction: column; align-items: flex-start; }
+      .info-row { flex-direction: column; }
+      .lesson-title { font-size: 1.55rem; }
     }
   </style>
 </head>
 <body>
-<div class="app">
-  <div class="header">
-    <div class="header-title">
-      <h1>🔍 Bài 8: Thấu Kính (Vật Lý 9)</h1>
-      <p>Trường THCS Ninh Hòa • KHTN 9</p>
+
+  <!-- THANH ĐIỀU HƯỚNG TRÊN CÙNG -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="nav-pill pill-home">← Trang chủ (17 bài)</a>
+      <a href="bai8_lythuyet.html" class="nav-pill pill-theory">🎬 Bài giảng Lý thuyết</a>
     </div>
-    <a href="index.html" class="home-link">🏠 Trang chủ</a>
-  </div>
+    <span class="pill-topic">Quang học</span>
+  </header>
 
-  <!-- MÀN HÌNH CHÍNH -->
-  <div id="homeScreen" class="screen active">
-    <div style="text-align:center; margin: auto 0;">
-      <div style="font-size:2.7rem;">🔍</div>
-      <h2 style="font-size:1.22rem; margin-top:4px; color:#0f172a;">Luyện Tập Bài 8: Thấu Kính</h2>
-      <p style="font-size:0.82rem; color:#64748b; margin-top:3px;">39 câu hỏi (15 Trắc nghiệm • 20 Đúng/Sai • 4 Trả lời ngắn)</p>
+  <main class="container">
+    <h1 class="lesson-title">Bài 8. Thấu kính</h1>
 
-      <div class="input-row">
-        <div class="input-group">
-          <label>Họ và tên:</label>
-          <input type="text" id="pName" placeholder="Nguyễn Văn A">
-        </div>
-        <div class="input-group">
-          <label>Lớp:</label>
-          <input type="text" id="pClass" placeholder="9A1">
-        </div>
+    <!-- KHUNG THÔNG TIN & CHUYỂN TAB -->
+    <div class="card">
+      <div class="info-row">
+        <input type="text" id="studentName" class="info-input input-name" placeholder="Nhập họ và tên học sinh...">
+        <input type="text" id="studentClass" class="info-input input-class" placeholder="Lớp (VD: 9/3)">
       </div>
-
-      <div class="mode-group">
-        <div id="mPractice" class="mode-card selected" onclick="selectMode('practice')">
-          <div class="m-title">📚 Theo đề mục</div>
-          <div class="m-sub">Lần lượt mục I → IV</div>
-        </div>
-        <div id="mExam" class="mode-card" onclick="selectMode('exam')">
-          <div class="m-title">⚔️ Trộn ngẫu nhiên</div>
-          <div class="m-sub">Thử thách tốc độ</div>
-        </div>
+      <div class="action-row">
+        <a href="bai8_lythuyet.html" class="btn btn-theory-box">🖥️ Dạy Lý thuyết (bai8_lythuyet.html)</a>
+        <button id="tabSummary" class="btn btn-tab" onclick="switchTab('summary')">📖 Tóm tắt</button>
+        <button id="tabPractice" class="btn btn-tab active" onclick="switchTab('practice')">✍️ Luyện tập & Kiểm tra</button>
       </div>
-
-      <button class="btn-main" onclick="startGame()">🚀 BẮT ĐẦU LUYỆN TẬP</button>
-      <button class="btn-sub" onclick="viewTop()">🏆 Xem Bảng Vàng Hôm Nay</button>
-      <div id="homeLb" class="lb-box" style="display:none;"></div>
     </div>
-    <p style="text-align:center; font-size:0.74rem; color:#9ca3af; margin-top:10px;">Thầy Trần Minh Thọ • Tổ KHTN & Công nghệ</p>
-  </div>
 
-  <!-- MÀN HÌNH LÀM BÀI -->
-  <div id="gameScreen" class="screen">
-    <div>
-      <div class="stats">
-        <div>🏆 <span id="sVal">0</span></div>
-        <div><span class="combo" id="cVal">🔥 x0</span></div>
-        <div>⏱️ <span id="tVal">00:00</span></div>
-        <div>📋 <span id="qVal">1/39</span></div>
+    <!-- PANEL TÓM TẮT KIẾN THỨC -->
+    <section id="summaryPanel" class="card">
+      <h2 style="font-size:1.25rem; color:#1e3a8a; margin-bottom:12px;">📖 Tóm tắt trọng tâm Bài 8: Thấu kính</h2>
+      <div class="sum-grid">
+        <div class="sum-box">
+          <h3>I. Cấu tạo & Phân loại</h3>
+          <ul>
+            <li><strong>Thấu kính</strong> là khối đồng chất trong suốt (thủy tinh, nhựa...) giới hạn bởi 2 mặt cong hoặc 1 mặt cong và 1 mặt phẳng.</li>
+            <li>Trong không khí: <strong>Thấu kính rìa mỏng</strong> là <em>thấu kính hội tụ</em>; <strong>thấu kính rìa dày</strong> là <em>thấu kính phân kì</em>.</li>
+          </ul>
+        </div>
+        <div class="sum-box">
+          <h3>II. Các yếu tố của thấu kính</h3>
+          <ul>
+            <li><strong>Quang tâm O:</strong> Mọi tia sáng tới O đều truyền thẳng.</li>
+            <li><strong>Trục chính:</strong> Đường thẳng qua O và vuông góc tiết diện thẳng của thấu kính.</li>
+            <li><strong>Tiêu điểm chính F:</strong> Điểm hội tụ của chùm tia ló (hoặc đường kéo dài) ứng với chùm tia tới song song trục chính.</li>
+            <li><strong>Tiêu cự f:</strong> Khoảng cách OF = f (khoảng cách FF' = 2f).</li>
+          </ul>
+        </div>
+        <div class="sum-box">
+          <h3>III. Đường truyền 2 tia sáng đặc biệt</h3>
+          <ul>
+            <li>Tia tới qua <strong>quang tâm O</strong> → tia ló <strong>truyền thẳng</strong>.</li>
+            <li>Tia tới <strong>song song trục chính</strong> → tia ló (TKHT) hoặc đường kéo dài tia ló (TKPK) <strong>đi qua tiêu điểm chính F</strong>.</li>
+            <li>Mô hình lăng kính nhỏ: TKHT có đáy hướng về trục chính; TKPK có đáy hướng ra xa trục chính.</li>
+          </ul>
+        </div>
+        <div class="sum-box">
+          <h3>IV. Ảnh thật & Ảnh ảo</h3>
+          <ul>
+            <li><strong>Ảnh thật:</strong> Hứng được trên màn chắn, vẽ bằng mũi tên <strong>nét liền</strong>.</li>
+            <li><strong>Ảnh ảo:</strong> Không hứng được trên màn chắn, vẽ bằng mũi tên <strong>nét đứt</strong>.</li>
+          </ul>
+        </div>
       </div>
-      <div class="p-wrap"><div class="p-fill" id="pBar"></div></div>
-      <div class="badges-row">
-        <span class="sec-badge" id="secBadge">MỤC I</span>
-        <span class="type-badge" id="typeBadge">TRẮC NGHIỆM</span>
-      </div>
-      <div class="ctx" id="ctxBox"></div>
-      <div class="q-text" id="qText"></div>
-      <div id="optBox"></div>
-      <div id="fbBox" class="fb"></div>
-    </div>
-    <button id="nextBtn" class="next-btn" onclick="nextQ()">Câu tiếp theo ➔</button>
-  </div>
 
-  <!-- MÀN HÌNH KẾT QUẢ -->
-  <div id="resScreen" class="screen">
-    <div style="text-align:center; margin: auto 0;">
-      <h2 style="font-size:1.22rem;">🎉 Hoàn thành Bài 8: Thấu kính!</h2>
-      <p id="pSum" style="color:#6b7280; font-size:0.85rem; margin-top:2px;"></p>
-      <div style="background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;padding:12px;border-radius:16px;margin:10px 0;display:flex;justify-content:space-around;align-items:center;">
+      <table class="sum-table">
+        <thead>
+          <tr>
+            <th>Loại thấu kính</th>
+            <th>Vị trí đặt vật</th>
+            <th>Đặc điểm ảnh tạo bởi thấu kính</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2"><strong>Thấu kính hội tụ</strong></td>
+            <td>Ngoài khoảng tiêu cự (d &gt; f)</td>
+            <td>Ảnh thật, ngược chiều với vật (hứng được trên màn chắn)</td>
+          </tr>
+          <tr>
+            <td>Trong khoảng tiêu cự (d &lt; f)</td>
+            <td>Ảnh ảo, cùng chiều, lớn hơn vật</td>
+          </tr>
+          <tr>
+            <td><strong>Thấu kính phân kì</strong></td>
+            <td>Mọi vị trí trước thấu kính</td>
+            <td>Ảnh ảo, cùng chiều, nhỏ hơn vật</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PANEL LUYỆN TẬP & KIỂM TRA -->
+    <section id="practicePanel">
+      <!-- THANH CHỌN CHẾ ĐỘ -->
+      <div class="mode-bar">
+        <div class="mode-left">
+          <span class="mode-label">Chế độ:</span>
+          <button id="btnModePractice" class="mode-btn active" onclick="setMode('practice')">Luyện tập (Theo mục SGK)</button>
+          <button id="btnModeExam" class="mode-btn" onclick="setMode('exam')">Kiểm tra (Xáo câu & tính giờ)</button>
+        </div>
+        <div id="examTimerBox" class="exam-timer">
+          <span>⏱️ <span id="timerVal">00:00</span></span>
+          <button class="mode-btn" style="padding:5px 10px; background:#fff;" onclick="setMode('exam')">🔄 Làm lại</button>
+        </div>
+      </div>
+
+      <!-- KẾT QUẢ CHẾ ĐỘ KIỂM TRA -->
+      <div id="resultBanner" class="result-banner">
         <div>
-          <div style="font-size:2rem;font-weight:800;" id="fScore">0</div>
-          <div style="font-size:0.7rem;">TỔNG ĐIỂM</div>
+          <div style="font-size:1.15rem; font-weight:800;" id="resTitle">🎉 Kết quả bài kiểm tra</div>
+          <div style="font-size:0.9rem; opacity:0.92; margin-top:3px;" id="resSub"></div>
         </div>
-        <div style="text-align:left;font-size:0.82rem;line-height:1.55;">
-          <div>✅ Đúng: <strong id="fCorrect">0</strong></div>
-          <div>⏱️ Thời gian: <strong id="fTime">00:00</strong></div>
-          <div>🎖️ <strong id="fRank">Tập sự</strong></div>
-        </div>
+        <div style="font-size:1.7rem; font-weight:900;" id="resScore">0/10</div>
       </div>
-      <div id="saveSt" style="font-size:0.8rem;color:#059669;font-weight:600;">⏳ Đang lưu điểm...</div>
-      <div class="lb-box">
-        <div class="lb-title">🏆 TOP 10 BÀI 8: THẤU KÍNH HÔM NAY</div>
-        <div id="resLb">Đang tải...</div>
+
+      <!-- VÙNG HIỂN THỊ CÂU HỎI -->
+      <div id="quizContainer"></div>
+
+      <!-- NÚT NỘP BÀI (CHỈ HIỆN Ở CHẾ ĐỘ KIỂM TRA) -->
+      <div id="examFooter" class="exam-footer">
+        <button id="submitBtn" class="btn-submit" onclick="submitExam()">✅ Nộp bài & Chấm điểm</button>
       </div>
-      <button class="btn-main" style="margin-top:12px;" onclick="goHome()">🔄 Luyện tập lại</button>
-    </div>
-  </div>
-</div>
+    </section>
+  </main>
 
 <script>
-  // Đường link Apps Script quản lý điểm (tự tạo tab VL9_BAI8 trên Google Sheet)
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby1M-B-DkO7dGDfXw2O-I8AwOXmEb7sMcErhRCxQnjBzR1cyhcMfuToHx_3zZK1jRTZ/exec";
-  const SUBJECT_CODE = "VL9_BAI8";
-
-  // DỮ LIỆU BÀI 8: THẤU KÍNH (Bám sát 4 đề mục SGK)
-  // Với câu 'mc': đáp án đúng luôn đặt ở vị trí đầu tiên trong mảng opts (hệ thống tự trộn A-D)
-  const BANK = [
-    // ===== MỤC I: CẤU TẠO THẤU KÍNH VÀ PHÂN LOẠI =====
-    { sec: "Mục I. Cấu tạo & Phân loại", type: "mc", q: "Thấu kính thường được làm bằng vật liệu nào sau đây?", opts: ["Khối đồng chất trong suốt như thủy tinh, nhựa trong.", "Tấm kim loại phẳng, nhẵn bóng.", "Khối gỗ đặc được mài cong hai mặt.", "Tấm nhựa đục không cho ánh sáng truyền qua."], exp: "Thấu kính là khối đồng chất trong suốt (thủy tinh, nhựa trong...) cho ánh sáng truyền qua." },
-    { sec: "Mục I. Cấu tạo & Phân loại", type: "mc", q: "Trong không khí, thấu kính có phần rìa mỏng hơn phần giữa là loại thấu kính nào?", opts: ["Thấu kính hội tụ.", "Thấu kính phân kì.", "Gương cầu lồi.", "Gương cầu lõm."], exp: "Trong không khí, thấu kính rìa mỏng là thấu kính hội tụ." },
-    { sec: "Mục I. Cấu tạo & Phân loại", type: "mc", q: "Khi chiếu một chùm tia sáng song song qua thấu kính rìa dày trong không khí, chùm tia ló ra khỏi thấu kính là:", opts: ["Chùm tia phân kì.", "Chùm tia hội tụ.", "Chùm tia song song.", "Chùm tia bị phản xạ ngược trở lại hoàn toàn."], exp: "Trong không khí, thấu kính rìa dày là thấu kính phân kì nên cho chùm tia ló phân kì." },
-    { sec: "Mục I. Cấu tạo & Phân loại", type: "mc", q: "Dụng cụ nào sau đây trong đời sống có cấu tạo gồm các thấu kính?", opts: ["Ống nhòm.", "Gương phẳng soi mặt.", "Nhiệt kế thủy ngân.", "Thước kẻ học sinh."], exp: "Thấu kính có trong ống nhòm, kính lúp, kính hiển vi, máy ảnh và trong mắt người." },
-    { sec: "Mục I. Cấu tạo & Phân loại", type: "tf", ctx: "Xét các phát biểu về cấu tạo và phân loại thấu kính:", q: "Thấu kính là một khối đồng chất trong suốt, giới hạn bởi hai mặt cong hoặc một mặt cong và một mặt phẳng.", ans: true, exp: "" },
-    { sec: "Mục I. Cấu tạo & Phân loại", type: "tf", ctx: "Xét các phát biểu về cấu tạo và phân loại thấu kính:", q: "Trong không khí, thấu kính rìa dày là thấu kính hội tụ.", ans: false, exp: "Trong không khí, thấu kính rìa dày là thấu kính phân kì; thấu kính rìa mỏng mới là thấu kính hội tụ." },
-    { sec: "Mục I. Cấu tạo & Phân loại", type: "tf", ctx: "Xét các phát biểu về cấu tạo và phân loại thấu kính:", q: "Trong sơ đồ quang học, kí hiệu của thấu kính hội tụ có hai mũi tên ở hai đầu hướng ra ngoài.", ans: true, exp: "" },
-    { sec: "Mục I. Cấu tạo & Phân loại", type: "tf", ctx: "Xét các phát biểu về cấu tạo và phân loại thấu kính:", q: "Ống kính máy ảnh thường gồm nhiều thấu kính kết hợp nhằm thu được hình ảnh rõ nét.", ans: true, exp: "" },
-    { sec: "Mục I. Cấu tạo & Phân loại", type: "sa", q: "Cho các dụng cụ sau: (1) kính lúp, (2) gương phẳng, (3) ống nhòm, (4) kính hiển vi, (5) thước kẻ nhựa đục, (6) ống kính máy ảnh. Có bao nhiêu dụng cụ có sử dụng thấu kính?", ans: ["4"], exp: "Có 4 dụng cụ: (1) kính lúp, (3) ống nhòm, (4) kính hiển vi, (6) ống kính máy ảnh." },
-
-    // ===== MỤC II: TRỤC CHÍNH, QUANG TÂM, TIÊU ĐIỂM CHÍNH, TIÊU CỰ =====
-    { sec: "Mục II. Các yếu tố của thấu kính", type: "mc", q: "Điểm O của thấu kính mà mọi tia sáng tới O đều truyền thẳng qua thấu kính được gọi là:", opts: ["Quang tâm.", "Tiêu điểm chính.", "Tâm mặt cầu.", "Điểm hội tụ."], exp: "Mọi tia sáng đi qua quang tâm O của thấu kính đều truyền thẳng." },
-    { sec: "Mục II. Các yếu tố của thấu kính", type: "mc", q: "Đường thẳng đi qua quang tâm O và vuông góc với tiết diện thẳng của thấu kính gọi là:", opts: ["Trục chính.", "Tia tới.", "Tia ló.", "Đường kéo dài."], exp: "Trục chính là đường thẳng đi qua quang tâm O và vuông góc với tiết diện thẳng của thấu kính." },
-    { sec: "Mục II. Các yếu tố của thấu kính", type: "mc", q: "Tiêu cự f của một thấu kính là khoảng cách giữa hai điểm nào sau đây?", opts: ["Quang tâm O và tiêu điểm chính F.", "Hai tiêu điểm chính F và F'.", "Vật sáng và thấu kính.", "Thấu kính và màn chắn."], exp: "Tiêu cự là khoảng cách từ quang tâm O đến tiêu điểm chính F (OF = f)." },
-    { sec: "Mục II. Các yếu tố của thấu kính", type: "tf", ctx: "Xét các phát biểu về quang tâm, trục chính, tiêu điểm và tiêu cự:", q: "Mọi tia sáng tới quang tâm O của thấu kính đều bị khúc xạ lệch mạnh về phía trục chính.", ans: false, exp: "Mọi tia sáng tới quang tâm O đều truyền thẳng qua thấu kính." },
-    { sec: "Mục II. Các yếu tố của thấu kính", type: "tf", ctx: "Xét các phát biểu về quang tâm, trục chính, tiêu điểm và tiêu cự:", q: "Đối với thấu kính hội tụ, chùm tia tới song song với trục chính cho chùm tia ló hội tụ tại tiêu điểm chính F.", ans: true, exp: "" },
-    { sec: "Mục II. Các yếu tố của thấu kính", type: "tf", ctx: "Xét các phát biểu về quang tâm, trục chính, tiêu điểm và tiêu cự:", q: "Đối với thấu kính phân kì, đường kéo dài của chùm tia ló (ứng với chùm tia tới song song trục chính) hội tụ tại tiêu điểm chính F.", ans: true, exp: "" },
-    { sec: "Mục II. Các yếu tố của thấu kính", type: "tf", ctx: "Xét các phát biểu về quang tâm, trục chính, tiêu điểm và tiêu cự:", q: "Khoảng cách giữa hai tiêu điểm chính F và F' nằm đối xứng nhau qua quang tâm O bằng f.", ans: false, exp: "Vì OF = OF' = f nên khoảng cách giữa hai tiêu điểm chính FF' = 2f." },
-    { sec: "Mục II. Các yếu tố của thấu kính", type: "sa", q: "Một thấu kính hội tụ có tiêu cự f = 15 cm. Khoảng cách giữa hai tiêu điểm chính F và F' nằm đối xứng nhau qua quang tâm O bằng bao nhiêu cm?", ans: ["30"], exp: "FF' = 2 × f = 2 × 15 = 30 cm." },
-
-    // ===== MỤC III: ĐƯỜNG TRUYỀN CỦA TIA SÁNG QUA THẤU KÍNH =====
-    { sec: "Mục III. Đường truyền tia sáng", type: "mc", q: "Chiếu một tia sáng tới song song với trục chính của một thấu kính hội tụ. Tia ló ra khỏi thấu kính sẽ:", opts: ["Đi qua tiêu điểm chính F.", "Truyền thẳng theo phương của tia tới.", "Tiếp tục song song với trục chính.", "Đi qua quang tâm O."], exp: "Tia tới song song trục chính của thấu kính hội tụ cho tia ló đi qua tiêu điểm chính F." },
-    { sec: "Mục III. Đường truyền tia sáng", type: "mc", q: "Tia sáng tới đi qua quang tâm O của thấu kính phân kì cho tia ló có đặc điểm nào sau đây?", opts: ["Truyền thẳng theo phương của tia tới.", "Song song với trục chính.", "Đi qua tiêu điểm chính F.", "Có đường kéo dài đi qua tiêu điểm chính F."], exp: "Dù là thấu kính hội tụ hay phân kì, tia tới đi qua quang tâm O luôn truyền thẳng." },
-    { sec: "Mục III. Đường truyền tia sáng", type: "mc", q: "Khi giải thích sự truyền ánh sáng qua thấu kính hội tụ bằng mô hình các lăng kính nhỏ ghép liền nhau, đáy của các lăng kính nhỏ hướng về phía nào?", opts: ["Hướng về phía trục chính.", "Hướng ra xa trục chính.", "Hướng về phía rìa thấu kính.", "Song song với mặt thấu kính."], exp: "Ở thấu kính hội tụ (rìa mỏng, giữa dày), các lăng kính nhỏ ghép lại có đáy hướng về phía trục chính." },
-    { sec: "Mục III. Đường truyền tia sáng", type: "tf", ctx: "Giải thích sự truyền ánh sáng qua thấu kính bằng mô hình lăng kính nhỏ:", q: "Có thể hình dung thấu kính được tạo thành bởi các lăng kính nhỏ ghép liền nhau, ở giữa là khối trong suốt có hai mặt song song.", ans: true, exp: "" },
-    { sec: "Mục III. Đường truyền tia sáng", type: "tf", ctx: "Giải thích sự truyền ánh sáng qua thấu kính bằng mô hình lăng kính nhỏ:", q: "Do tia sáng qua lăng kính luôn bị lệch về phía đáy nên chùm sáng song song qua thấu kính hội tụ bị lệch về phía trục chính và hội tụ lại.", ans: true, exp: "" },
-    { sec: "Mục III. Đường truyền tia sáng", type: "tf", ctx: "Giải thích sự truyền ánh sáng qua thấu kính bằng mô hình lăng kính nhỏ:", q: "Ở thấu kính phân kì, các lăng kính nhỏ ghép lại có đáy hướng về phía trục chính.", ans: false, exp: "Ở thấu kính phân kì (rìa dày, giữa mỏng), đáy các lăng kính nhỏ hướng ra xa trục chính (về phía rìa)." },
-    { sec: "Mục III. Đường truyền tia sáng", type: "tf", ctx: "Giải thích sự truyền ánh sáng qua thấu kính bằng mô hình lăng kính nhỏ:", q: "Tia sáng chính giữa đi vuông góc với hai mặt song song của khối trong suốt ở giữa nên truyền thẳng.", ans: true, exp: "" },
-    { sec: "Mục III. Đường truyền tia sáng", type: "sa", q: "Để dựng ảnh S' của một điểm sáng S nằm ngoài trục chính qua thấu kính theo hướng dẫn SGK, ta thường sử dụng mấy tia sáng đặc biệt xuất phát từ S?", ans: ["2"], exp: "Thường dùng 2 tia đặc biệt: tia đi qua quang tâm O và tia song song với trục chính." },
-
-    // ===== MỤC IV: SỰ TẠO ẢNH CỦA MỘT VẬT QUA THẤU KÍNH =====
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "mc", q: "Đặc điểm nào sau đây khẳng định ảnh tạo bởi thấu kính là ảnh thật?", opts: ["Hứng được trên màn chắn.", "Không hứng được trên màn chắn.", "Luôn cùng chiều với vật.", "Luôn lớn hơn vật."], exp: "Ảnh thật là ảnh hứng được trên màn chắn; ảnh ảo không hứng được trên màn chắn." },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "mc", q: "Vật sáng đặt trước thấu kính phân kì ở mọi vị trí luôn cho ảnh có đặc điểm nào sau đây?", opts: ["Ảnh ảo, cùng chiều, nhỏ hơn vật.", "Ảnh thật, ngược chiều, nhỏ hơn vật.", "Ảnh ảo, cùng chiều, lớn hơn vật.", "Ảnh thật, cùng chiều, nhỏ hơn vật."], exp: "Vật đặt ở mọi vị trí trước thấu kính phân kì luôn cho ảnh ảo, cùng chiều và nhỏ hơn vật." },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "mc", q: "Đặt một vật sáng trong khoảng tiêu cự (d < f) của thấu kính hội tụ, ảnh thu được có đặc điểm là:", opts: ["Ảnh ảo, cùng chiều, lớn hơn vật.", "Ảnh thật, ngược chiều, lớn hơn vật.", "Ảnh ảo, cùng chiều, nhỏ hơn vật.", "Ảnh thật, ngược chiều, nhỏ hơn vật."], exp: "Khi d < f, thấu kính hội tụ cho ảnh ảo, cùng chiều và lớn hơn vật (nguyên lí kính lúp)." },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "mc", q: "Theo quy ước khi vẽ sơ đồ tạo ảnh của vật qua thấu kính, ảnh ảo được biểu diễn bằng:", opts: ["Mũi tên nét đứt.", "Mũi tên nét liền.", "Đường tròn nét liền.", "Đoạn thẳng không có mũi tên."], exp: "Quy ước: ảnh thật vẽ bằng mũi tên nét liền, ảnh ảo vẽ bằng mũi tên nét đứt." },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "mc", q: "Đưa một thấu kính lại gần dòng chữ trên trang sách và nhìn qua thấu kính, học sinh thấy dòng chữ cùng chiều và lớn hơn bình thường. Thấu kính đó là:", opts: ["Thấu kính hội tụ.", "Thấu kính phân kì.", "Thấu kính rìa dày.", "Gương phẳng."], exp: "Chỉ có thấu kính hội tụ (khi vật đặt trong khoảng tiêu cự) mới cho ảnh ảo cùng chiều và lớn hơn vật." },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "tf", ctx: "Thấu kính hội tụ có tiêu cự f = 12 cm. Đặt vật sáng AB vuông góc trục chính cách thấu kính khoảng d:", q: "Khi đặt vật ở vị trí d = 20 cm (d > f), ta hứng được ảnh rõ nét của vật trên màn chắn.", ans: true, exp: "" },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "tf", ctx: "Thấu kính hội tụ có tiêu cự f = 12 cm. Đặt vật sáng AB vuông góc trục chính cách thấu kính khoảng d:", q: "Khi d = 20 cm, ảnh thu được trên màn chắn là ảnh thật, ngược chiều với vật.", ans: true, exp: "" },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "tf", ctx: "Thấu kính hội tụ có tiêu cự f = 12 cm. Đặt vật sáng AB vuông góc trục chính cách thấu kính khoảng d:", q: "Khi đưa vật lại gần thấu kính ở vị trí d = 8 cm (d < f), ta vẫn hứng được ảnh rõ nét trên màn chắn.", ans: false, exp: "Vì d = 8 cm < f nên ảnh thu được là ảnh ảo, không hứng được trên màn chắn." },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "tf", ctx: "Thấu kính hội tụ có tiêu cự f = 12 cm. Đặt vật sáng AB vuông góc trục chính cách thấu kính khoảng d:", q: "Khi d = 8 cm, đặt mắt nhìn qua thấu kính ta thấy ảnh ảo, cùng chiều và lớn hơn vật.", ans: true, exp: "" },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "tf", ctx: "Xét các nhận định về ảnh tạo bởi thấu kính hội tụ và thấu kính phân kì:", q: "Ảnh thật tạo bởi thấu kính hội tụ được tạo thành bởi giao điểm của các tia ló.", ans: true, exp: "" },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "tf", ctx: "Xét các nhận định về ảnh tạo bởi thấu kính hội tụ và thấu kính phân kì:", q: "Ảnh ảo tạo bởi thấu kính phân kì được tạo thành bởi giao điểm đường kéo dài của các tia ló.", ans: true, exp: "" },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "tf", ctx: "Xét các nhận định về ảnh tạo bởi thấu kính hội tụ và thấu kính phân kì:", q: "Đặt vật ở ngoài khoảng tiêu cự (d > f) của thấu kính phân kì sẽ thu được ảnh thật hứng được trên màn chắn.", ans: false, exp: "Thấu kính phân kì luôn cho ảnh ảo ở mọi vị trí đặt vật." },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "tf", ctx: "Xét các nhận định về ảnh tạo bởi thấu kính hội tụ và thấu kính phân kì:", q: "Ảnh ảo qua thấu kính hội tụ lớn hơn vật, còn ảnh ảo qua thấu kính phân kì nhỏ hơn vật.", ans: true, exp: "" },
-    { sec: "Mục IV. Sự tạo ảnh qua thấu kính", type: "sa", q: "Đặt một vật sáng lần lượt ở 4 vị trí cách thấu kính hội tụ (có tiêu cự f = 10 cm) các khoảng: 6 cm, 8 cm, 15 cm, 25 cm. Có bao nhiêu vị trí cho ảnh thật hứng được trên màn chắn?", ans: ["2"], exp: "Ảnh thật xuất hiện khi d > f = 10 cm, gồm 2 vị trí là 15 cm và 25 cm." }
+  const SECTIONS = [
+    { id: "I", title: "I. Cấu tạo thấu kính và phân loại" },
+    { id: "II", title: "II. Trục chính, quang tâm, tiêu điểm chính và tiêu cự" },
+    { id: "III", title: "III. Đường truyền của tia sáng qua thấu kính" },
+    { id: "IV", title: "IV. Sự tạo ảnh của một vật qua thấu kính" }
   ];
 
-  let mode = 'practice';
-  let qs = [], idx = 0, score = 0, combo = 0, maxCombo = 0, okCnt = 0;
-  let sName = "", sClass = "", sec = 0, timer = null;
+  const QUESTIONS = [
+    // MỤC I
+    {
+      id: 1, sec: "I", type: "mc",
+      q: "Thấu kính thường được làm bằng vật liệu nào sau đây?",
+      opts: [
+        "Khối đồng chất trong suốt như thủy tinh, nhựa trong.",
+        "Tấm kim loại phẳng, nhẵn bóng.",
+        "Khối gỗ đặc được mài cong hai mặt.",
+        "Tấm nhựa đục không cho ánh sáng truyền qua."
+      ],
+      ans: 0,
+      exp: "Thấu kính là khối đồng chất trong suốt (thủy tinh, nhựa trong...) cho ánh sáng truyền qua."
+    },
+    {
+      id: 2, sec: "I", type: "mc",
+      q: "Trong không khí, thấu kính có phần rìa mỏng hơn phần giữa là loại thấu kính nào?",
+      opts: [
+        "Thấu kính phân kì.",
+        "Thấu kính hội tụ.",
+        "Gương cầu lồi.",
+        "Gương cầu lõm."
+      ],
+      ans: 1,
+      exp: "Trong không khí, thấu kính rìa mỏng là thấu kính hội tụ."
+    },
+    {
+      id: 3, sec: "I", type: "mc",
+      q: "Khi chiếu một chùm tia sáng song song qua thấu kính rìa dày trong không khí, chùm tia ló ra khỏi thấu kính là",
+      opts: [
+        "chùm tia hội tụ.",
+        "chùm tia song song.",
+        "chùm tia phân kì.",
+        "chùm tia bị phản xạ ngược trở lại hoàn toàn."
+      ],
+      ans: 2,
+      exp: "Trong không khí, thấu kính rìa dày là thấu kính phân kì nên cho chùm tia ló phân kì."
+    },
+    {
+      id: 4, sec: "I", type: "mc",
+      q: "Dụng cụ nào sau đây trong đời sống có cấu tạo gồm các thấu kính?",
+      opts: [
+        "Gương phẳng soi mặt.",
+        "Ống nhòm.",
+        "Nhiệt kế thủy ngân.",
+        "Thước kẻ học sinh."
+      ],
+      ans: 1,
+      exp: "Thấu kính có trong ống nhòm, kính lúp, kính hiển vi, máy ảnh và trong mắt của chúng ta."
+    },
+    {
+      id: 5, sec: "I", type: "tf",
+      q: "Xác định tính Đúng – Sai của các phát biểu sau về cấu tạo và phân loại thấu kính:",
+      items: [
+        { text: "a) Thấu kính là một khối đồng chất trong suốt, giới hạn bởi hai mặt cong hoặc một mặt cong và một mặt phẳng.", ans: true, exp: "" },
+        { text: "b) Trong không khí, thấu kính rìa dày là thấu kính hội tụ.", ans: false, exp: "Trong không khí, thấu kính rìa dày là thấu kính phân kì." },
+        { text: "c) Trong sơ đồ quang học, kí hiệu của thấu kính hội tụ có hai mũi tên ở hai đầu hướng ra ngoài.", ans: true, exp: "" },
+        { text: "d) Ống kính máy ảnh thường gồm nhiều thấu kính kết hợp nhằm thu được hình ảnh rõ nét.", ans: true, exp: "" }
+      ]
+    },
+    {
+      id: 6, sec: "I", type: "sa",
+      q: "Cho các dụng cụ sau: (1) kính lúp, (2) gương phẳng, (3) ống nhòm, (4) kính hiển vi, (5) thước kẻ nhựa đục, (6) ống kính máy ảnh. Có bao nhiêu dụng cụ có sử dụng thấu kính?",
+      ans: ["4"],
+      exp: "Có 4 dụng cụ: (1) kính lúp, (3) ống nhòm, (4) kính hiển vi, (6) ống kính máy ảnh."
+    },
 
-  function selectMode(m) {
-    mode = m;
-    document.getElementById('mPractice').classList.toggle('selected', m === 'practice');
-    document.getElementById('mExam').classList.toggle('selected', m === 'exam');
+    // MỤC II
+    {
+      id: 7, sec: "II", type: "mc",
+      q: "Điểm O của thấu kính mà mọi tia sáng tới O đều truyền thẳng qua thấu kính được gọi là",
+      opts: [
+        "tiêu điểm chính.",
+        "quang tâm.",
+        "tâm mặt cầu.",
+        "điểm hội tụ."
+      ],
+      ans: 1,
+      exp: "Quang tâm O là điểm mà mọi tia sáng đi qua nó đều truyền thẳng."
+    },
+    {
+      id: 8, sec: "II", type: "mc",
+      q: "Đường thẳng đi qua quang tâm O và vuông góc với tiết diện thẳng của thấu kính gọi là",
+      opts: [
+        "tia tới.",
+        "tia ló.",
+        "trục chính.",
+        "đường kéo dài."
+      ],
+      ans: 2,
+      exp: "Trục chính là đường thẳng đi qua quang tâm O và vuông góc với tiết diện thẳng của thấu kính."
+    },
+    {
+      id: 9, sec: "II", type: "mc",
+      q: "Tiêu cự f của một thấu kính là khoảng cách giữa hai điểm nào sau đây?",
+      opts: [
+        "Quang tâm O và tiêu điểm chính F.",
+        "Hai tiêu điểm chính F và F'.",
+        "Vật sáng và thấu kính.",
+        "Thấu kính và màn chắn."
+      ],
+      ans: 0,
+      exp: "Tiêu cự f là khoảng cách từ quang tâm O đến tiêu điểm chính F (OF = f)."
+    },
+    {
+      id: 10, sec: "II", type: "tf",
+      q: "Xác định tính Đúng – Sai của các phát biểu sau về các yếu tố của thấu kính:",
+      items: [
+        { text: "a) Mọi tia sáng tới quang tâm O của thấu kính đều bị khúc xạ lệch mạnh về phía trục chính.", ans: false, exp: "Mọi tia sáng tới quang tâm O đều truyền thẳng qua thấu kính." },
+        { text: "b) Đối với thấu kính hội tụ, chùm tia tới song song với trục chính cho chùm tia ló hội tụ tại tiêu điểm chính F.", ans: true, exp: "" },
+        { text: "c) Đối với thấu kính phân kì, đường kéo dài của chùm tia ló (ứng với chùm tia tới song song trục chính) hội tụ tại tiêu điểm chính F.", ans: true, exp: "" },
+        { text: "d) Khoảng cách giữa hai tiêu điểm chính F và F' nằm đối xứng nhau qua quang tâm O bằng f.", ans: false, exp: "Vì OF = OF' = f nên khoảng cách FF' = 2f." }
+      ]
+    },
+    {
+      id: 11, sec: "II", type: "sa",
+      q: "Một thấu kính hội tụ có tiêu cự f = 15 cm. Khoảng cách giữa hai tiêu điểm chính F và F' nằm đối xứng nhau qua quang tâm O bằng bao nhiêu cm?",
+      ans: ["30"],
+      exp: "FF' = 2 × f = 2 × 15 = 30 cm."
+    },
+
+    // MỤC III
+    {
+      id: 12, sec: "III", type: "mc",
+      q: "Chiếu một tia sáng tới song song với trục chính của một thấu kính hội tụ. Tia ló ra khỏi thấu kính sẽ",
+      opts: [
+        "truyền thẳng theo phương của tia tới.",
+        "đi qua tiêu điểm chính F.",
+        "tiếp tục song song với trục chính.",
+        "đi qua quang tâm O."
+      ],
+      ans: 1,
+      exp: "Tia tới song song với trục chính của thấu kính hội tụ cho tia ló đi qua tiêu điểm chính F."
+    },
+    {
+      id: 13, sec: "III", type: "mc",
+      q: "Tia sáng tới đi qua quang tâm O của thấu kính phân kì cho tia ló có đặc điểm nào sau đây?",
+      opts: [
+        "Truyền thẳng theo phương của tia tới.",
+        "Song song với trục chính.",
+        "Đi qua tiêu điểm chính F.",
+        "Có đường kéo dài đi qua tiêu điểm chính F."
+      ],
+      ans: 0,
+      exp: "Tia sáng đi qua quang tâm O của mọi thấu kính đều truyền thẳng."
+    },
+    {
+      id: 14, sec: "III", type: "mc",
+      q: "Khi giải thích sự truyền ánh sáng qua thấu kính hội tụ bằng mô hình các lăng kính nhỏ ghép liền nhau, đáy của các lăng kính nhỏ hướng về phía nào?",
+      opts: [
+        "Hướng ra xa trục chính.",
+        "Hướng về phía rìa thấu kính.",
+        "Hướng về phía trục chính.",
+        "Song song với mặt thấu kính."
+      ],
+      ans: 2,
+      exp: "Ở thấu kính hội tụ (giữa dày, rìa mỏng), đáy các lăng kính nhỏ hướng về phía trục chính."
+    },
+    {
+      id: 15, sec: "III", type: "tf",
+      q: "Xác định tính Đúng – Sai của các phát biểu sau khi giải thích đường truyền ánh sáng qua thấu kính:",
+      items: [
+        { text: "a) Có thể hình dung thấu kính được tạo thành bởi các lăng kính nhỏ ghép liền nhau, ở giữa là khối trong suốt có hai mặt song song.", ans: true, exp: "" },
+        { text: "b) Do tia sáng qua lăng kính luôn bị lệch về phía đáy nên chùm sáng song song qua thấu kính hội tụ bị lệch về phía trục chính và hội tụ lại.", ans: true, exp: "" },
+        { text: "c) Ở thấu kính phân kì, các lăng kính nhỏ ghép lại có đáy hướng về phía trục chính.", ans: false, exp: "Ở thấu kính phân kì, đáy các lăng kính nhỏ hướng ra xa trục chính (về phía rìa)." },
+        { text: "d) Tia sáng chính giữa đi vuông góc với hai mặt song song của khối trong suốt ở giữa nên truyền thẳng.", ans: true, exp: "" }
+      ]
+    },
+    {
+      id: 16, sec: "III", type: "sa",
+      q: "Để dựng ảnh S' của một điểm sáng S nằm ngoài trục chính qua thấu kính theo hướng dẫn SGK, ta thường sử dụng mấy tia sáng đặc biệt xuất phát từ S?",
+      ans: ["2"],
+      exp: "Ta dùng 2 tia đặc biệt: tia đi qua quang tâm O và tia song song với trục chính."
+    },
+
+    // MỤC IV
+    {
+      id: 17, sec: "IV", type: "mc",
+      q: "Đặc điểm nào sau đây khẳng định ảnh tạo bởi thấu kính là ảnh thật?",
+      opts: [
+        "Hứng được trên màn chắn.",
+        "Không hứng được trên màn chắn.",
+        "Luôn cùng chiều với vật.",
+        "Luôn lớn hơn vật."
+      ],
+      ans: 0,
+      exp: "Ảnh thật là ảnh hứng được trên màn chắn; ảnh ảo không hứng được trên màn chắn."
+    },
+    {
+      id: 18, sec: "IV", type: "mc",
+      q: "Vật sáng đặt trước thấu kính phân kì ở mọi vị trí luôn cho ảnh có đặc điểm nào sau đây?",
+      opts: [
+        "Ảnh thật, ngược chiều, nhỏ hơn vật.",
+        "Ảnh ảo, cùng chiều, lớn hơn vật.",
+        "Ảnh ảo, cùng chiều, nhỏ hơn vật.",
+        "Ảnh thật, cùng chiều, nhỏ hơn vật."
+      ],
+      ans: 2,
+      exp: "Vật đặt ở mọi vị trí trước thấu kính phân kì luôn cho ảnh ảo, cùng chiều và nhỏ hơn vật."
+    },
+    {
+      id: 19, sec: "IV", type: "mc",
+      q: "Đặt một vật sáng trong khoảng tiêu cự (d < f) của thấu kính hội tụ, ảnh thu được có đặc điểm là",
+      opts: [
+        "ảnh thật, ngược chiều, lớn hơn vật.",
+        "ảnh ảo, cùng chiều, lớn hơn vật.",
+        "ảnh ảo, cùng chiều, nhỏ hơn vật.",
+        "ảnh thật, ngược chiều, nhỏ hơn vật."
+      ],
+      ans: 1,
+      exp: "Khi vật đặt trong khoảng tiêu cự (d < f) của thấu kính hội tụ, ta thu được ảnh ảo, cùng chiều, lớn hơn vật."
+    },
+    {
+      id: 20, sec: "IV", type: "mc",
+      q: "Theo quy ước khi vẽ sơ đồ tạo ảnh của vật qua thấu kính, ảnh ảo được biểu diễn bằng",
+      opts: [
+        "mũi tên nét liền.",
+        "mũi tên nét đứt.",
+        "đường tròn nét liền.",
+        "đoạn thẳng không có mũi tên."
+      ],
+      ans: 1,
+      exp: "Quy ước: ảnh thật vẽ bằng mũi tên nét liền, ảnh ảo vẽ bằng mũi tên nét đứt."
+    },
+    {
+      id: 21, sec: "IV", type: "mc",
+      q: "Đưa một thấu kính lại gần dòng chữ trên trang sách và nhìn qua thấu kính, học sinh thấy dòng chữ cùng chiều và lớn hơn bình thường. Thấu kính đó là",
+      opts: [
+        "thấu kính phân kì.",
+        "thấu kính hội tụ.",
+        "thấu kính rìa dày.",
+        "gương phẳng."
+      ],
+      ans: 1,
+      exp: "Chỉ thấu kính hội tụ (khi vật đặt trong khoảng tiêu cự) mới tạo ảnh ảo cùng chiều và lớn hơn vật."
+    },
+    {
+      id: 22, sec: "IV", type: "tf",
+      q: "Một thấu kính hội tụ có tiêu cự f = 12 cm. Đặt vật sáng AB vuông góc với trục chính (A nằm trên trục chính) cách thấu kính một khoảng d. Xác định tính Đúng – Sai:",
+      items: [
+        { text: "a) Khi đặt vật ở vị trí d = 20 cm (d > f), ta hứng được ảnh rõ nét của vật trên màn chắn.", ans: true, exp: "" },
+        { text: "b) Khi d = 20 cm, ảnh thu được trên màn chắn là ảnh thật, ngược chiều với vật.", ans: true, exp: "" },
+        { text: "c) Khi đưa vật lại gần thấu kính ở vị trí d = 8 cm (d < f), ta vẫn hứng được ảnh rõ nét trên màn chắn.", ans: false, exp: "Vì d = 8 cm < f nên cho ảnh ảo, không hứng được trên màn chắn." },
+        { text: "d) Khi d = 8 cm, đặt mắt nhìn qua thấu kính ta thấy ảnh ảo, cùng chiều và lớn hơn vật.", ans: true, exp: "" }
+      ]
+    },
+    {
+      id: 23, sec: "IV", type: "tf",
+      q: "Xác định tính Đúng – Sai của các nhận định sau về ảnh tạo bởi thấu kính:",
+      items: [
+        { text: "a) Ảnh thật tạo bởi thấu kính hội tụ được tạo thành bởi giao điểm của các tia ló.", ans: true, exp: "" },
+        { text: "b) Ảnh ảo tạo bởi thấu kính phân kì được tạo thành bởi giao điểm đường kéo dài của các tia ló.", ans: true, exp: "" },
+        { text: "c) Đặt vật ở ngoài khoảng tiêu cự (d > f) của thấu kính phân kì sẽ thu được ảnh thật hứng được trên màn chắn.", ans: false, exp: "Thấu kính phân kì luôn cho ảnh ảo ở mọi vị trí đặt vật." },
+        { text: "d) Ảnh ảo qua thấu kính hội tụ lớn hơn vật, còn ảnh ảo qua thấu kính phân kì nhỏ hơn vật.", ans: true, exp: "" }
+      ]
+    },
+    {
+      id: 24, sec: "IV", type: "sa",
+      q: "Đặt một vật sáng lần lượt ở 4 vị trí cách thấu kính hội tụ (có tiêu cự f = 10 cm) các khoảng: 6 cm, 8 cm, 15 cm, 25 cm. Có bao nhiêu vị trí cho ảnh thật hứng được trên màn chắn?",
+      ans: ["2"],
+      exp: "Ảnh thật xuất hiện khi d > f = 10 cm, gồm 2 vị trí là 15 cm và 25 cm."
+    }
+  ];
+
+  let currentMode = 'practice';
+  let currentList = [];
+  let examAnswers = {};
+  let examSubmitted = false;
+  let timer = null;
+  let seconds = 0;
+
+  function switchTab(tab) {
+    document.getElementById('tabSummary').classList.toggle('active', tab === 'summary');
+    document.getElementById('tabPractice').classList.toggle('active', tab === 'practice');
+    document.getElementById('summaryPanel').style.display = tab === 'summary' ? 'block' : 'none';
+    document.getElementById('practicePanel').style.display = tab === 'practice' ? 'block' : 'none';
   }
 
-  function shuffle(a) {
-    let r = [...a];
-    for (let i = r.length - 1; i > 0; i--) {
+  function shuffle(arr) {
+    let a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [r[i], r[j]] = [r[j], r[i]];
+      [a[i], a[j]] = [a[j], a[i]];
     }
-    return r;
+    return a;
   }
 
   function fmtTime(s) {
     return String(Math.floor(s / 60)).padStart(2, '0') + ":" + String(s % 60).padStart(2, '0');
   }
 
-  function startGame() {
-    sName = document.getElementById('pName').value.trim();
-    sClass = document.getElementById('pClass').value.trim();
-    if (!sName || !sClass) {
-      alert("Em hãy nhập đầy đủ Họ tên và Lớp nhé!");
-      return;
-    }
+  function setMode(mode) {
+    currentMode = mode;
+    examAnswers = {};
+    examSubmitted = false;
+    clearInterval(timer);
+    seconds = 0;
+    document.getElementById('timerVal').innerText = "00:00";
 
-    let prepared = BANK.map(item => {
-      if (item.type === 'mc') {
-        return { ...item, ans: item.opts[0], shuffledOpts: shuffle(item.opts) };
-      }
-      return { ...item };
-    });
+    document.getElementById('btnModePractice').classList.toggle('active', mode === 'practice');
+    document.getElementById('btnModeExam').classList.toggle('active', mode === 'exam');
+    document.getElementById('examTimerBox').classList.toggle('show', mode === 'exam');
+    document.getElementById('examFooter').classList.toggle('show', mode === 'exam');
+    document.getElementById('resultBanner').classList.remove('show');
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('submitBtn').innerText = "✅ Nộp bài & Chấm điểm";
 
     if (mode === 'exam') {
-      const mc = shuffle(prepared.filter(x => x.type === 'mc'));
-      const tf = shuffle(prepared.filter(x => x.type === 'tf'));
-      const sa = shuffle(prepared.filter(x => x.type === 'sa'));
-      qs = [...mc, ...tf, ...sa];
+      currentList = shuffle(QUESTIONS).map(q => {
+        if (q.type === 'mc') {
+          const indexed = q.opts.map((txt, idx) => ({ txt, isAns: idx === q.ans }));
+          const sh = shuffle(indexed);
+          return { ...q, opts: sh.map(x => x.txt), ans: sh.findIndex(x => x.isAns) };
+        }
+        return q;
+      });
+      timer = setInterval(() => {
+        seconds++;
+        document.getElementById('timerVal').innerText = fmtTime(seconds);
+      }, 1000);
     } else {
-      qs = prepared;
+      currentList = QUESTIONS;
     }
 
-    idx = 0; score = 0; combo = 0; maxCombo = 0; okCnt = 0; sec = 0;
-    clearInterval(timer);
-    timer = setInterval(() => {
-      sec++;
-      document.getElementById('tVal').innerText = fmtTime(sec);
-    }, 1000);
-
-    document.getElementById('homeScreen').classList.remove('active');
-    document.getElementById('resScreen').classList.remove('active');
-    document.getElementById('gameScreen').classList.add('active');
-    renderQ();
+    renderQuiz();
   }
 
-  function renderQ() {
-    const q = qs[idx];
-    document.getElementById('sVal').innerText = score;
-    document.getElementById('cVal').innerText = `🔥 x${combo}`;
-    document.getElementById('qVal').innerText = `${idx + 1}/${qs.length}`;
-    document.getElementById('pBar').style.width = `${((idx + 1) / qs.length) * 100}%`;
-    document.getElementById('secBadge').innerText = q.sec;
-    document.getElementById('fbBox').className = 'fb';
-    document.getElementById('nextBtn').className = 'next-btn';
-    document.getElementById('qText').innerText = q.q;
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
 
-    const box = document.getElementById('optBox');
-    box.innerHTML = '';
+    if (currentMode === 'practice') {
+      let qNum = 0;
+      SECTIONS.forEach(sec => {
+        const secEl = document.createElement('div');
+        secEl.className = 'section-header';
+        secEl.innerHTML = `📌 ${sec.title}`;
+        container.appendChild(secEl);
+
+        currentList.filter(q => q.sec === sec.id).forEach(q => {
+          qNum++;
+          container.appendChild(buildQuestionCard(q, qNum, letters));
+        });
+      });
+    } else {
+      currentList.forEach((q, idx) => {
+        container.appendChild(buildQuestionCard(q, idx + 1, letters));
+      });
+    }
+  }
+
+  function buildQuestionCard(q, displayNum, letters) {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `qcard-${q.id}`;
+
+    const typeLabel = q.type === 'mc' ? 'TRẮC NGHIỆM 1 LỰA CHỌN' : q.type === 'tf' ? 'TRẮC NGHIỆM ĐÚNG - SAI' : 'TRẢ LỜI NGẮN (NHẬP SỐ)';
+    let html = `
+      <div class="q-badge">CÂU ${displayNum} • ${typeLabel}</div>
+      <div class="q-title">${q.q}</div>
+    `;
 
     if (q.type === 'mc') {
-      document.getElementById('typeBadge').innerText = 'TRẮC NGHIỆM 4 LỰA CHỌN';
-      document.getElementById('ctxBox').style.display = 'none';
-      box.className = 'opts';
-      const labels = ['A', 'B', 'C', 'D'];
-      q.shuffledOpts.forEach((o, i) => {
-        const b = document.createElement('button');
-        b.className = 'opt-btn';
-        b.innerHTML = `<strong>${labels[i]}.</strong> ${o}`;
-        b.dataset.val = o;
-        b.onclick = () => checkMC(b, o, q.ans, q.exp);
-        box.appendChild(b);
+      html += `<div class="mc-grid">`;
+      q.opts.forEach((opt, i) => {
+        html += `
+          <button class="mc-opt" id="mc-${q.id}-${i}" onclick="handleMC(${q.id}, ${i})">
+            <span class="opt-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
       });
+      html += `</div><div class="fb-box" id="fb-${q.id}"></div>`;
     } else if (q.type === 'tf') {
-      document.getElementById('typeBadge').innerText = 'ĐÚNG HAY SAI?';
-      const ctx = document.getElementById('ctxBox');
-      ctx.style.display = 'block';
-      ctx.innerText = '📌 ' + q.ctx;
-      box.className = 'tf-grid';
-      const bT = document.createElement('button');
-      bT.className = 'tf-btn';
-      bT.innerText = '👍 ĐÚNG';
-      bT.onclick = () => checkTF(bT, true, q.ans, q.exp);
-      const bF = document.createElement('button');
-      bF.className = 'tf-btn';
-      bF.innerText = '👎 SAI';
-      bF.onclick = () => checkTF(bF, false, q.ans, q.exp);
-      box.appendChild(bT);
-      box.appendChild(bF);
-    } else {
-      document.getElementById('typeBadge').innerText = 'TRẢ LỜI NGẮN (NHẬP SỐ)';
-      const ctx = document.getElementById('ctxBox');
-      ctx.style.display = 'block';
-      ctx.innerText = '✍️ Chỉ nhập kết quả bằng số vào ô bên dưới:';
-      box.className = 'sa-box';
-      const inp = document.createElement('input');
-      inp.type = 'text';
-      inp.inputMode = 'decimal';
-      inp.className = 'sa-input';
-      inp.id = 'saInp';
-      inp.placeholder = 'Nhập số...';
-      const btn = document.createElement('button');
-      btn.className = 'sa-btn';
-      btn.id = 'saBtn';
-      btn.innerText = 'Kiểm tra';
-      btn.onclick = () => checkSA(q.ans, q.exp);
-      inp.addEventListener('keypress', e => { if (e.key === 'Enter') checkSA(q.ans, q.exp); });
-      box.appendChild(inp);
-      box.appendChild(btn);
-      setTimeout(() => inp.focus(), 80);
-    }
-  }
-
-  function checkMC(btn, chosen, ans, exp) {
-    document.querySelectorAll('.opt-btn').forEach(b => {
-      b.disabled = true;
-      if (b.dataset.val === ans) b.classList.add('correct');
-    });
-    const fb = document.getElementById('fbBox');
-    if (chosen === ans) {
-      btn.classList.add('correct');
-      combo++; if (combo > maxCombo) maxCombo = combo; okCnt++;
-      let add = combo >= 3 ? 20 : 10;
-      score += add;
-      fb.innerHTML = `✅ <strong>Chính xác!</strong> (+${add} điểm)`;
-      fb.className = 'fb fb-ok show';
-    } else {
-      btn.classList.add('wrong');
-      combo = 0;
-      fb.innerHTML = `❌ <strong>Chưa đúng!</strong>${exp ? '<br>💡 ' + exp : ''}`;
-      fb.className = 'fb fb-no show';
-    }
-    updateUI();
-  }
-
-  function checkTF(btn, chosen, ans, exp) {
-    const btns = document.querySelectorAll('.tf-btn');
-    btns.forEach(b => b.disabled = true);
-    const fb = document.getElementById('fbBox');
-    if (chosen === ans) {
-      btn.classList.add('correct');
-      combo++; if (combo > maxCombo) maxCombo = combo; okCnt++;
-      let add = combo >= 3 ? 20 : 10;
-      score += add;
-      fb.innerHTML = `✅ <strong>Tuyệt vời!</strong> (+${add} điểm)`;
-      fb.className = 'fb fb-ok show';
-    } else {
-      btn.classList.add('wrong');
-      btns[ans ? 0 : 1].classList.add('correct');
-      combo = 0;
-      fb.innerHTML = `❌ <strong>Sai mất rồi!</strong>${exp ? '<br>💡 ' + exp : ''}`;
-      fb.className = 'fb fb-no show';
-    }
-    updateUI();
-  }
-
-  function checkSA(validList, exp) {
-    const inp = document.getElementById('saInp');
-    const btn = document.getElementById('saBtn');
-    const val = inp.value.trim().replace(/\s+/g, '');
-    if (!val) { alert("Em hãy nhập kết quả số vào ô nhé!"); return; }
-    inp.disabled = true;
-    btn.disabled = true;
-    const fb = document.getElementById('fbBox');
-    if (validList.some(v => v.toLowerCase() === val.toLowerCase())) {
-      inp.classList.add('correct');
-      combo++; if (combo > maxCombo) maxCombo = combo; okCnt++;
-      let add = combo >= 3 ? 20 : 10;
-      score += add;
-      fb.innerHTML = `✅ <strong>Chính xác! Đáp án: ${validList[0]}</strong> (+${add} điểm)<br>💡 ${exp}`;
-      fb.className = 'fb fb-ok show';
-    } else {
-      inp.classList.add('wrong');
-      combo = 0;
-      fb.innerHTML = `❌ <strong>Chưa đúng! Đáp án đúng là: ${validList[0]}</strong><br>💡 ${exp}`;
-      fb.className = 'fb fb-no show';
-    }
-    updateUI();
-  }
-
-  function updateUI() {
-    document.getElementById('sVal').innerText = score;
-    document.getElementById('cVal').innerText = `🔥 x${combo}`;
-    document.getElementById('nextBtn').classList.add('show');
-  }
-
-  function nextQ() {
-    idx++;
-    if (idx < qs.length) renderQ();
-    else finishGame();
-  }
-
-  async function finishGame() {
-    clearInterval(timer);
-    const timeStr = fmtTime(sec);
-    document.getElementById('gameScreen').classList.remove('active');
-    document.getElementById('resScreen').classList.add('active');
-    document.getElementById('pSum').innerText = `${sName} - Lớp ${sClass}`;
-    document.getElementById('fScore').innerText = score;
-    document.getElementById('fCorrect').innerText = `${okCnt}/${qs.length}`;
-    document.getElementById('fTime').innerText = timeStr;
-
-    let r = okCnt / qs.length;
-    let rank = r >= 0.9 ? "Bậc Thầy Quang Học 👑" : r >= 0.75 ? "Chuyên Gia Thấu Kính 🚀" : r >= 0.5 ? "Nhà Khám Phá Ánh Sáng ⚡" : "Tập Sự Vật Lý 🌱";
-    document.getElementById('fRank').innerText = rank;
-    document.getElementById('saveSt').innerText = "⏳ Đang lưu điểm lên Bảng vàng...";
-
-    try {
-      const p = new URLSearchParams({
-        action: "saveScore",
-        subject: SUBJECT_CODE,
-        name: sName,
-        className: sClass,
-        score: score,
-        correct: `${okCnt}/${qs.length}`,
-        maxCombo: maxCombo,
-        time: timeStr,
-        rank: rank
+      html += `<div class="tf-list">`;
+      q.items.forEach((it, i) => {
+        html += `
+          <div class="tf-row" id="tfrow-${q.id}-${i}">
+            <div class="tf-text">${it.text}</div>
+            <div class="tf-btns">
+              <button class="tf-btn" id="tf-${q.id}-${i}-true" onclick="handleTF(${q.id}, ${i}, true)">Đúng</button>
+              <button class="tf-btn" id="tf-${q.id}-${i}-false" onclick="handleTF(${q.id}, ${i}, false)">Sai</button>
+            </div>
+          </div>
+          <div class="fb-box" style="margin-top:4px; margin-bottom:4px;" id="fb-tf-${q.id}-${i}"></div>
+        `;
       });
-      const res = await fetch(`${SCRIPT_URL}?${p.toString()}`);
-      document.getElementById('saveSt').innerText = "✅ Đã ghi nhận điểm thành công!";
-      renderLb(await res.json(), 'resLb');
-    } catch (e) {
-      document.getElementById('saveSt').innerText = "⚠️ Không thể lưu điểm (kiểm tra mạng).";
+      html += `</div>`;
+    } else {
+      html += `
+        <div class="sa-row">
+          <input type="text" inputmode="decimal" class="sa-input" id="sa-${q.id}" placeholder="Nhập kết quả bằng số..." oninput="handleSAInput(${q.id})">
+          ${currentMode === 'practice' ? `<button class="sa-check" id="sabtn-${q.id}" onclick="checkSAPractice(${q.id})">Kiểm tra</button>` : ''}
+        </div>
+        <div class="fb-box" id="fb-${q.id}"></div>
+      `;
     }
+
+    card.innerHTML = html;
+    return card;
   }
 
-  function renderLb(list, id) {
-    const el = document.getElementById(id);
-    if (!list || !list.length) {
-      el.innerHTML = "<p style='text-align:center;padding:8px;color:#6b7280;'>Chưa có lượt thi nào hôm nay.</p>";
+  function handleMC(qId, optIdx) {
+    const q = currentList.find(x => x.id === qId);
+    if (currentMode === 'exam') {
+      if (examSubmitted) return;
+      examAnswers[qId] = optIdx;
+      q.opts.forEach((_, i) => {
+        document.getElementById(`mc-${qId}-${i}`).classList.toggle('selected', i === optIdx);
+      });
       return;
     }
-    let h = `<table><thead><tr><th>#</th><th>Họ tên</th><th>Lớp</th><th>Điểm</th><th>Đúng</th></tr></thead><tbody>`;
-    list.forEach((it, i) => {
-      let m = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1);
-      h += `<tr><td><b>${m}</b></td><td>${it.name}</td><td>${it.className}</td><td style="color:#2563eb;font-weight:700;">${it.score}</td><td>${it.correct}</td></tr>`;
-    });
-    el.innerHTML = h + `</tbody></table>`;
-  }
 
-  async function viewTop() {
-    const box = document.getElementById('homeLb');
-    box.style.display = 'block';
-    box.innerHTML = `<div class="lb-title">🏆 TOP 10 BÀI 8: THẤU KÍNH HÔM NAY</div><div id="hLbC" style="text-align:center;font-size:0.8rem;">⏳ Đang tải...</div>`;
-    try {
-      const res = await fetch(`${SCRIPT_URL}?action=getLeaderboard&subject=${SUBJECT_CODE}`);
-      renderLb(await res.json(), 'hLbC');
-    } catch (e) {
-      document.getElementById('hLbC').innerText = "⚠️ Lỗi tải bảng xếp hạng.";
+    // Practice mode: immediate feedback
+    q.opts.forEach((_, i) => {
+      const btn = document.getElementById(`mc-${qId}-${i}`);
+      btn.disabled = true;
+      if (i === q.ans) btn.classList.add('correct');
+    });
+    const chosenBtn = document.getElementById(`mc-${qId}-${optIdx}`);
+    const fb = document.getElementById(`fb-${qId}`);
+    if (optIdx === q.ans) {
+      chosenBtn.classList.add('correct');
+      fb.className = 'fb-box fb-ok show';
+      fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.exp}`;
+    } else {
+      chosenBtn.classList.add('wrong');
+      fb.className = 'fb-box fb-no show';
+      fb.innerHTML = `❌ <strong>Chưa đúng!</strong> ${q.exp}`;
     }
   }
 
-  function goHome() {
-    document.getElementById('resScreen').classList.remove('active');
-    document.getElementById('homeScreen').classList.add('active');
+  function handleTF(qId, itemIdx, val) {
+    const q = currentList.find(x => x.id === qId);
+    const item = q.items[itemIdx];
+
+    if (currentMode === 'exam') {
+      if (examSubmitted) return;
+      if (!examAnswers[qId]) examAnswers[qId] = {};
+      examAnswers[qId][itemIdx] = val;
+      document.getElementById(`tf-${qId}-${itemIdx}-true`).classList.toggle('selected', val === true);
+      document.getElementById(`tf-${qId}-${itemIdx}-false`).classList.toggle('selected', val === false);
+      return;
+    }
+
+    // Practice mode
+    const btnT = document.getElementById(`tf-${qId}-${itemIdx}-true`);
+    const btnF = document.getElementById(`tf-${qId}-${itemIdx}-false`);
+    btnT.disabled = true;
+    btnF.disabled = true;
+    const fb = document.getElementById(`fb-tf-${qId}-${itemIdx}`);
+
+    if (val === item.ans) {
+      (val ? btnT : btnF).classList.add('correct');
+      fb.className = 'fb-box fb-ok show';
+      fb.innerHTML = `✅ <strong>Đúng rồi!</strong>${item.exp ? ' ' + item.exp : ''}`;
+    } else {
+      (val ? btnT : btnF).classList.add('wrong');
+      (item.ans ? btnT : btnF).classList.add('correct');
+      fb.className = 'fb-box fb-no show';
+      fb.innerHTML = `❌ <strong>Chưa chính xác!</strong>${item.exp ? ' ' + item.exp : ''}`;
+    }
   }
+
+  function handleSAInput(qId) {
+    if (currentMode === 'exam' && !examSubmitted) {
+      examAnswers[qId] = document.getElementById(`sa-${qId}`).value.trim();
+    }
+  }
+
+  function checkSAPractice(qId) {
+    const q = currentList.find(x => x.id === qId);
+    const inp = document.getElementById(`sa-${qId}`);
+    const val = inp.value.trim().replace(/\s+/g, '');
+    if (!val) { alert("Em hãy nhập kết quả bằng số nhé!"); return; }
+    inp.disabled = true;
+    document.getElementById(`sabtn-${qId}`).disabled = true;
+    const fb = document.getElementById(`fb-${qId}`);
+    const ok = q.ans.some(a => a.toLowerCase() === val.toLowerCase());
+    if (ok) {
+      inp.classList.add('correct');
+      fb.className = 'fb-box fb-ok show';
+      fb.innerHTML = `✅ <strong>Chính xác! Đáp án: ${q.ans[0]}</strong>. ${q.exp}`;
+    } else {
+      inp.classList.add('wrong');
+      fb.className = 'fb-box fb-no show';
+      fb.innerHTML = `❌ <strong>Chưa đúng! Đáp án đúng là: ${q.ans[0]}</strong>. ${q.exp}`;
+    }
+  }
+
+  function submitExam() {
+    if (examSubmitted) return;
+    examSubmitted = true;
+    clearInterval(timer);
+
+    let totalUnits = 0;
+    let correctUnits = 0;
+
+    currentList.forEach(q => {
+      if (q.type === 'mc') {
+        totalUnits++;
+        const chosen = examAnswers[q.id];
+        q.opts.forEach((_, i) => {
+          const btn = document.getElementById(`mc-${q.id}-${i}`);
+          btn.disabled = true;
+          btn.classList.remove('selected');
+          if (i === q.ans) btn.classList.add('correct');
+        });
+        const fb = document.getElementById(`fb-${q.id}`);
+        if (chosen === q.ans) {
+          correctUnits++;
+          fb.className = 'fb-box fb-ok show';
+          fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.exp}`;
+        } else {
+          if (chosen !== undefined) document.getElementById(`mc-${q.id}-${chosen}`).classList.add('wrong');
+          fb.className = 'fb-box fb-no show';
+          fb.innerHTML = `❌ <strong>Chưa đúng!</strong> ${q.exp}`;
+        }
+      } else if (q.type === 'tf') {
+        q.items.forEach((it, idx) => {
+          totalUnits++;
+          const chosen = examAnswers[q.id] ? examAnswers[q.id][idx] : undefined;
+          const btnT = document.getElementById(`tf-${q.id}-${idx}-true`);
+          const btnF = document.getElementById(`tf-${q.id}-${idx}-false`);
+          btnT.disabled = true;
+          btnF.disabled = true;
+          btnT.classList.remove('selected');
+          btnF.classList.remove('selected');
+          const fb = document.getElementById(`fb-tf-${q.id}-${idx}`);
+          if (chosen === it.ans) {
+            correctUnits++;
+            (chosen ? btnT : btnF).classList.add('correct');
+            fb.className = 'fb-box fb-ok show';
+            fb.innerHTML = `✅ <strong>Chính xác!</strong>`;
+          } else {
+            if (chosen !== undefined) (chosen ? btnT : btnF).classList.add('wrong');
+            (it.ans ? btnT : btnF).classList.add('correct');
+            fb.className = 'fb-box fb-no show';
+            fb.innerHTML = `❌ <strong>Chưa đúng!</strong>${it.exp ? ' ' + it.exp : ''}`;
+          }
+        });
+      } else {
+        totalUnits++;
+        const inp = document.getElementById(`sa-${q.id}`);
+        inp.disabled = true;
+        const val = (examAnswers[q.id] || '').replace(/\s+/g, '');
+        const ok = q.ans.some(a => a.toLowerCase() === val.toLowerCase());
+        const fb = document.getElementById(`fb-${q.id}`);
+        if (ok) {
+          correctUnits++;
+          inp.classList.add('correct');
+          fb.className = 'fb-box fb-ok show';
+          fb.innerHTML = `✅ <strong>Chính xác! Đáp án: ${q.ans[0]}</strong>. ${q.exp}`;
+        } else {
+          inp.classList.add('wrong');
+          fb.className = 'fb-box fb-no show';
+          fb.innerHTML = `❌ <strong>Chưa đúng! Đáp án đúng là: ${q.ans[0]}</strong>. ${q.exp}`;
+        }
+      }
+    });
+
+    const score10 = ((correctUnits / totalUnits) * 10).toFixed(1);
+    const name = document.getElementById('studentName').value.trim() || 'Học sinh';
+    const cls = document.getElementById('studentClass').value.trim();
+    document.getElementById('resTitle').innerText = `🎉 Kết quả của ${name}${cls ? ' - Lớp ' + cls : ''}`;
+    document.getElementById('resSub').innerText = `Đúng ${correctUnits}/${totalUnits} ý • Thời gian: ${fmtTime(seconds)}`;
+    document.getElementById('resScore').innerText = `${score10} điểm`;
+    document.getElementById('resultBanner').classList.add('show');
+
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('submitBtn').innerText = "✔ Đã chấm điểm";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Khởi tạo mặc định chế độ Luyện tập theo mục SGK
+  setMode('practice');
 </script>
 </body>
 </html>

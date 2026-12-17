@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 14: Cảm Ứng Điện Từ. Nguyên Tắc Tạo Ra Dòng Điện Xoay Chiều – KHTN 9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --base-font-size: 17px;
+      --navy: #0f172a;
+      --primary: #1e3a8a;
+      --primary-mid: #1d4ed8;
+      --primary-light: #eff6ff;
+      --teal: #0f766e;
+      --teal-light: #f0fdfa;
+      --orange: #ea580c;
+      --amber: #f59e0b;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: var(--base-font-size); }
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== STICKY TOP NAVBAR ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.32);
+      padding: 10px 16px;
+    }
+    .navbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-btn {
+      appearance: none;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .nav-btn-home {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.38);
+      font-weight: 700;
+    }
+    .nav-btn-resource {
+      background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+      border-color: #fbbf24;
+      font-weight: 700;
+    }
+    .nav-btn-resource:hover { background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%); }
+    .badge-count {
+      background: #ffffff;
+      color: #b45309;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .nav-btn-mode { background: #0f766e; border-color: #2dd4bf; }
+    .nav-btn-mode:hover { background: #115e59; }
+
+    /* ==================== MAIN CONTAINER & HERO ==================== */
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 22px auto 40px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      flex: 1;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid #fbbf24;
+      color: #fde047;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    .hero-banner h1 { font-size: 1.7rem; font-weight: 800; line-height: 1.25; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #e0f2fe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .lesson-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    .lesson-card.hidden-slide { display: none; }
+    .card-header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-header.orange-header {
+      background: linear-gradient(90deg, #0f766e 0%, #1e3a8a 60%, #c2410c 100%);
+    }
+    .card-header h2 { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .card-body { padding: 24px 26px; display: flex; flex-direction: column; gap: 22px; }
+
+    .slide-nav-footer {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow);
+    }
+    .slide-nav-footer.show { display: flex; }
+    .slide-nav-btn {
+      appearance: none;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .slide-nav-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+
+    /* ==================== TYPOGRAPHY, BOXES & TABLES ==================== */
+    .sub-heading {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary);
+      border-left: 5px solid var(--orange);
+      padding-left: 12px;
+      margin-bottom: 10px;
+    }
+    .board-box {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .board-box.amber-box { background: #fffbeb; border-color: #fcd34d; border-left-color: #d97706; }
+    .board-box.teal-box { background: #f0fdfa; border-color: #5eead4; border-left-color: #0f766e; }
+    .board-box-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .board-list { margin-left: 22px; display: flex; flex-direction: column; gap: 7px; }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-color); }
+    table.data-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.91rem; }
+    table.data-table th { background: var(--primary); color: #ffffff; font-weight: 700; text-align: left; padding: 11px 14px; }
+    table.data-table td { padding: 10px 14px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+    table.data-table tr:nth-child(even) td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .grid-lab { display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 18px; align-items: stretch; }
+    @media (max-width: 960px) { .grid-2, .grid-lab { grid-template-columns: 1fr; } }
+
+    /* ==================== DARK LAB PANEL (CANVAS 60FPS) ==================== */
+    .dark-lab-panel {
+      background: #0b1220;
+      border: 2px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 12px 32px rgba(11, 18, 32, 0.35);
+    }
+    .dark-lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dark-lab-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .canvas-frame {
+      width: 100%;
+      background: #0b1220;
+      border-radius: 12px;
+      border: 1.5px solid #1e293b;
+      overflow: hidden;
+    }
+    .canvas-frame canvas { width: 100%; height: auto; display: block; touch-action: none; }
+
+    .toggle-btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+    .dark-pill {
+      appearance: none;
+      border: 1.5px solid #334155;
+      background: #131c31;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dark-pill:hover { background: #1e293b; border-color: #64748b; }
+    .dark-pill.active {
+      background: linear-gradient(135deg, #0f766e, #1d4ed8);
+      border-color: #5eead4;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.35);
+    }
+    .dark-pill.orange-active {
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      border-color: #fde047;
+      color: #ffffff;
+    }
+    .dark-pill.danger-active {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      border-color: #fca5a5;
+      color: #ffffff;
+    }
+
+    .control-card {
+      background: #111a2e;
+      border: 1px solid #26344d;
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      color: #e2e8f0;
+    }
+    .control-card label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; height: 7px; }
+    .readout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .readout-item {
+      background: #070c18;
+      border: 1px solid #26344d;
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+    .readout-item span { display: block; font-size: 0.72rem; color: #94a3b8; }
+    .readout-item strong { font-size: 0.94rem; color: #38bdf8; }
+    .lab-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fde047;
+      background: #111a2e;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid #1e293b;
+    }
+
+    /* ==================== SGK ESSAY, ATM1 VERIFY & QUIZ ==================== */
+    .sgk-box {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sgk-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+    .sgk-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sgk-question { font-style: italic; color: #0f172a; font-weight: 500; }
+    .sgk-question strong { font-style: normal; color: var(--primary); }
+    .btn-answer {
+      align-self: flex-start;
+      appearance: none;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-answer:hover { background: #1e40af; }
+    .btn-answer.opened { background: var(--teal); }
+    .sgk-answer {
+      display: none;
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      padding: 13px 16px;
+      border-radius: 8px;
+      color: #134e4a;
+      font-size: 0.94rem;
+    }
+    .sgk-answer.show { display: block; animation: fadeIn 0.25s ease; }
+
+    /* ATM1 Video Verify Grid */
+    .verify-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 820px) { .verify-grid { grid-template-columns: 1fr; } }
+    .verify-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .verify-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-ver {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-ver.good:hover { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .btn-ver.bad:hover { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+
+    /* Appliances & Safety Grid */
+    .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .app-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .app-card .icon { font-size: 2rem; }
+    .app-card strong { font-size: 0.88rem; color: var(--primary); }
+
+    .hskt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .hskt-grid { grid-template-columns: 1fr; } }
+    .hskt-opt {
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .hskt-opt:hover { border-color: var(--primary-mid); transform: translateY(-2px); }
+    .hskt-opt.correct { background: #ecfdf5; border-color: #10b981; }
+    .hskt-opt.wrong { background: #fef2f2; border-color: #ef4444; }
+
+    /* Quiz */
+    .quiz-section {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0f766e, #10b981); transition: width 0.3s ease; }
+    .quiz-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .quiz-q-text { font-weight: 700; color: #0f172a; }
+    .level-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .level-know { background: #dbeafe; color: #1e40af; }
+    .level-understand { background: #fef3c7; color: #92400e; }
+    .level-nls { background: #dcfce7; color: #166534; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 720px) { .options-grid { grid-template-columns: 1fr; } }
+    .option-btn {
+      appearance: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover { background: var(--primary-light); border-color: var(--primary-mid); }
+    .option-btn.correct { background: var(--success-bg); border-color: var(--success-border); color: #065f46; font-weight: 700; }
+    .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger-border); color: #991b1b; font-weight: 600; }
+    .quiz-feedback { display: none; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-bg); color: #065f46; border: 1px solid #6ee7b7; }
+    .quiz-feedback.err { background: var(--danger-bg); color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* ==================== MODAL: KHO TƯ LIỆU & VIDEO ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal-dialog {
+      background: #ffffff;
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-top {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-top h3 { font-size: 1.12rem; font-weight: 800; }
+    .modal-top p { font-size: 0.8rem; color: #bfdbfe; margin-top: 2px; }
+    .btn-close-modal {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-close-modal:hover { background: #ef4444; }
+    .modal-content { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+    .portable-toolbar {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .portable-info { font-size: 0.85rem; color: #064e3b; max-width: 530px; line-height: 1.45; }
+    .btn-export-html {
+      appearance: none;
+      border: 1.5px solid #10b981;
+      background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-reset-default {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .player-stage { display: none; background: #0f172a; border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
+    .player-stage.active { display: block; }
+    .player-aspect { position: relative; width: 100%; padding-top: 52%; background: #000; }
+    .player-aspect iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .player-bar {
+      padding: 10px 16px;
+      background: #1e293b;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .resource-box { border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .resource-box.yt-box { background: #fef2f2; border: 1.5px solid #fecaca; }
+    .resource-box.web-box { background: #eff6ff; border: 1.5px solid #bfdbfe; }
+    .resource-box-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 10px; }
+    @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+    .text-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .btn-save {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-save.yt { background: #dc2626; }
+    .btn-save.web { background: var(--primary); }
+    .resource-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 760px) { .resource-list { grid-template-columns: 1fr; } }
+    .res-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .res-thumb { width: 96px; height: 58px; border-radius: 8px; object-fit: cover; background: #0f172a; flex-shrink: 0; cursor: pointer; }
+    .res-info { flex-grow: 1; min-width: 0; }
+    .res-title { font-weight: 700; font-size: 0.89rem; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+    .res-meta { font-size: 0.77rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .res-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-mini {
+      appearance: none;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-mini.play { background: #dc2626; color: #ffffff; }
+    .btn-mini.open-web { background: var(--primary); color: #ffffff; }
+    .btn-mini.ext { background: #e2e8f0; color: #1e293b; }
+    .btn-mini.del { background: #fee2e2; color: #dc2626; }
+    .form-notice { font-size: 0.82rem; font-weight: 700; display: none; }
+    .form-notice.show { display: block; }
+
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 14px 18px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-top: auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-badge">KHTN 9 • KNTT</span>
+        <span>Bài 14: Cảm ứng điện từ &amp; Dòng điện xoay chiều</span>
+      </div>
+      <nav class="nav-group" aria-label="Điều hướng bài giảng">
+        <a href="index.html" class="nav-btn nav-btn-home">🏠 Trang chủ</a>
+        <button type="button" class="nav-btn active" id="btn-nav-sec-0" onclick="selectSection('sec-0')">Khởi động</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-1" onclick="selectSection('sec-1')">I. Dòng điện cảm ứng</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-2" onclick="selectSection('sec-2')">II. Cảm ứng điện từ</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-3" onclick="selectSection('sec-3')">III. Dòng điện xoay chiều</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-4" onclick="selectSection('sec-4')">Luyện tập (8 câu)</button>
+        <button type="button" class="nav-btn" id="btn-nav-sec-5" onclick="selectSection('sec-5')">Vận dụng</button>
+
+        <button type="button" class="nav-btn nav-btn-resource" onclick="openResourceModal()">
+          <span>🎬 Tư liệu &amp; Video</span>
+          <span class="badge-count" id="nav-total-count">0</span>
+        </button>
+
+        <button type="button" class="nav-btn nav-btn-mode" id="btn-slide-mode" onclick="togglePresentationMode()">Xem toàn bài</button>
+        <button type="button" class="nav-btn" id="btn-all-answers" onclick="toggleAllAnswers()">Mở hết đáp án</button>
+        <button type="button" class="nav-btn" onclick="changeFontSize(-1)" title="Thu nhỏ chữ">A-</button>
+        <button type="button" class="nav-btn" onclick="changeFontSize(1)" title="Phóng to chữ">A+</button>
+        <button type="button" class="nav-btn" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+      <div class="hero-badge">KHOA HỌC TỰ NHIÊN 9 (KNTT) • CHƯƠNG IV: ĐIỆN TỪ • 03 TIẾT (PPCT: 113, 117, 121 • L36 – L38)</div>
+      <h1>BÀI 14: CẢM ỨNG ĐIỆN TỪ. NGUYÊN TẮC TẠO RA DÒNG ĐIỆN XOAY CHIỀU</h1>
+      <div class="hero-tags">
+        <span class="hero-tag">🎯 SGK Trang 67 – 71</span>
+        <span class="hero-tag">🔍 NLS [1.1.TC2b]: Tìm kiếm &amp; kiểm chứng video từ thông</span>
+        <span class="hero-tag">⚡ NLS [5.3.TC2a]: Mô hình khung dây quay trong từ trường</span>
+        <span class="hero-tag">🛡️ ATM1 [B] &amp; ATM4 [B]: Nguồn tin cậy &amp; An toàn điện 220 V – 50 Hz</span>
+      </div>
+    </div>
+
+    <!-- ==================== PHẦN 0: KHỞI ĐỘNG ==================== -->
+    <section class="lesson-card" id="sec-0">
+      <div class="card-header orange-header">
+        <h2>HOẠT ĐỘNG KHỞI ĐỘNG (Tiết 1 – Trang 67 SGK)</h2>
+      </div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="board-box">
+            <div class="board-box-title">🎯 Yêu cầu cần đạt (SGK)</div>
+            <ul class="board-list">
+              <li>Thực hiện thí nghiệm để rút ra được: Khi số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín biến thiên thì trong cuộn dây đó xuất hiện dòng điện cảm ứng.</li>
+              <li>Thực hiện thí nghiệm để nêu được nguyên tắc tạo ra dòng điện xoay chiều (dòng điện luân phiên đổi chiều).</li>
+            </ul>
+          </div>
+          <div class="board-box teal-box">
+            <div class="board-box-title" style="color: #0f766e;">💙 Mục tiêu hòa nhập (HSKT – Lớp 9E3)</div>
+            <ul class="board-list">
+              <li>Nhận biết trực quan: <strong>Thanh nam châm</strong> (cực Bắc N màu đỏ, cực Nam S màu xanh), <strong>Cuộn dây dẫn</strong> và <strong>Đèn LED sáng – tắt</strong>.</li>
+              <li>Kể tên được 1–2 thiết bị điện quen thuộc dùng điện lưới trong gia đình (quạt điện, tủ lạnh, ti vi...).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- THÍ NGHIỆM ẢO 0: ÔN TẬP LỚP 7 & ĐINAMO XE ĐẠP -->
+        <div class="dark-lab-panel">
+          <div class="dark-lab-header">
+            <div class="dark-lab-title">🧲 Thí nghiệm ảo 0: Kết nối Lớp 7 (Dòng điện → Từ trường) &amp; Đặt vấn đề Lớp 9 (Từ trường → Dòng điện?)</div>
+            <div class="toggle-btn-group">
+              <button type="button" class="dark-pill active" id="btn-l0-g7" onclick="setLab0Mode('g7')">(a) Ôn tập Lớp 7: Dòng điện → Từ trường</button>
+              <button type="button" class="dark-pill" id="btn-l0-g9" onclick="setLab0Mode('g9')">(b) Đặt vấn đề Lớp 9: Đinamo xe đạp</button>
+            </div>
+          </div>
+
+          <div class="grid-lab">
+            <div class="canvas-frame">
+              <canvas id="canvas-lab0" width="660" height="310"></canvas>
+            </div>
+            <div class="control-card">
+              <div id="l0-ctrl-g7" style="display: flex; flex-direction: column; gap: 10px;">
+                <button type="button" class="dark-pill active" id="btn-l0-sw" onclick="toggleLab0Switch()">🔌 Công tắc K: ĐANG ĐÓNG</button>
+                <p style="font-size: 0.84rem; color: #cbd5e1;">Khi đóng công tắc K, dòng điện chạy qua cuộn dây quấn quanh lõi thép sinh ra từ trường mạnh hút các đinh sắt lên.</p>
+              </div>
+              <div id="l0-ctrl-g9" style="display: none; flex-direction: column; gap: 10px;">
+                <label for="l0-speed"><span>Tốc độ quay bánh xe (Đinamo):</span><strong id="l0-speed-val" style="color: #fde047;">50%</strong></label>
+                <input type="range" id="l0-speed" min="0" max="100" step="5" value="50" oninput="updateLab0Speed()" />
+                <p style="font-size: 0.84rem; color: #cbd5e1;">Khi bánh xe quay, nam châm bên trong đinamo quay theo làm bóng đèn xe đạp phát sáng mà không cần pin!</p>
+              </div>
+              <div style="margin-top: auto; background: #070c18; border: 1px solid #26344d; border-radius: 10px; padding: 10px; font-size: 0.82rem; color: #5eead4;">
+                <strong>💙 Thẻ trực quan HSKT (9E3):</strong><br />
+                🔴 Đầu màu đỏ = Cực Bắc (N) • 🔵 Đầu màu xanh = Cực Nam (S) • 🟠 Vòng đồng = Cuộn dây dẫn.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CÂU HỎI MỞ ĐẦU SGK -->
+        <div class="sgk-box">
+          <div class="sgk-header">💡 Câu hỏi Mở đầu (Trang 67 SGK)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Đề bài SGK:</strong> “Chúng ta đã biết ở lớp 7, dòng điện chạy qua cuộn dây quấn quanh lõi thép thì sinh ra từ trường. Vậy, từ trường có thể sinh ra dòng điện không?”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Hướng dẫn trả lời:</strong> <strong>Có!</strong> Từ trường có thể sinh ra dòng điện trong cuộn dây dẫn kín, nhưng với điều kiện <strong>số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín đó phải biến thiên</strong> (tăng lên hoặc giảm đi theo thời gian) — như nguyên lí hoạt động của đinamo xe đạp hay máy phát điện.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC I: DÒNG ĐIỆN CẢM ỨNG ==================== -->
+    <section class="lesson-card" id="sec-1">
+      <div class="card-header">
+        <h2>I. DÒNG ĐIỆN CẢM ỨNG (Tiết 1 – Trang 67 – 68 SGK)</h2>
+      </div>
+      <div class="card-body">
+
+        <!-- THÍ NGHIỆM ẢO 1: HÌNH 14.1 & 14.2 (KÉO THẢ NAM CHÂM VĨNH CỬU) -->
+        <div>
+          <h3 class="sub-heading">1. Thí nghiệm 1: Dòng điện cảm ứng dùng thanh nam châm vĩnh cửu (Hình 14.1 &amp; 14.2)</h3>
+          <div class="dark-lab-panel">
+            <div class="dark-lab-header">
+              <div class="dark-lab-title">🧲 Thí nghiệm ảo 1 (Hình 14.1 &amp; 14.2): Kéo trực tiếp thanh nam châm qua lại trước cuộn dây!</div>
+              <div class="toggle-btn-group">
+                <button type="button" class="dark-pill active" onclick="lab1AutoMove('in')">⬅️ Đưa cực Bắc lại gần (H14.1a)</button>
+                <button type="button" class="dark-pill" onclick="lab1AutoMove('stop')">⏸ Giữ đứng yên</button>
+                <button type="button" class="dark-pill" onclick="lab1AutoMove('out')">➡️ Đưa cực Bắc ra xa (H14.1b)</button>
+                <button type="button" class="dark-pill orange-active" onclick="lab1FlipPoles()">🔄 Đảo cực (N ↔ S)</button>
+              </div>
+            </div>
+
+            <div class="grid-lab">
+              <div class="canvas-frame">
+                <canvas id="canvas-lab1" width="660" height="330" style="cursor: grab;"></canvas>
+              </div>
+              <div class="control-card">
+                <div class="readout-grid">
+                  <div class="readout-item"><span>Số đường sức từ qua S</span><strong id="l1-flux" style="color: #38bdf8;">4 đường</strong></div>
+                  <div class="readout-item"><span>Biến thiên đường sức</span><strong id="l1-dflux" style="color: #fde047;">Không đổi</strong></div>
+                  <div class="readout-item"><span>Kim điện kế</span><strong id="l1-galv" style="color: #34d399;">Chỉ vạch 0</strong></div>
+                  <div class="readout-item"><span>Dòng điện cảm ứng</span><strong id="l1-curr">Không có</strong></div>
+                </div>
+                <div style="font-size: 0.82rem; color: #cbd5e1; background: #070c18; padding: 10px; border-radius: 9px; border: 1px solid #26344d;">
+                  💡 <strong>Mẹo thao tác:</strong> Thầy/em có thể <strong>giữ chuột (hoặc ngón tay) trực tiếp lên thanh nam châm</strong> trên khung hình rồi kéo nhanh/chậm lại gần hoặc ra xa cuộn dây để quan sát kim điện kế!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sgk-box" style="margin-top: 14px;">
+            <div class="sgk-header">📖 Trả lời câu hỏi SGK – Thí nghiệm 1 &amp; Hình 14.2 (Trang 67 – 68)</div>
+            <div class="sgk-item">
+              <p class="sgk-question"><strong>Câu hỏi trang 67:</strong> “Sự thay đổi của kim điện kế chứng tỏ điều gì?”</p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Đáp án:</strong> Trong quá trình dịch chuyển thanh nam châm vĩnh cửu lại gần hoặc ra xa cuộn dây dẫn thì kim điện kế bị lệch sang phải hoặc sang trái, chứng tỏ <strong>có dòng điện chạy trong cuộn dây dẫn</strong>. Dòng điện xuất hiện trong cuộn dây dẫn khi đó gọi là <strong>dòng điện cảm ứng</strong>. (Khi nam châm đứng yên, kim điện kế chỉ vạch 0).
+              </div>
+            </div>
+            <div class="sgk-item">
+              <p class="sgk-question">
+                <strong>Câu 1 (Hình 14.2 – Trang 68):</strong> “Quan sát Hình 14.2 và cho biết số đường sức từ xuyên qua tiết diện của cuộn dây dẫn biến thiên như thế nào (tăng hay giảm) khi đưa cực Bắc của nam châm lại gần cuộn dây dẫn theo phương vuông góc với tiết diện của cuộn dây.”<br />
+                <strong>Câu 2 (Trang 68):</strong> “Trong trường hợp thí nghiệm như Hình 14.1b thì số đường sức từ xuyên qua tiết diện của cuộn dây dẫn biến thiên như thế nào?”
+              </p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Đáp án:</strong><br />
+                • <strong>Câu 1 (Hình 14.1a – đưa cực Bắc lại gần):</strong> Số đường sức từ xuyên qua tiết diện của cuộn dây dẫn <strong>tăng lên</strong>.<br />
+                • <strong>Câu 2 (Hình 14.1b – đưa cực Bắc ra xa):</strong> Số đường sức từ xuyên qua tiết diện của cuộn dây dẫn <strong>giảm đi</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THÍ NGHIỆM ẢO 2: HÌNH 14.3 (NAM CHÂM ĐIỆN ĐÓNG/MỞ CÔNG TẮC) -->
+        <div>
+          <h3 class="sub-heading">2. Thí nghiệm 2: Dòng điện cảm ứng dùng nam châm điện (Hình 14.3 – Trang 68)</h3>
+          <div class="dark-lab-panel">
+            <div class="dark-lab-header">
+              <div class="dark-lab-title">🔋 Thí nghiệm ảo 2 (Hình 14.3): Đóng / Mở công tắc K mạch nam châm điện</div>
+              <div class="toggle-btn-group">
+                <button type="button" class="dark-pill orange-active" id="btn-l2-sw" onclick="toggleLab2Switch()">🔌 Đóng công tắc K (5)</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="canvas-lab2" width="820" height="310"></canvas>
+            </div>
+            <div class="lab-caption" id="l2-caption">
+              Công tắc K (5) đang MỞ. Bấm "Đóng công tắc K (5)" để quan sát đường sức từ tăng lên và kim điện kế (4) bị lệch!
+            </div>
+          </div>
+
+          <div class="sgk-box" style="margin-top: 14px;">
+            <div class="sgk-header">📖 Trả lời câu hỏi SGK – Thí nghiệm 2 (Trang 68)</div>
+            <div class="sgk-item">
+              <p class="sgk-question">
+                <strong>Câu 1:</strong> “Khi đóng hoặc mở công tắc thì số đường sức từ xuyên qua tiết diện cuộn dây dẫn biến thiên như thế nào?”<br />
+                <strong>Câu 2:</strong> “Từ hai thí nghiệm dùng thanh nam châm vĩnh cửu dịch chuyển và nam châm điện ở trên, hãy nêu giả thuyết về nguyên nhân xuất hiện dòng điện cảm ứng trong cuộn dây.”
+              </p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Đáp án:</strong><br />
+                1. Khi <strong>đóng công tắc</strong>, dòng điện trong nam châm điện tăng từ 0 đến ổn định ⇒ số đường sức từ xuyên qua tiết diện cuộn dây (1) <strong>tăng lên</strong> (kim điện kế lệch). Khi công tắc đóng ổn định, số đường sức không đổi (kim về 0). Khi <strong>mở công tắc</strong>, dòng điện giảm về 0 ⇒ số đường sức từ <strong>giảm đi</strong> (kim điện kế lệch chiều ngược lại).<br />
+                2. <strong>Giả thuyết:</strong> Dòng điện cảm ứng xuất hiện trong cuộn dây dẫn kín khi <strong>số đường sức từ xuyên qua tiết diện của cuộn dây dẫn đó biến thiên</strong> (tăng lên hoặc giảm đi).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRẮC NGHIỆM CỦNG CỐ MỤC I -->
+        <div class="quiz-section">
+          <div style="font-weight: 800; color: var(--primary);">✅ Củng cố nhanh Mục I (Biết &amp; Hiểu)</div>
+          <div class="quiz-card" data-correct="A" data-explain="Khi đưa nam châm lại gần cuộn dây, mật độ đường sức từ quanh cuộn dây dày hơn nên số đường sức từ xuyên qua tiết diện cuộn dây tăng lên.">
+            <div class="quiz-q-text"><span class="level-tag level-know">BIẾT</span>Câu 1: Khi đưa cực Bắc của thanh nam châm vĩnh cửu lại gần cuộn dây dẫn kín, số đường sức từ xuyên qua tiết diện cuộn dây thay đổi như thế nào?</div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'A')">A. Tăng lên.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'B')">B. Giảm đi.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'C')">C. Không đổi.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'D')">D. Bằng 0.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="quiz-card" data-correct="D" data-explain="Nếu giữ nam châm đứng yên ngay trong lòng cuộn dây thì số đường sức từ xuyên qua tiết diện cuộn dây không biến thiên nên không có dòng điện cảm ứng.">
+            <div class="quiz-q-text"><span class="level-tag level-understand">HIỂU</span>Câu 2: Đặt một thanh nam châm vĩnh cửu rất mạnh nằm đứng yên cố định trong lòng cuộn dây dẫn kín nối với điện kế. Kim điện kế sẽ như thế nào?</div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'A')">A. Lệch mạnh sang phải mãi mãi.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'B')">B. Lệch mạnh sang trái mãi mãi.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'C')">C. Dao động liên tục qua lại.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'D')">D. Đứng yên chỉ vạch 0 (không có dòng điện cảm ứng).</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC II: HIỆN TƯỢNG CẢM ỨNG ĐIỆN TỪ ==================== -->
+    <section class="lesson-card" id="sec-2">
+      <div class="card-header">
+        <h2>II. HIỆN TƯỢNG CẢM ỨNG ĐIỆN TỪ (Tiết 2 – Trang 68 – 70 SGK)</h2>
+      </div>
+      <div class="card-body">
+
+        <!-- CÂU HỎI ĐỀ XUẤT ĐẦU MỤC II -->
+        <div class="sgk-box">
+          <div class="sgk-header">💡 Câu hỏi Đề xuất đầu Mục II (Trang 68 SGK)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Câu 1:</strong> “Đề xuất một số cách làm biến thiên số đường sức từ xuyên qua tiết diện cuộn dây dẫn.”<br />
+              <strong>Câu 2:</strong> “Đề xuất một số phương án thí nghiệm làm xuất hiện dòng điện cảm ứng.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong><br />
+              • <strong>Cách 1:</strong> Cho thanh nam châm quay trước cuộn dây dẫn kín (hoặc cho cuộn dây quay trong từ trường của nam châm).<br />
+              • <strong>Cách 2:</strong> Thay đổi tiết diện của cuộn dây dẫn đặt trong từ trường (dùng cuộn dây dẫn mềm bóp hẹp lại hoặc thả phồng ra).<br />
+              • <strong>Cách 3:</strong> Di chuyển cuộn dây lại gần/ra xa nam châm hoặc thay đổi cường độ dòng điện chạy qua nam châm điện.
+            </div>
+          </div>
+        </div>
+
+        <!-- THÍ NGHIỆM ẢO 3: HÌNH 14.4 & 14.5 (NAM CHÂM QUAY & 2 ĐÈN LED) -->
+        <div>
+          <h3 class="sub-heading">1. Thí nghiệm 3: Dòng điện cảm ứng dùng nam châm quay &amp; 2 đèn LED ngược cực (Hình 14.4 &amp; 14.5)</h3>
+          <div class="dark-lab-panel">
+            <div class="dark-lab-header">
+              <div class="dark-lab-title">🔴🟡 Thí nghiệm ảo 3 (Hình 14.4 &amp; 14.5): Nam châm quay làm 2 đèn LED Đ₁ (Đỏ), Đ₂ (Vàng) sáng luân phiên</div>
+              <div class="toggle-btn-group">
+                <button type="button" class="dark-pill" onclick="lab3SetSpeed(0)">⏹ Dừng</button>
+                <button type="button" class="dark-pill active" onclick="lab3SetSpeed(1.4)">🐢 Chậm</button>
+                <button type="button" class="dark-pill" onclick="lab3SetSpeed(3.2)">▶️ Vừa</button>
+                <button type="button" class="dark-pill orange-active" onclick="lab3SetSpeed(6.5)">⚡ Nhanh</button>
+                <button type="button" class="dark-pill" onclick="lab3Step45()">📐 Quay bước +45°</button>
+              </div>
+            </div>
+
+            <div class="grid-lab">
+              <div class="canvas-frame">
+                <canvas id="canvas-lab3" width="660" height="330"></canvas>
+              </div>
+              <div class="control-card">
+                <label for="l3-spd"><span>Tốc độ quay nam châm:</span><strong id="l3-spd-val" style="color: #fde047;">Chậm</strong></label>
+                <input type="range" id="l3-spd" min="0" max="8" step="0.2" value="1.4" oninput="lab3SliderChange()" />
+                <div class="readout-grid">
+                  <div class="readout-item"><span>Đèn LED Đỏ (Đ₁)</span><strong id="l3-led1" style="color: #f87171;">Tắt</strong></div>
+                  <div class="readout-item"><span>Đèn LED Vàng (Đ₂)</span><strong id="l3-led2" style="color: #fde047;">Tắt</strong></div>
+                </div>
+                <div style="font-size: 0.82rem; color: #cbd5e1; background: #070c18; padding: 10px; border-radius: 9px; border: 1px solid #26344d;">
+                  <strong>Hình 14.5:</strong> Đèn LED chỉ sáng khi dòng điện đi từ cực dương (+) sang cực âm (−). Do Đ₁ và Đ₂ mắc song song ngược cực:<br />
+                  • Dòng <strong>A → B</strong>: LED Đỏ Đ₁ sáng.<br />
+                  • Dòng <strong>B → A</strong>: LED Vàng Đ₂ sáng.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sgk-box" style="margin-top: 14px;">
+            <div class="sgk-header">📖 Trả lời câu hỏi SGK – Thí nghiệm 3 (Trang 69)</div>
+            <div class="sgk-item">
+              <p class="sgk-question">
+                <strong>Câu 1:</strong> “Mô tả sự sáng của hai đèn LED khi nam châm quay.”<br />
+                <strong>Câu 2:</strong> “Khi cực nam châm quay lại gần hoặc ra xa cuộn dây dẫn thì số đường sức từ xuyên qua tiết diện cuộn dây dẫn biến thiên như thế nào?”<br />
+                <strong>Câu 3:</strong> “Chứng tỏ khi nam châm quay, dòng điện xuất hiện trong cuộn dây dẫn gắn hai đèn LED có mối liên hệ với sự biến thiên của số đường sức từ xuyên qua tiết diện của cuộn dây dẫn.”
+              </p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Đáp án:</strong><br />
+                1. Khi nam châm quay, hai đèn LED đỏ (Đ₁) và vàng (Đ₂) <strong>luân phiên sáng, tắt</strong>.<br />
+                2. Khi một cực của nam châm quay lại gần cuộn dây thì số đường sức từ xuyên qua tiết diện cuộn dây <strong>tăng lên</strong>; khi cực đó quay ra xa thì số đường sức từ <strong>giảm đi</strong>.<br />
+                3. Theo Hình 14.5, hai đèn Đ₁, Đ₂ mắc song song ngược cực nên chỉ sáng khi dòng điện chạy theo hai chiều ngược nhau (A → B hoặc B → A). Việc hai đèn luân phiên sáng tắt chứng tỏ khi số đường sức từ tăng, giảm luân phiên thì trong cuộn dây xuất hiện dòng điện cảm ứng có chiều luân phiên thay đổi.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THÍ NGHIỆM ẢO 4: HÌNH 14.6 (CUỘN DÂY MỀM THAY ĐỔI TIẾT DIỆN) -->
+        <div>
+          <h3 class="sub-heading">2. Thí nghiệm 4: Thay đổi tiết diện của cuộn dây dẫn mềm (Hình 14.6 – Trang 69)</h3>
+          <div class="dark-lab-panel">
+            <div class="dark-lab-header">
+              <div class="dark-lab-title">✊ Thí nghiệm ảo 4 (Hình 14.6): Bóp mạnh cuộn dây mềm (1) làm thay đổi tiết diện S</div>
+              <div class="toggle-btn-group">
+                <button type="button" class="dark-pill orange-active" onclick="lab4Squeeze(true)">✊ Bóp mạnh cuộn dây (Giảm S)</button>
+                <button type="button" class="dark-pill active" onclick="lab4Squeeze(false)">🖐 Thả tay (Tăng S)</button>
+              </div>
+            </div>
+            <div class="grid-lab">
+              <div class="canvas-frame">
+                <canvas id="canvas-lab4" width="660" height="310"></canvas>
+              </div>
+              <div class="control-card">
+                <label for="l4-area"><span>Điều chỉnh tiết diện cuộn dây S:</span><strong id="l4-area-val" style="color: #38bdf8;">100%</strong></label>
+                <input type="range" id="l4-area" min="25" max="100" step="1" value="100" oninput="lab4AreaSlider()" />
+                <div class="readout-grid">
+                  <div class="readout-item"><span>Đường sức qua S</span><strong id="l4-flux" style="color: #fde047;">7 đường</strong></div>
+                  <div class="readout-item"><span>Kim điện kế (3)</span><strong id="l4-galv" style="color: #34d399;">Vạch 0</strong></div>
+                </div>
+                <p style="font-size: 0.82rem; color: #cbd5e1;">Đủ 4 bộ phận chuẩn Hình 14.6: (1) Cuộn dây mềm, (2) Thanh nam châm vĩnh cửu, (3) Điện kế, (4) Kẹp giữ.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sgk-box" style="margin-top: 14px;">
+            <div class="sgk-header">📖 Trả lời câu hỏi SGK – Thí nghiệm 4 &amp; Kết luận (Trang 69 – 70)</div>
+            <div class="sgk-item">
+              <p class="sgk-question">
+                <strong>TN4 – Câu 1 &amp; 2:</strong> “Khi tiết diện của cuộn dây giảm thì số đường sức từ xuyên qua tiết diện cuộn dây dẫn biến thiên như thế nào? Từ kết quả thí nghiệm, chứng tỏ số đường sức từ biến thiên thì xuất hiện dòng điện cảm ứng.”<br />
+                <strong>Kết luận – Câu 1 &amp; 2:</strong> “Thí nghiệm 3 và 4 đã chứng tỏ điều gì? Nêu điều kiện xuất hiện dòng điện cảm ứng trong cuộn dây dẫn kín.”
+              </p>
+              <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+              <div class="sgk-answer">
+                <strong>Đáp án:</strong> Khi bóp mạnh làm tiết diện cuộn dây mềm giảm, số đường sức từ xuyên qua tiết diện cuộn dây <strong>giảm đi</strong> ⇒ kim điện kế bị lệch (xuất hiện dòng điện cảm ứng); khi thả tay ra tiết diện tăng lên ⇒ số đường sức tăng ⇒ kim điện kế lệch ngược lại. TN3 và TN4 khẳng định giả thuyết ở Mục I là hoàn toàn chính xác.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KHUNG GHI BẢNG NỔI BẬT MỤC II -->
+        <div class="board-box amber-box">
+          <div class="board-box-title" style="color: #b45309;">📌 NỘI DUNG GHI BẢNG TRỌNG TÂM MỤC II (Trang 70 SGK)</div>
+          <ul class="board-list">
+            <li><strong>Điều kiện xuất hiện dòng điện cảm ứng:</strong> Khi <strong>số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín biến thiên</strong> thì trong cuộn dây dẫn đó xuất hiện dòng điện cảm ứng.</li>
+            <li><strong>Hiện tượng cảm ứng điện từ:</strong> Hiện tượng xuất hiện dòng điện cảm ứng được gọi là <strong>hiện tượng cảm ứng điện từ</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- TRẮC NGHIỆM CỦNG CỐ MỤC II -->
+        <div class="quiz-section">
+          <div style="font-weight: 800; color: var(--primary);">✅ Củng cố nhanh Mục II (Biết &amp; Hiểu)</div>
+          <div class="quiz-card" data-correct="B" data-explain="Hiện tượng xuất hiện dòng điện cảm ứng trong cuộn dây dẫn kín khi số đường sức từ xuyên qua tiết diện cuộn dây biến thiên gọi là hiện tượng cảm ứng điện từ.">
+            <div class="quiz-q-text"><span class="level-tag level-know">BIẾT</span>Câu 1: Hiện tượng xuất hiện dòng điện cảm ứng trong cuộn dây dẫn kín được gọi là gì?</div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'A')">A. Hiện tượng khúc xạ ánh sáng.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'B')">B. Hiện tượng cảm ứng điện từ.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'C')">C. Hiện tượng nhiễm điện do cọ xát.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'D')">D. Hiện tượng phản xạ toàn phần.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="quiz-card" data-correct="C" data-explain="Khi bóp mạnh cuộn dây mềm đặt trước nam châm, tiết diện S giảm làm số đường sức từ xuyên qua tiết diện cuộn dây giảm đi (biến thiên) ⇒ xuất hiện dòng điện cảm ứng.">
+            <div class="quiz-q-text"><span class="level-tag level-understand">HIỂU</span>Câu 2: Trong Thí nghiệm 4 (Hình 14.6), khi bóp mạnh cuộn dây mềm đặt trước thanh nam châm cố định thì kim điện kế bị lệch vì lí do nào?</div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'A')">A. Nhiệt độ tay làm nóng dây dẫn.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'B')">B. Thanh nam châm bị mất từ tính.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'C')">C. Tiết diện cuộn dây giảm làm số đường sức từ xuyên qua nó giảm đi.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'D')">D. Cuộn dây bị đứt mạch hở.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC III: NGUYÊN TẮC TẠO RA DÒNG ĐIỆN XOAY CHIỀU ==================== -->
+    <section class="lesson-card" id="sec-3">
+      <div class="card-header">
+        <h2>III. NGUYÊN TẮC TẠO RA DÒNG ĐIỆN XOAY CHIỀU – TÍCH HỢP NLS &amp; ATM (Tiết 3 – Trang 70 – 71)</h2>
+      </div>
+      <div class="card-body">
+        <div class="board-box">
+          <div class="board-box-title">📝 Nội dung ghi bảng – Đặc điểm &amp; Nguyên tắc tạo ra dòng điện xoay chiều</div>
+          <ul class="board-list">
+            <li><strong>Đặc điểm dòng điện xoay chiều (Hình 14.7):</strong> Có <strong>cường độ tăng, giảm tuần tự</strong> và <strong>chiều luân phiên thay đổi theo thời gian</strong>. Lưới điện gia đình Việt Nam có tần số <strong>50 Hz</strong> (chu kì T = 20 × 10<sup>−3</sup> s), đổi chiều <strong>100 lần trong 1 giây</strong>.</li>
+            <li><strong>Nguyên tắc tạo ra dòng điện xoay chiều:</strong> Dựa trên <strong>hiện tượng cảm ứng điện từ</strong> — khi số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín biến thiên (<strong>tăng, giảm luân phiên</strong>) theo thời gian (bằng cách <em>quay cuộn dây trong từ trường</em> hoặc <em>cho nam châm quay trước cuộn dây đứng yên</em>), trong cuộn dây xuất hiện dòng điện xoay chiều.</li>
+            <li><strong>Cách dẫn điện ra mạch ngoài (Hình 14.9):</strong> Dùng <strong>hai vành khuyên bằng đồng</strong> gắn cố định với hai đầu khung dây (quay cùng khung) và <strong>hai chổi quét bằng lá đồng</strong> đứng yên tì sát vào hai vành khuyên để dẫn dòng điện xoay chiều ra mạch ngoài mà dây nối không bị xoắn.</li>
+          </ul>
+        </div>
+
+        <!-- SIÊU THÍ NGHIỆM ẢO 5: MÁY PHÁT ĐIỆN XOAY CHIỀU (H14.7, 14.8, 14.9) -->
+        <div class="dark-lab-panel">
+          <div class="dark-lab-header">
+            <div class="dark-lab-title">⚡ SIÊU MÔ PHỎNG MÁY PHÁT ĐIỆN XOAY CHIỀU (Hình 14.7, 14.8, 14.9 – Tích hợp [5.3.TC2a])</div>
+            <div class="toggle-btn-group">
+              <button type="button" class="dark-pill active" id="btn-l5-c1" onclick="setLab5Way(1)">Cách 1 (H14.8–14.9): Khung dây quay</button>
+              <button type="button" class="dark-pill" id="btn-l5-c2" onclick="setLab5Way(2)">Cách 2: Nam châm quay</button>
+            </div>
+          </div>
+
+          <div class="toggle-btn-group">
+            <button type="button" class="dark-pill active" id="btn-l5-play" onclick="lab5TogglePlay()">⏸ Tạm dừng</button>
+            <button type="button" class="dark-pill" onclick="lab5SetAngle(0)">📐 Góc 0° (Vuông góc B → Từ thông cực đại)</button>
+            <button type="button" class="dark-pill" onclick="lab5SetAngle(90)">📐 Góc 90° (Song song B → Từ thông = 0)</button>
+            <button type="button" class="dark-pill orange-active" onclick="lab5QuickSpeed('fast')">⚡ Quay nhanh (Mắt thấy sáng liên tục)</button>
+            <button type="button" class="dark-pill" onclick="lab5QuickSpeed('slow')">🐢 Quay chậm (Thấy 2 LED chớp luân phiên)</button>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="canvas-lab5" width="840" height="390"></canvas>
+          </div>
+
+          <div class="grid-2" style="gap: 12px;">
+            <div class="control-card">
+              <label for="l5-spd"><span>Tốc độ quay:</span><strong id="l5-spd-val" style="color: #fde047;">Quay chậm (30 vòng/phút)</strong></label>
+              <input type="range" id="l5-spd" min="0.5" max="14" step="0.5" value="2" oninput="lab5UpdateParams()" />
+            </div>
+            <div class="control-card">
+              <label for="l5-turns"><span>Số vòng dây N:</span><strong id="l5-turns-val" style="color: #38bdf8;">3 vòng</strong></label>
+              <input type="range" id="l5-turns" min="1" max="5" step="1" value="3" oninput="lab5UpdateParams()" />
+            </div>
+          </div>
+          <div class="lab-caption" id="l5-caption">
+            Khi khung dây quay trong từ trường đều: Hai vành khuyên đồng quay cùng khung, hai chổi quét lá đồng đứng yên dẫn dòng xoay chiều ra 2 đèn LED không bị xoắn dây!
+          </div>
+        </div>
+
+        <!-- CÂU HỎI SGK MỤC III -->
+        <div class="sgk-box">
+          <div class="sgk-header">📖 Trả lời câu hỏi SGK – Mục III (Trang 70 – 71)</div>
+          <div class="sgk-item">
+            <p class="sgk-question"><strong>Câu hỏi trang 70 (Hình 14.7):</strong> “Dòng điện xoay chiều có đặc điểm gì?”</p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong> Dòng điện xoay chiều có <strong>cường độ tăng, giảm tuần tự</strong> và <strong>chiều luân phiên thay đổi theo thời gian</strong> (ví dụ lưới điện 50 Hz đổi chiều 100 lần trong 1 giây).
+            </div>
+          </div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>TN tạo dòng điện xoay chiều (Trang 70 – 4 câu):</strong><br />
+              1. “Khi quay chậm cuộn dây dẫn thì hai đèn LED thay đổi sáng, tối luân phiên như thế nào? Khi quay nhanh cuộn dây dẫn, có phân biệt được sự thay đổi này không?”<br />
+              2. “Số đường sức từ xuyên qua tiết diện cuộn dây dẫn biến thiên (tăng giảm luân phiên) theo thời gian như thế nào?”<br />
+              3. “Dòng điện xuất hiện trong cuộn dây dẫn đi qua đèn LED có đặc điểm gì?”<br />
+              4. “Nêu nguyên tắc tạo ra dòng điện xoay chiều.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong><br />
+              1. Khi quay chậm, thấy rõ <strong>hai đèn LED sáng, tối luân phiên</strong>. Khi quay nhanh, mắt không phân biệt được sự chớp tắt luân phiên nữa (thấy cả hai đèn như sáng liên tục).<br />
+              2. Trong mỗi vòng quay, số đường sức từ xuyên qua tiết diện cuộn dây tăng từ 0 đến cực đại rồi giảm về 0, sau đó lại tăng lên cực đại (theo mặt kia) rồi giảm về 0 — biến thiên tăng giảm luân phiên theo thời gian.<br />
+              3. Dòng điện có cường độ tăng giảm tuần tự và chiều luân phiên thay đổi (dòng điện xoay chiều).<br />
+              4. Nguyên tắc tạo ra dòng điện xoay chiều dựa trên <strong>hiện tượng cảm ứng điện từ</strong>: làm cho số đường sức từ xuyên qua tiết diện cuộn dây dẫn kín tăng, giảm luân phiên theo thời gian.
+            </div>
+          </div>
+          <div class="sgk-item">
+            <p class="sgk-question"><strong>Câu hỏi Hình 14.9 (Trang 71):</strong> “Quan sát Hình 14.9 và cho biết cách dẫn dòng điện xoay chiều xuất hiện trong khung dây quay trong từ trường đều ra mạch ngoài như thế nào?”</p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong> Hai đầu của khung dây được nối cố định với <strong>hai vành khuyên bằng đồng</strong> (quay cùng khung dây). Có <strong>hai chổi quét bằng lá đồng</strong> gắn cố định luôn tì sát lên hai vành khuyên đó để dẫn dòng điện xoay chiều ra mạch ngoài (đến đèn LED / thiết bị tiêu thụ) mà dây dẫn không bị xoắn.
+            </div>
+          </div>
+        </div>
+
+        <!-- TÍCH HỢP NLS [1.1.TC2b] & ATM1 [B] -->
+        <div>
+          <h3 class="sub-heading">🔍 Năng lực số [1.1.TC2b] &amp; ATM1 [B]: Kiểm chứng &amp; chọn lọc nguồn video mô phỏng từ thông</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;"><em>Hãy đánh giá 04 nguồn tư liệu dưới đây khi tìm kiếm từ khóa <code>"mô phỏng biến thiên từ thông qua khung dây quay vật lí 9"</code>:</em></p>
+          <div class="verify-grid">
+            <div class="verify-card" data-valid="true">
+              <div><strong>Nguồn 1:</strong> Mô phỏng tương tác trên <code>phet.colorado.edu</code> (Phòng thí nghiệm điện từ Faraday – ĐH Colorado) đối chiếu khớp Hình 14.8–14.9 SGK.</div>
+              <div class="verify-btns">
+                <button type="button" class="btn-ver good" onclick="checkVerifyCard(this, true)">✅ Tin cậy (Đạt chuẩn)</button>
+                <button type="button" class="btn-ver bad" onclick="checkVerifyCard(this, false)">🚫 Loại bỏ (Cảnh báo ATM1)</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="verify-card" data-valid="false">
+              <div><strong>Nguồn 2:</strong> Video YouTube tiêu đề giật gân: <em>"Tự chế máy phát điện vĩnh cửu dùng 2 nam châm tự quay mãi mãi, miễn phí điện 100%!"</em></div>
+              <div class="verify-btns">
+                <button type="button" class="btn-ver good" onclick="checkVerifyCard(this, true)">✅ Tin cậy (Đạt chuẩn)</button>
+                <button type="button" class="btn-ver bad" onclick="checkVerifyCard(this, false)">🚫 Loại bỏ (Cảnh báo ATM1)</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="verify-card" data-valid="true">
+              <div><strong>Nguồn 3:</strong> Video bài giảng hoạt họa 3D từ kênh giáo dục Vật lí uy tín (OLM / VTV7) thể hiện đúng chiều đường sức từ N → S và dòng điện đổi chiều mỗi nửa vòng quay.</div>
+              <div class="verify-btns">
+                <button type="button" class="btn-ver good" onclick="checkVerifyCard(this, true)">✅ Tin cậy (Đạt chuẩn)</button>
+                <button type="button" class="btn-ver bad" onclick="checkVerifyCard(this, false)">🚫 Loại bỏ (Cảnh báo ATM1)</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+            <div class="verify-card" data-valid="false">
+              <div><strong>Nguồn 4:</strong> Cửa sổ quảng cáo bật lên yêu cầu tải tệp <code>MoPhongTuThong_Free.exe</code> để nhận trọn bộ tài liệu Vật lí 9 miễn phí.</div>
+              <div class="verify-btns">
+                <button type="button" class="btn-ver good" onclick="checkVerifyCard(this, true)">✅ Tin cậy (Đạt chuẩn)</button>
+                <button type="button" class="btn-ver bad" onclick="checkVerifyCard(this, false)">🚫 Loại bỏ (Cảnh báo ATM1)</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BẢNG PHIẾU THỰC HÀNH [5.3.TC2a] & ATM4 -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Phiếu thực hành mô hình khung dây quay [5.3.TC2a]</th>
+                <th>Kết quả quan sát &amp; Quy tắc An toàn mạng (ATM4 [B])</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trường hợp 1:</strong> Quay chậm (20–30 vòng/phút), 2 vòng dây</td>
+                <td>Đồ thị dòng điện dao động luân phiên dương – âm; 2 đèn LED Đ₁, Đ₂ chớp tắt luân phiên rõ rệt.</td>
+              </tr>
+              <tr>
+                <td><strong>Trường hợp 2:</strong> Tăng tốc độ quay hoặc tăng số vòng dây</td>
+                <td>Số đường sức từ biến thiên nhanh hơn ⇒ dòng điện xoay chiều mạnh hơn, đổi chiều nhanh hơn, đèn sáng rực.</td>
+              </tr>
+              <tr>
+                <td><strong>Kiểm tra an toàn nguồn (ATM4 [B])</strong></td>
+                <td>Chỉ truy cập <code>phet.colorado.edu</code> (khóa HTTPS) hoặc học liệu của lớp; tuyệt đối không tải tệp <code>.exe/.apk</code> lạ hay phần mềm bẻ khóa.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TRẮC NGHIỆM CỦNG CỐ MỤC III -->
+        <div class="quiz-section">
+          <div style="font-weight: 800; color: var(--primary);">✅ Củng cố nhanh Mục III (Biết &amp; Hiểu)</div>
+          <div class="quiz-card" data-correct="C" data-explain="Lưới điện xoay chiều 50 Hz thực hiện 50 chu kì trong 1 giây; mỗi chu kì đổi chiều 2 lần nên trong 1 giây đổi chiều 100 lần.">
+            <div class="quiz-q-text"><span class="level-tag level-know">BIẾT</span>Câu 1: Dòng điện xoay chiều lưới điện gia đình Việt Nam (50 Hz) đổi chiều bao nhiêu lần trong 1 giây?</div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'A')">A. 25 lần.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'B')">B. 50 lần.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'C')">C. 100 lần.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'D')">D. 200 lần.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="quiz-card" data-correct="B" data-explain="Hai vành khuyên đồng gắn cố định với khung dây và hai chổi quét lá đồng đứng yên tì sát vành khuyên giúp dẫn dòng điện xoay chiều ra mạch ngoài mà dây nối không bị xoắn.">
+            <div class="quiz-q-text"><span class="level-tag level-understand">HIỂU</span>Câu 2: Trong máy phát điện xoay chiều có khung dây quay (Hình 14.9), vai trò của hai vành khuyên và hai chổi quét là gì?</div>
+            <div class="options-grid">
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'A')">A. Tạo ra từ trường đều thay cho nam châm.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'B')">B. Dẫn dòng điện xoay chiều từ khung dây quay ra mạch ngoài mà không làm xoắn dây.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'C')">C. Biến đổi dòng điện xoay chiều thành dòng điện một chiều.</button>
+              <button type="button" class="option-btn" onclick="checkQuickQuiz(this, 'D')">D. Làm giảm tốc độ quay của khung dây.</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LUYỆN TẬP: ĐẤU TRƯỜNG 8 CÂU KHBD & HSKT ==================== -->
+    <section class="lesson-card" id="sec-4">
+      <div class="card-header orange-header">
+        <h2>HOẠT ĐỘNG LUYỆN TẬP – EM ĐÃ HỌC &amp; ĐẤU TRƯỜNG 08 CÂU TRẮC NGHIỆM (KHBD)</h2>
+      </div>
+      <div class="card-body">
+        <div class="board-box amber-box">
+          <div class="board-box-title" style="color: #b45309;">📌 EM ĐÃ HỌC (Tóm tắt 4 ý cốt lõi – Trang 71 SGK)</div>
+          <ul class="board-list">
+            <li>Dòng điện cảm ứng xuất hiện trong cuộn dây dẫn kín khi có sự biến thiên số đường sức từ xuyên qua tiết diện của cuộn dây dẫn đó.</li>
+            <li>Hiện tượng xuất hiện dòng điện cảm ứng được gọi là hiện tượng cảm ứng điện từ.</li>
+            <li>Dòng điện xoay chiều có cường độ và chiều luân phiên thay đổi theo thời gian.</li>
+            <li>Nguyên tắc tạo ra dòng điện xoay chiều dựa trên hiện tượng cảm ứng điện từ.</li>
+          </ul>
+        </div>
+
+        <div class="quiz-section">
+          <div class="quiz-topbar">
+            <div style="flex: 1 1 320px;">
+              <div style="font-weight: 800; color: var(--primary); font-size: 0.98rem;">
+                🏆 Đấu trường 08 câu trắc nghiệm (Chuẩn KHBD) • Đã làm: <span id="arena-done">0</span>/8 &nbsp;|&nbsp; Đúng: <span id="arena-score" style="color: #059669;">0</span>/8
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="arena-progress"></div></div>
+            </div>
+            <button type="button" class="btn-answer" onclick="resetArenaQuiz()">🔄 Làm lại</button>
+          </div>
+          <div id="arena-quiz-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        </div>
+
+        <!-- GÓC HÒA NHẬP HSKT (LỚP 9E3) -->
+        <div class="board-box teal-box">
+          <div class="board-box-title" style="color: #0f766e;">💙 Góc hòa nhập HSKT (Lớp 9E3) – 02 câu hỏi hình ảnh trực quan</div>
+          <div class="grid-2" style="margin-top: 10px;">
+            <div style="background: #ffffff; padding: 14px; border-radius: 12px; border: 1px solid #99f6e4;">
+              <p style="font-weight: 800; margin-bottom: 10px; color: #0f172a;">Câu 1: Em hãy bấm chọn hình <u>Thanh nam châm</u> (có hai cực Bắc N – Nam S):</p>
+              <div class="hskt-grid">
+                <div class="hskt-opt" onclick="checkHskt(this, true, 'hskt-fb-1')">
+                  <div style="font-size: 2.2rem;">🧲</div>
+                  <strong>Thanh nam châm (N – S)</strong>
+                </div>
+                <div class="hskt-opt" onclick="checkHskt(this, false, 'hskt-fb-1')">
+                  <div style="font-size: 2.2rem;">📏</div>
+                  <strong>Thước kẻ nhựa</strong>
+                </div>
+              </div>
+              <div id="hskt-fb-1" class="quiz-feedback" style="margin-top: 8px;"></div>
+            </div>
+
+            <div style="background: #ffffff; padding: 14px; border-radius: 12px; border: 1px solid #99f6e4;">
+              <p style="font-weight: 800; margin-bottom: 10px; color: #0f172a;">Câu 2: Em hãy bấm chọn hình <u>Thiết bị dùng điện lưới trong gia đình</u>:</p>
+              <div class="hskt-grid">
+                <div class="hskt-opt" onclick="checkHskt(this, false, 'hskt-fb-2')">
+                  <div style="font-size: 2.2rem;">🪑</div>
+                  <strong>Ghế gỗ</strong>
+                </div>
+                <div class="hskt-opt" onclick="checkHskt(this, true, 'hskt-fb-2')">
+                  <div style="font-size: 2.2rem;">📺</div>
+                  <strong>Ti vi / Tủ lạnh / Quạt điện</strong>
+                </div>
+              </div>
+              <div id="hskt-fb-2" class="quiz-feedback" style="margin-top: 8px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VẬN DỤNG: EM CÓ THỂ & AN TOÀN ĐIỆN ==================== -->
+    <section class="lesson-card" id="sec-5">
+      <div class="card-header">
+        <h2>HOẠT ĐỘNG VẬN DỤNG – EM CÓ THỂ &amp; AN TOÀN ĐIỆN XOAY CHIỀU (Trang 71 SGK)</h2>
+      </div>
+      <div class="card-body">
+        <!-- Lưới thiết bị dùng dòng điện xoay chiều -->
+        <div>
+          <h3 class="sub-heading">1. Các thiết bị sử dụng dòng điện xoay chiều (220 V – 50 Hz) trong đời sống</h3>
+          <div class="app-grid">
+            <div class="app-card"><div class="icon">🧺</div><strong>Máy giặt</strong></div>
+            <div class="app-card"><div class="icon">🧊</div><strong>Tủ lạnh</strong></div>
+            <div class="app-card"><div class="icon">🍳</div><strong>Bếp điện / Bếp từ</strong></div>
+            <div class="app-card"><div class="icon">🌀</div><strong>Quạt điện</strong></div>
+            <div class="app-card"><div class="icon">🍚</div><strong>Nồi cơm điện</strong></div>
+            <div class="app-card"><div class="icon">❄️</div><strong>Máy điều hòa</strong></div>
+            <div class="app-card"><div class="icon">💡</div><strong>Đèn chiếu sáng</strong></div>
+          </div>
+        </div>
+
+        <div class="sgk-box">
+          <div class="sgk-header">🌟 Giải đáp mục Em có thể (Trang 71 SGK)</div>
+          <div class="sgk-item">
+            <p class="sgk-question">
+              <strong>Yêu cầu 1:</strong> “Nêu được tên các thiết bị sử dụng dòng điện xoay chiều trong đời sống như máy giặt, tủ lạnh, bếp điện, bếp từ,...”<br />
+              <strong>Yêu cầu 2:</strong> “Giải thích được cách tạo ra dòng điện xoay chiều trong cuộn dây dẫn kín.”
+            </p>
+            <button type="button" class="btn-answer" onclick="toggleSingleAnswer(this)">👁 Xem đáp án</button>
+            <div class="sgk-answer">
+              <strong>Đáp án:</strong><br />
+              1. Các thiết bị dùng dòng điện xoay chiều: máy giặt, tủ lạnh, bếp điện, bếp từ, quạt điện, nồi cơm điện, máy điều hòa, đèn chiếu sáng...<br />
+              2. Để tạo ra dòng điện xoay chiều trong cuộn dây dẫn kín, ta làm cho <strong>số đường sức từ xuyên qua tiết diện của cuộn dây tăng, giảm luân phiên theo thời gian</strong> bằng cách: (a) quay cuộn dây trong từ trường của nam châm, hoặc (b) cho nam châm quay trước cuộn dây đứng yên.
+            </div>
+          </div>
+        </div>
+
+        <!-- 05 QUY TẮC AN TOÀN ĐIỆN XOAY CHIỀU (ATM4 [B]) -->
+        <div class="board-box" style="background: #fef2f2; border-color: #fca5a5; border-left-color: #dc2626;">
+          <div class="board-box-title" style="color: #b91c1c;">🛡️ 05 Quy tắc An toàn khi dùng nguồn điện xoay chiều 220 V – 50 Hz cho thiết bị số (ATM4 [B])</div>
+          <ol class="board-list">
+            <li><strong>Dùng bộ sạc / adapter chính hãng đạt chuẩn</strong> để hạ áp và chỉnh lưu an toàn từ dòng xoay chiều AC 220 V sang dòng một chiều DC điện áp thấp cho điện thoại, laptop.</li>
+            <li><strong>Tuyệt đối không chạm tay ướt</strong> vào ổ cắm, phích cắm hay dây sạc đang nối với lưới điện 220 V.</li>
+            <li><strong>Không vừa cắm sạc điện lưới vừa sử dụng</strong> điện thoại, máy tính bảng (tránh nguy cơ rò điện, quá nhiệt).</li>
+            <li><strong>Không sử dụng dây sạc bị bong tróc, hở lõi đồng</strong>; không cắm chung bộ sạc thiết bị số với thiết bị công suất lớn (bếp từ, máy giặt) trên cùng 1 ổ cắm kéo dài.</li>
+            <li><strong>Rút phích cắm bộ sạc</strong> khi có mưa giông sấm sét hoặc khi không sử dụng.</li>
+          </ol>
+        </div>
+
+        <!-- NHIỆM VỤ VẬN DỤNG VỀ NHÀ -->
+        <div class="board-box teal-box">
+          <div class="board-box-title" style="color: #0f766e;">🏠 Nhiệm vụ vận dụng về nhà (Theo KHBD)</div>
+          <ul class="board-list">
+            <li><strong>Nhiệm vụ cả lớp:</strong> Chọn 01 ứng dụng thực tế của hiện tượng cảm ứng điện từ (<em>đinamo xe đạp / tua-bin thủy điện, điện gió / sạc không dây điện thoại / bếp từ</em>), tra cứu đối chiếu ít nhất <strong>02 nguồn uy tín (ATM1 [B])</strong> viết đoạn giới thiệu 5–7 dòng, kèm ảnh chụp mô hình khung dây quay tự chạy trên PhET <strong>[5.3.TC2a]</strong> và bảng 05 quy tắc an toàn điện (ATM4) nộp lên không gian lớp.</li>
+            <li><strong>Nhiệm vụ hòa nhập HSKT (Lớp 9E3):</strong> Tại nhà, em đứng ở khoảng cách an toàn chỉ vào 1 thiết bị điện quen thuộc (quạt điện, tủ lạnh hoặc ti vi — tuyệt đối không chạm vào phích cắm hay ổ điện), nhờ người thân chụp 01 bức ảnh gửi lại cho thầy.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- THANH CHUYỂN SLIDE TRƯỚC / SAU -->
+    <div class="slide-nav-footer" id="slide-nav-footer">
+      <button type="button" class="slide-nav-btn" id="btn-prev-slide" onclick="stepSlide(-1)">⬅ Mục trước</button>
+      <strong id="slide-indicator" style="color: var(--primary);">Mục 1 / 6</strong>
+      <button type="button" class="slide-nav-btn" id="btn-next-slide" onclick="stepSlide(1)">Mục tiếp theo ➡</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Trường THCS Ninh Hòa • Tổ KHTN – Công nghệ • GV: Trần Minh Thọ • Thiết kế bởi Gemini và Thầy Thọ C2
+  </footer>
+
+  <!-- ==================== MODAL: KHO TƯ LIỆU & VIDEO ==================== -->
+  <div class="modal-backdrop" id="resource-modal" onclick="handleBackdropClick(event)">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <div>
+          <h3>🎬 Kho Tư Liệu &amp; Video Bài Giảng – Bài 14: Cảm ứng điện từ</h3>
+          <p>Đã nhúng sẵn tư liệu mẫu — Hỗ trợ lưu đóng gói thành file HTML mới mang đi mọi máy tính</p>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="closeResourceModal()" title="Đóng">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="portable-toolbar">
+          <div class="portable-info">
+            <strong>💾 Mang bài giảng đi máy tính khác:</strong> Sau khi thêm/xóa video và link web bên dưới, bấm nút bên cạnh để tải về file <code>Bai14_CamUngDienTu_DongGoi.html</code> đã <strong>nhúng cứng toàn bộ link</strong> vào mã nguồn.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <button type="button" class="btn-reset-default" onclick="resetToDefaultResources()">↺ Khôi phục mặc định</button>
+            <button type="button" class="btn-export-html" onclick="exportStandaloneHtml()">💾 Lưu thành file HTML mới (Mang đi mọi máy)</button>
+          </div>
+        </div>
+
+        <div class="player-stage" id="player-stage">
+          <div class="player-aspect">
+            <iframe id="yt-player-iframe" src="" title="Trình phát Video YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="player-bar">
+            <strong id="player-title" style="color: #fde047;">Đang phát video...</strong>
+            <div style="display: flex; gap: 8px;">
+              <a id="player-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ Mở trực tiếp trên YouTube</a>
+              <button type="button" class="btn-mini del" onclick="stopPlayer()">Đóng trình phát</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="resource-box yt-box">
+          <div class="resource-box-head">
+            <h4>🎬 1. Thêm Video YouTube mới vào bài giảng</h4>
+            <span class="badge-count" id="yt-badge-count">0 video</span>
+          </div>
+          <div class="form-grid">
+            <input type="text" id="input-yt-title" class="text-input" placeholder="Tên gợi nhớ / Tiêu đề video" />
+            <input type="text" id="input-yt-url" class="text-input" placeholder="Dán đường link YouTube (https://www.youtube.com/watch?v=...)" />
+            <button type="button" class="btn-save yt" onclick="handleAddVideo()">+ Lưu video</button>
+          </div>
+          <div class="form-notice" id="notice-yt"></div>
+          <div class="resource-list" id="list-yt"></div>
+        </div>
+
+        <div class="resource-box web-box">
+          <div class="resource-box-head">
+            <h4>🌐 2. Thêm Link Trang Web bất kỳ (PhET, Azota, Google Forms...)</h4>
+            <span class="badge-count" id="web-badge-count">0 trang web</span>
+          </div>
+          <div class="form-grid">
+            <input type="text" id="input-web-title" class="text-input" placeholder="Tên trang web / Mô tả gợi nhớ" />
+            <input type="text" id="input-web-url" class="text-input" placeholder="Địa chỉ URL trang web (https://...)" />
+            <button type="button" class="btn-save web" onclick="handleAddWebLink()">+ Lưu link</button>
+          </div>
+          <div class="form-notice" id="notice-web"></div>
+          <div class="resource-list" id="list-web"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* ---------- 1. ĐIỀU HƯỚNG & TRÌNH CHIẾU ---------- */
+    const SECTION_IDS = ['sec-0', 'sec-1', 'sec-2', 'sec-3', 'sec-4', 'sec-5'];
+    let isSingleSlideMode = false, currentSlideIndex = 0, allAnswersOpened = false, currentFontSize = 17;
+
+    function updateNavActive(id) {
+      SECTION_IDS.forEach(s => {
+        const b = document.getElementById('btn-nav-' + s);
+        if (b) b.classList.toggle('active', s === id);
+      });
+    }
+    function selectSection(id) {
+      const idx = SECTION_IDS.indexOf(id);
+      if (idx !== -1) currentSlideIndex = idx;
+      updateNavActive(id);
+      const cards = document.querySelectorAll('.lesson-card');
+      if (isSingleSlideMode) {
+        cards.forEach(c => c.classList.toggle('hidden-slide', c.id !== id));
+        updateSlideFooter();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        cards.forEach(c => c.classList.remove('hidden-slide'));
+        const target = document.getElementById(id);
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+    function togglePresentationMode() {
+      isSingleSlideMode = !isSingleSlideMode;
+      const btn = document.getElementById('btn-slide-mode');
+      const footer = document.getElementById('slide-nav-footer');
+      if (isSingleSlideMode) {
+        btn.textContent = 'Trình chiếu từng mục';
+        footer.classList.add('show');
+        selectSection(SECTION_IDS[currentSlideIndex]);
+      } else {
+        btn.textContent = 'Xem toàn bài';
+        footer.classList.remove('show');
+        document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('hidden-slide'));
+      }
+    }
+    function stepSlide(delta) {
+      const next = currentSlideIndex + delta;
+      if (next >= 0 && next < SECTION_IDS.length) selectSection(SECTION_IDS[next]);
+    }
+    function updateSlideFooter() {
+      document.getElementById('slide-indicator').textContent = 'Mục ' + (currentSlideIndex + 1) + ' / ' + SECTION_IDS.length;
+      document.getElementById('btn-prev-slide').disabled = currentSlideIndex === 0;
+      document.getElementById('btn-next-slide').disabled = currentSlideIndex === SECTION_IDS.length - 1;
+    }
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(23, Math.max(14, currentFontSize + delta));
+      document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+    function toggleSingleAnswer(btn) {
+      const box = btn.nextElementSibling;
+      const show = box.classList.toggle('show');
+      btn.classList.toggle('opened', show);
+      btn.textContent = show ? '🙈 Ẩn đáp án' : '👁 Xem đáp án';
+    }
+    function toggleAllAnswers() {
+      allAnswersOpened = !allAnswersOpened;
+      document.getElementById('btn-all-answers').textContent = allAnswersOpened ? 'Ẩn hết đáp án' : 'Mở hết đáp án';
+      document.querySelectorAll('.btn-answer').forEach(btn => {
+        if (!btn.nextElementSibling || !btn.nextElementSibling.classList.contains('sgk-answer')) return;
+        const box = btn.nextElementSibling;
+        box.classList.toggle('show', allAnswersOpened);
+        btn.classList.toggle('opened', allAnswersOpened);
+        btn.textContent = allAnswersOpened ? '🙈 Ẩn đáp án' : '👁 Xem đáp án';
+      });
+    }
+
+    /* ---------- 2. WEB AUDIO API & QUIZ HELPERS ---------- */
+    function playSound(isOk) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (isOk) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start(); osc.stop(ctx.currentTime + 0.25);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(185, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start(); osc.stop(ctx.currentTime + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    function checkQuickQuiz(btn, chosen) {
+      const card = btn.closest('.quiz-card');
+      const correct = card.getAttribute('data-correct');
+      const explain = card.getAttribute('data-explain');
+      const fb = card.querySelector('.quiz-feedback');
+      card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      if (chosen === correct) {
+        btn.classList.add('correct');
+        fb.className = 'quiz-feedback show ok';
+        fb.innerHTML = '🎉 <strong>Chính xác!</strong> ' + explain;
+        playSound(true);
+      } else {
+        btn.classList.add('wrong');
+        card.querySelectorAll('.option-btn').forEach(b => { if (b.textContent.trim().startsWith(correct + '.')) b.classList.add('correct'); });
+        fb.className = 'quiz-feedback show err';
+        fb.innerHTML = '❌ <strong>Chưa chính xác!</strong> Đáp án đúng là <strong>' + correct + '</strong>. ' + explain;
+        playSound(false);
+      }
+    }
+
+    function checkVerifyCard(btn, userSaysValid) {
+      const card = btn.closest('.verify-card');
+      const actualValid = card.getAttribute('data-valid') === 'true';
+      const fb = card.querySelector('.quiz-feedback');
+      const ok = userSaysValid === actualValid;
+      if (ok) {
+        fb.className = 'quiz-feedback show ok';
+        fb.innerHTML = actualValid
+          ? '✅ <strong>Đánh giá chính xác!</strong> Đây là nguồn giáo dục chính thống, chuẩn kiến thức Vật lí (đạt chuẩn ATM1).'
+          : '✅ <strong>Cảnh giác rất tốt!</strong> Nguồn này vi phạm định luật bảo toàn năng lượng hoặc tiềm ẩn mã độc quảng cáo — cần loại bỏ ngay (ATM1).';
+        playSound(true);
+      } else {
+        fb.className = 'quiz-feedback show err';
+        fb.innerHTML = actualValid
+          ? '❌ <strong>Xem lại nhé!</strong> Đây là nguồn học liệu giáo dục tin cậy (PhET / kênh Vật lí chính thống) nên có thể chọn dùng.'
+          : '❌ <strong>Cẩn thận (ATM1)!</strong> Video "máy phát điện vĩnh cửu" sai bản chất Vật lí và tệp .exe quảng cáo có nguy cơ chứa mã độc.';
+        playSound(false);
+      }
+    }
+
+    function checkHskt(el, isRight, fbId) {
+      el.parentElement.querySelectorAll('.hskt-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      const fb = document.getElementById(fbId);
+      if (isRight) {
+        el.classList.add('correct');
+        fb.className = 'quiz-feedback show ok';
+        fb.innerHTML = '🌟 <strong>Tuyệt vời! Em đã chọn hoàn toàn chính xác!</strong>';
+        playSound(true);
+      } else {
+        el.classList.add('wrong');
+        fb.className = 'quiz-feedback show err';
+        fb.innerHTML = '💡 Em hãy quan sát lại và chọn hình kia nhé!';
+        playSound(false);
+      }
+    }
+
+    /* ---------- HELPER VẼ CANVAS CHUNG ---------- */
+    function drawGrid(ctx, w, h) {
+      ctx.fillStyle = '#0b1220';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#152036';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    }
+
+    function drawGalvanometer(ctx, cx, cy, r, needleAngle, title = 'ĐIỆN KẾ (G)') {
+      // Vỏ đồng hồ
+      ctx.fillStyle = '#111a2e';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Vạch chia cung trên (-60° đến +60° quanh trục đứng)
+      for (let deg = -55; deg <= 55; deg += 11) {
+        const rad = ((deg - 90) * Math.PI) / 180;
+        const r1 = deg === 0 ? r - 18 : r - 12;
+        ctx.strokeStyle = deg === 0 ? '#fde047' : '#94a3b8';
+        ctx.lineWidth = deg === 0 ? 2.5 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx + r1 * Math.cos(rad), cy + r1 * Math.sin(rad));
+        ctx.lineTo(cx + (r - 5) * Math.cos(rad), cy + (r - 5) * Math.sin(rad));
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('0', cx, cy - r + 28);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('−', cx - r + 18, cy - 6);
+      ctx.fillText('+', cx + r - 18, cy - 6);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
+      ctx.fillText(title, cx, cy + r - 14);
+
+      // Kim điện kế
+      const clamped = Math.max(-0.95, Math.min(0.95, needleAngle));
+      const aRad = clamped - Math.PI / 2;
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + 8);
+      ctx.lineTo(cx + (r - 12) * Math.cos(aRad), cy + (r - 12) * Math.sin(aRad));
+      ctx.stroke();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath(); ctx.arc(cx, cy + 6, 5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawMagnet(ctx, x, y, w, h, flipped = false) {
+      const leftN = !flipped;
+      // Nửa trái
+      ctx.fillStyle = leftN ? '#dc2626' : '#2563eb';
+      ctx.fillRect(x - w / 2, y - h / 2, w / 2, h);
+      // Nửa phải
+      ctx.fillStyle = leftN ? '#2563eb' : '#dc2626';
+      ctx.fillRect(x, y - h / 2, w / 2, h);
+      // Viền
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+      ctx.strokeRect(x - w / 2, y - h / 2, w, h);
+      // Chữ N / S
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(leftN ? 'N' : 'S', x - w / 4, y + 6);
+      ctx.fillText(leftN ? 'S' : 'N', x + w / 4, y + 6);
+    }
+
+    function drawCoil(ctx, x, y, w, h, turns = 7) {
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
+      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 8); ctx.fill(); ctx.stroke();
+      const step = w / (turns + 1);
+      for (let i = 1; i <= turns; i++) {
+        const tx = x - w / 2 + i * step;
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(tx, y, 7, h / 2, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+
+    /* ---------- 3. LAB 0: KHỞI ĐỘNG (LỚP 7 & ĐINAMO) ---------- */
+    const l0 = { mode: 'g7', sw: true, speed: 50, ang: 0 };
+
+    function setLab0Mode(m) {
+      l0.mode = m;
+      document.getElementById('btn-l0-g7').classList.toggle('active', m === 'g7');
+      document.getElementById('btn-l0-g9').classList.toggle('active', m === 'g9');
+      document.getElementById('l0-ctrl-g7').style.display = m === 'g7' ? 'flex' : 'none';
+      document.getElementById('l0-ctrl-g9').style.display = m === 'g9' ? 'flex' : 'none';
+    }
+    function toggleLab0Switch() {
+      l0.sw = !l0.sw;
+      const b = document.getElementById('btn-l0-sw');
+      b.classList.toggle('active', l0.sw);
+      b.textContent = '🔌 Công tắc K: ' + (l0.sw ? 'ĐANG ĐÓNG' : 'ĐANG MỞ');
+    }
+    function updateLab0Speed() {
+      l0.speed = parseInt(document.getElementById('l0-speed').value, 10);
+      document.getElementById('l0-speed-val').textContent = l0.speed + '%';
+    }
+
+    function drawLab0(dt) {
+      const c = document.getElementById('canvas-lab0');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      drawGrid(ctx, c.width, c.height);
+
+      if (l0.mode === 'g7') {
+        // Mạch nam châm điện hút đinh sắt
+        ctx.strokeStyle = l0.sw ? '#38bdf8' : '#475569'; ctx.lineWidth = 3.5;
+        ctx.strokeRect(110, 110, 220, 130);
+        // Nguồn & Công tắc
+        ctx.fillStyle = '#0b1220'; ctx.fillRect(195, 225, 50, 30);
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(212, 226); ctx.lineTo(212, 254); ctx.stroke();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(228, 232); ctx.lineTo(228, 248); ctx.stroke();
+        // Lõi thép + cuộn dây
+        ctx.fillStyle = '#64748b'; ctx.fillRect(150, 95, 140, 30);
+        drawCoil(ctx, 220, 110, 120, 44, 6);
+        // Đường sức từ khi đóng K
+        if (l0.sw) {
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+          [40, 72].forEach(ry => {
+            ctx.beginPath(); ctx.ellipse(220, 110, 110 + ry * 0.5, ry, 0, 0, Math.PI * 2); ctx.stroke();
+          });
+          ctx.setLineDash([]);
+        }
+        // Đinh sắt bị hút lên hoặc nằm dưới khay
+        const nailX = l0.sw ? 315 : 470;
+        const nailY = l0.sw ? 110 : 230;
+        ctx.fillStyle = '#cbd5e1';
+        for (let i = -2; i <= 2; i++) {
+          ctx.fillRect(nailX + i * 10, nailY + (i % 2) * 8, 24, 5);
+        }
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(l0.sw ? '⚡ Có dòng điện → Sinh từ trường hút đinh sắt!' : 'Công tắc mở → Mất từ trường, đinh sắt rơi xuống', 330, 38);
+      } else {
+        // Đinamo xe đạp
+        l0.ang += (l0.speed / 100) * dt * 8;
+        // Bánh xe quay
+        ctx.save(); ctx.translate(150, 185); ctx.rotate(l0.ang);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 2;
+        for (let k = 0; k < 8; k++) {
+          const a = (k * Math.PI) / 4;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(74 * Math.cos(a), 74 * Math.sin(a)); ctx.stroke();
+        }
+        ctx.restore();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Bánh xe đạp', 150, 286);
+
+        // Đinamo (Nam châm quay + cuộn dây)
+        ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(245, 110, 125, 120, 12); ctx.fill(); ctx.stroke();
+        ctx.save(); ctx.translate(308, 150); ctx.rotate(l0.ang * 2.5);
+        drawMagnet(ctx, 0, 0, 62, 20, false);
+        ctx.restore();
+        drawCoil(ctx, 308, 202, 74, 24, 5);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('Đinamo xe đạp', 308, 250);
+
+        // Dây dẫn tới bóng đèn
+        ctx.strokeStyle = l0.speed > 0 ? '#fde047' : '#475569'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(370, 195); ctx.lineTo(500, 195); ctx.lineTo(500, 155); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(370, 212); ctx.lineTo(540, 212); ctx.lineTo(540, 155); ctx.stroke();
+
+        // Bóng đèn phát sáng theo tốc độ
+        const br = l0.speed / 100;
+        if (br > 0.05) {
+          const g = ctx.createRadialGradient(520, 128, 6, 520, 128, 56 * br + 15);
+          g.addColorStop(0, `rgba(253, 224, 71, ${0.85 * br})`);
+          g.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(520, 128, 56 * br + 15, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = br > 0.05 ? '#fef08a' : '#1e293b';
+        ctx.strokeStyle = br > 0.05 ? '#f59e0b' : '#64748b'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(520, 128, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.fillText(br > 0.05 ? '💡 Đèn sáng!' : '⚫ Đèn tắt', 520, 88);
+      }
+    }
+
+    /* ---------- 4. LAB 1: HÌNH 14.1 & 14.2 (KÉO THẢ NAM CHÂM) ---------- */
+    const l1 = {
+      magX: 495, targetX: null, prevX: 495, flipped: false,
+      dragging: false, dragOffsetX: 0, needle: 0, currDir: 0
+    };
+
+    function lab1AutoMove(act) {
+      if (act === 'in') l1.targetX = 275;
+      else if (act === 'out') l1.targetX = 530;
+      else l1.targetX = null;
+    }
+    function lab1FlipPoles() { l1.flipped = !l1.flipped; }
+
+    function initLab1Drag() {
+      const c = document.getElementById('canvas-lab1');
+      if (!c) return;
+      const getX = e => {
+        const r = c.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        return ((clientX - r.left) / r.width) * c.width;
+      };
+      const start = e => {
+        const x = getX(e);
+        if (Math.abs(x - l1.magX) < 85) {
+          l1.dragging = true; l1.targetX = null; l1.dragOffsetX = x - l1.magX;
+          c.style.cursor = 'grabbing';
+        }
+      };
+      const move = e => {
+        if (!l1.dragging) return;
+        e.preventDefault();
+        l1.magX = Math.max(255, Math.min(565, getX(e) - l1.dragOffsetX));
+      };
+      const end = () => { l1.dragging = false; c.style.cursor = 'grab'; };
+
+      c.addEventListener('mousedown', start);
+      window.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      c.addEventListener('touchstart', start, { passive: false });
+      window.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    function drawLab1(dt) {
+      const c = document.getElementById('canvas-lab1');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      drawGrid(ctx, c.width, c.height);
+
+      if (l1.targetX !== null && !l1.dragging) {
+        const diff = l1.targetX - l1.magX;
+        if (Math.abs(diff) < 2) { l1.magX = l1.targetX; l1.targetX = null; }
+        else l1.magX += Math.sign(diff) * Math.min(Math.abs(diff), 190 * dt);
+      }
+
+      const vel = (l1.magX - l1.prevX) / Math.max(0.008, dt);
+      l1.prevX = l1.magX;
+
+      const dist = Math.max(0, l1.magX - 255);
+      const fluxRatio = Math.max(0, 1 - dist / 340);
+      const fluxLines = Math.round(1 + fluxRatio * 9);
+
+      const sign = l1.flipped ? -1 : 1;
+      const targetNeedle = Math.abs(vel) > 4 ? Math.max(-0.9, Math.min(0.9, (-vel / 220) * (0.4 + fluxRatio) * sign)) : 0;
+      l1.needle += (targetNeedle - l1.needle) * Math.min(1, dt * 12);
+
+      // Dây nối cuộn dây tới điện kế
+      ctx.strokeStyle = Math.abs(l1.needle) > 0.08 ? '#fde047' : '#64748b';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(195, 165); ctx.lineTo(195, 260); ctx.lineTo(105, 260); ctx.lineTo(105, 175); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(275, 165); ctx.lineTo(275, 282); ctx.lineTo(135, 282); ctx.lineTo(135, 175); ctx.stroke();
+
+      // Đường sức từ quanh nam châm
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)'; ctx.lineWidth = 1.6;
+      [34, 62, 92].forEach(ry => {
+        ctx.beginPath(); ctx.ellipse(l1.magX, 130, 95 + ry * 0.6, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      });
+
+      // Cuộn dây dẫn & Điện kế
+      drawCoil(ctx, 235, 130, 105, 76, 7);
+      drawGalvanometer(ctx, 110, 125, 56, l1.needle, 'ĐIỆN KẾ');
+      drawMagnet(ctx, l1.magX, 130, 130, 36, l1.flipped);
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Cuộn dây dẫn', 235, 78);
+      ctx.fillText('⟷ Kéo nam châm', l1.magX, 172);
+
+      document.getElementById('l1-flux').textContent = fluxLines + ' đường';
+      document.getElementById('l1-dflux').textContent = vel < -5 ? 'Tăng lên ⬆️' : (vel > 5 ? 'Giảm đi ⬇️' : 'Không đổi');
+      document.getElementById('l1-galv').textContent = l1.needle > 0.08 ? 'Lệch phải (+)' : (l1.needle < -0.08 ? 'Lệch trái (−)' : 'Chỉ vạch 0');
+      document.getElementById('l1-curr').textContent = Math.abs(l1.needle) > 0.08 ? '⚡ CÓ DÒNG CẢM ỨNG' : 'Không có';
+    }
+
+    /* ---------- 5. LAB 2: HÌNH 14.3 (NAM CHÂM ĐIỆN ĐÓNG/MỞ K) ---------- */
+    const l2 = { closed: false, magStrength: 0, needle: 0 };
+
+    function toggleLab2Switch() {
+      l2.closed = !l2.closed;
+      const b = document.getElementById('btn-l2-sw');
+      b.classList.toggle('active', l2.closed);
+      b.classList.toggle('orange-active', !l2.closed);
+      b.textContent = l2.closed ? '🔌 Mở công tắc K (5)' : '🔌 Đóng công tắc K (5)';
+    }
+
+    function drawLab2(dt) {
+      const c = document.getElementById('canvas-lab2');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      drawGrid(ctx, c.width, c.height);
+
+      const targetS = l2.closed ? 1 : 0;
+      const prevS = l2.magStrength;
+      l2.magStrength += (targetS - l2.magStrength) * Math.min(1, dt * 3.8);
+      const dS = (l2.magStrength - prevS) / Math.max(0.008, dt);
+
+      const targetNeedle = Math.abs(dS) > 0.05 ? Math.max(-0.85, Math.min(0.85, dS * 0.45)) : 0;
+      l2.needle += (targetNeedle - l2.needle) * Math.min(1, dt * 10);
+
+      // Mạch cuộn dây dẫn (1) + Điện kế (4)
+      ctx.strokeStyle = Math.abs(l2.needle) > 0.07 ? '#fde047' : '#64748b'; ctx.lineWidth = 3;
+      ctx.strokeRect(110, 125, 220, 120);
+      drawGalvanometer(ctx, 110, 185, 52, l2.needle, '(4) ĐIỆN KẾ');
+      drawCoil(ctx, 330, 145, 96, 70, 6);
+
+      // Mạch nam châm điện (2) + Nguồn (3) + Công tắc (5)
+      ctx.strokeStyle = l2.closed ? '#38bdf8' : '#475569'; ctx.lineWidth = 3;
+      ctx.strokeRect(475, 145, 235, 115);
+      // Lõi thép & cuộn nam châm điện (2)
+      ctx.fillStyle = '#475569'; ctx.fillRect(425, 130, 110, 30);
+      drawCoil(ctx, 480, 145, 96, 60, 6);
+
+      // Đường sức từ sinh ra khi magStrength > 0.05
+      if (l2.magStrength > 0.05) {
+        ctx.strokeStyle = `rgba(56, 189, 248, ${0.75 * l2.magStrength})`;
+        ctx.lineWidth = 2;
+        [30, 56, 82].forEach(ry => {
+          ctx.beginPath(); ctx.ellipse(415, 145, 125 * l2.magStrength + 30, ry * l2.magStrength + 10, 0, 0, Math.PI * 2); ctx.stroke();
+        });
+      }
+
+      // Nguồn (3) & Công tắc (5)
+      ctx.fillStyle = '#0b1220'; ctx.fillRect(685, 180, 45, 42);
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(695, 192); ctx.lineTo(725, 192); ctx.stroke();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(702, 208); ctx.lineTo(718, 208); ctx.stroke();
+
+      ctx.fillStyle = '#0b1220'; ctx.fillRect(555, 245, 50, 26);
+      ctx.strokeStyle = l2.closed ? '#34d399' : '#f87171'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(560, 260); ctx.lineTo(l2.closed ? 600 : 592, l2.closed ? 260 : 240); ctx.stroke();
+
+      // Nhãn 5 bộ phận chuẩn Hình 14.3
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('(1) Cuộn dây dẫn', 330, 95);
+      ctx.fillText('(2) Nam châm điện', 485, 95);
+      ctx.fillText('(3) Nguồn', 755, 204);
+      ctx.fillText('(5) Công tắc K', 580, 286);
+
+      const cap = document.getElementById('l2-caption');
+      if (Math.abs(dS) > 0.08) {
+        cap.textContent = dS > 0
+          ? '⚡ Vừa ĐÓNG K: Đường sức từ đang TĂNG ⇒ Kim điện kế (4) lệch sang phải!'
+          : '⚡ Vừa MỞ K: Đường sức từ đang GIẢM ⇒ Kim điện kế (4) lệch sang trái!';
+      } else {
+        cap.textContent = l2.closed
+          ? 'Công tắc K đã đóng ổn định: Số đường sức từ không đổi ⇒ Kim điện kế trở về vạch 0.'
+          : 'Công tắc K đang mở: Không có từ trường ⇒ Kim điện kế chỉ vạch 0.';
+      }
+    }
+
+    /* ---------- 6. LAB 3: HÌNH 14.4 & 14.5 (NAM CHÂM QUAY & 2 LED) ---------- */
+    const l3 = { speed: 1.4, angle: 0 };
+
+    function lab3SetSpeed(v) {
+      l3.speed = v;
+      document.getElementById('l3-spd').value = v;
+      updateLab3Label();
+    }
+    function lab3SliderChange() {
+      l3.speed = parseFloat(document.getElementById('l3-spd').value);
+      updateLab3Label();
+    }
+    function lab3Step45() {
+      l3.speed = 0; document.getElementById('l3-spd').value = 0;
+      l3.angle += Math.PI / 4;
+      updateLab3Label();
+    }
+    function updateLab3Label() {
+      const v = l3.speed;
+      document.getElementById('l3-spd-val').textContent = v === 0 ? 'Dừng' : (v < 2.2 ? 'Chậm' : (v < 5 ? 'Vừa' : 'Nhanh'));
+    }
+
+    function drawLab3(dt) {
+      const c = document.getElementById('canvas-lab3');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      drawGrid(ctx, c.width, c.height);
+
+      l3.angle += l3.speed * dt;
+      const emf = l3.speed > 0 ? Math.sin(l3.angle) * Math.min(1, l3.speed / 1.5) : 0;
+      const redOn = emf > 0.15;
+      const yelOn = emf < -0.15;
+
+      // Thanh nam châm quay (trái)
+      ctx.save();
+      ctx.translate(155, 165);
+      ctx.rotate(l3.angle);
+      drawMagnet(ctx, 0, 0, 124, 34, false);
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(155, 165, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('(2) Nam châm quay', 155, 260);
+
+      // Cuộn dây dẫn (giữa)
+      drawCoil(ctx, 330, 165, 92, 82, 6);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillText('(1) Cuộn dây kín', 330, 232);
+
+      // Sơ đồ Hình 14.5: 2 LED Đỏ (Đ1) và Vàng (Đ2) mắc song song ngược cực (phải)
+      ctx.strokeStyle = (redOn || yelOn) ? '#38bdf8' : '#475569'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(376, 130); ctx.lineTo(445, 130); ctx.lineTo(445, 105); ctx.lineTo(595, 105); ctx.lineTo(595, 225); ctx.lineTo(445, 225); ctx.lineTo(445, 200); ctx.lineTo(376, 200); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(445, 165); ctx.lineTo(595, 165); ctx.stroke();
+
+      // LED Đỏ Đ1 (nhánh trên)
+      if (redOn) {
+        const g = ctx.createRadialGradient(520, 105, 4, 520, 105, 34);
+        g.addColorStop(0, 'rgba(239, 68, 68, 0.9)'); g.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(520, 105, 34, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = redOn ? '#ef4444' : '#334155'; ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(520, 105, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.fillText('Đ₁ (Đỏ)', 520, 80);
+
+      // LED Vàng Đ2 (nhánh giữa)
+      if (yelOn) {
+        const g = ctx.createRadialGradient(520, 165, 4, 520, 165, 34);
+        g.addColorStop(0, 'rgba(250, 204, 21, 0.9)'); g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(520, 165, 34, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = yelOn ? '#facc15' : '#334155'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(520, 165, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.fillText('Đ₂ (Vàng)', 520, 198);
+
+      ctx.fillStyle = '#fde047'; ctx.fillText('A', 432, 134); ctx.fillText('B', 608, 134);
+
+      document.getElementById('l3-led1').textContent = redOn ? '🔴 SÁNG RỰC (A → B)' : 'Tắt';
+      document.getElementById('l3-led2').textContent = yelOn ? '🟡 SÁNG RỰC (B → A)' : 'Tắt';
+    }
+
+    /* ---------- 7. LAB 4: HÌNH 14.6 (CUỘN DÂY MỀM THAY ĐỔI TIẾT DIỆN) ---------- */
+    const l4 = { area: 100, targetArea: 100, prevArea: 100, needle: 0 };
+
+    function lab4Squeeze(sq) {
+      l4.targetArea = sq ? 28 : 100;
+    }
+    function lab4AreaSlider() {
+      l4.targetArea = parseInt(document.getElementById('l4-area').value, 10);
+      l4.area = l4.targetArea;
+    }
+
+    function drawLab4(dt) {
+      const c = document.getElementById('canvas-lab4');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      drawGrid(ctx, c.width, c.height);
+
+      l4.area += (l4.targetArea - l4.area) * Math.min(1, dt * 6);
+      const dA = (l4.area - l4.prevArea) / Math.max(0.008, dt);
+      l4.prevArea = l4.area;
+
+      const targetNeedle = Math.abs(dA) > 2 ? Math.max(-0.85, Math.min(0.85, dA / 120)) : 0;
+      l4.needle += (targetNeedle - l4.needle) * Math.min(1, dt * 10);
+
+      document.getElementById('l4-area').value = Math.round(l4.area);
+      document.getElementById('l4-area-val').textContent = Math.round(l4.area) + '%';
+      const lines = Math.max(1, Math.round((l4.area / 100) * 7));
+      document.getElementById('l4-flux').textContent = lines + ' đường';
+      document.getElementById('l4-galv').textContent = l4.needle < -0.07 ? 'Lệch trái (−)' : (l4.needle > 0.07 ? 'Lệch phải (+)' : 'Vạch 0');
+
+      // Kẹp giữ (4) & Thanh nam châm (2)
+      ctx.fillStyle = '#475569'; ctx.fillRect(460, 240, 120, 14); ctx.fillRect(514, 155, 12, 85);
+      drawMagnet(ctx, 520, 145, 130, 36, false);
+
+      // Đường sức từ đi từ nam châm sang trái
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)'; ctx.lineWidth = 1.6;
+      for (let i = -3; i <= 3; i++) {
+        const y = 145 + i * 16;
+        ctx.beginPath(); ctx.moveTo(455, y); ctx.lineTo(250, y); ctx.stroke();
+      }
+
+      // Cuộn dây dẫn mềm (1) co giãn theo l4.area
+      const coilH = 26 + (l4.area / 100) * 86;
+      ctx.strokeStyle = Math.abs(l4.needle) > 0.07 ? '#fde047' : '#64748b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(320, 145 + coilH / 2); ctx.lineTo(320, 260); ctx.lineTo(120, 260); ctx.lineTo(120, 198); ctx.stroke();
+      drawCoil(ctx, 320, 145, 76, coilH, 5);
+      drawGalvanometer(ctx, 120, 145, 54, l4.needle, '(3) ĐIỆN KẾ');
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('(1) Cuộn dây mềm', 320, 74);
+      ctx.fillText('(2) Nam châm', 520, 114);
+      ctx.fillText('(4) Kẹp giữ', 520, 272);
+    }
+
+    /* ---------- 8. LAB 5: SIÊU MÔ PHỎNG MÁY PHÁT ĐIỆN XOAY CHIỀU (H14.7, 14.8, 14.9) ---------- */
+    const l5 = { way: 1, playing: true, angle: 0, speed: 2, turns: 3 };
+
+    function setLab5Way(w) {
+      l5.way = w;
+      document.getElementById('btn-l5-c1').classList.toggle('active', w === 1);
+      document.getElementById('btn-l5-c2').classList.toggle('active', w === 2);
+      document.getElementById('l5-caption').textContent = w === 1
+        ? 'Cách 1 (Hình 14.8–14.9): Khung dây quay trong từ trường đều; hai vành khuyên đồng & hai chổi quét lá đồng dẫn dòng ra mạch ngoài không bị xoắn dây.'
+        : 'Cách 2 (Trang 71 SGK): Nam châm quay trước cuộn dây đứng yên cũng làm số đường sức từ qua tiết diện cuộn dây tăng giảm luân phiên sinh ra dòng điện xoay chiều!';
+    }
+    function lab5TogglePlay() {
+      l5.playing = !l5.playing;
+      const b = document.getElementById('btn-l5-play');
+      b.classList.toggle('active', l5.playing);
+      b.textContent = l5.playing ? '⏸ Tạm dừng' : '▶️ Chạy tiếp';
+    }
+    function lab5SetAngle(deg) {
+      l5.playing = false;
+      document.getElementById('btn-l5-play').textContent = '▶️ Chạy tiếp';
+      document.getElementById('btn-l5-play').classList.remove('active');
+      l5.angle = (deg * Math.PI) / 180;
+    }
+    function lab5QuickSpeed(mode) {
+      l5.speed = mode === 'fast' ? 12 : 1.8;
+      document.getElementById('l5-spd').value = l5.speed;
+      l5.playing = true;
+      document.getElementById('btn-l5-play').textContent = '⏸ Tạm dừng';
+      document.getElementById('btn-l5-play').classList.add('active');
+      lab5UpdateParams();
+    }
+    function lab5UpdateParams() {
+      l5.speed = parseFloat(document.getElementById('l5-spd').value);
+      l5.turns = parseInt(document.getElementById('l5-turns').value, 10);
+      document.getElementById('l5-spd-val').textContent = l5.speed < 4 ? 'Quay chậm (thấy 2 LED luân phiên)' : (l5.speed < 9 ? 'Quay vừa' : 'Quay nhanh (sáng liên tục)');
+      document.getElementById('l5-turns-val').textContent = l5.turns + ' vòng';
+    }
+
+    function drawLab5(dt) {
+      const c = document.getElementById('canvas-lab5');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      drawGrid(ctx, c.width, c.height);
+
+      if (l5.playing) l5.angle += l5.speed * dt;
+      const flux = Math.cos(l5.angle); // 0° -> cực đại 1, 90° -> 0
+      const curr = Math.sin(l5.angle) * (l5.turns / 3);
+      const isFast = l5.speed >= 9;
+      const redLit = isFast || curr > 0.12;
+      const yelLit = isFast || curr < -0.12;
+
+      // === BÊN TRÁI: MÔ HÌNH 3D GIẢ LẬP ===
+      if (l5.way === 1) {
+        // 2 cực nam châm N (trái, đỏ) và S (phải, xanh)
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(30, 80, 56, 110);
+        ctx.fillStyle = '#2563eb'; ctx.fillRect(340, 80, 56, 110);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('N', 58, 142); ctx.fillText('S', 368, 142);
+
+        // Đường sức từ đều N -> S
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)'; ctx.lineWidth = 1.6;
+        for (let y = 96; y <= 176; y += 20) {
+          ctx.beginPath(); ctx.moveTo(86, y); ctx.lineTo(340, y); ctx.stroke();
+        }
+
+        // Khung dây đồng quay (phối cảnh)
+        const cx = 213, cy = 135;
+        const projW = 72 * Math.sin(l5.angle);
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2 + l5.turns * 0.7;
+        ctx.beginPath();
+        ctx.moveTo(cx - projW, cy - 42);
+        ctx.lineTo(cx + projW, cy - 42);
+        ctx.lineTo(cx + projW, cy + 42);
+        ctx.lineTo(cx - projW, cy + 42);
+        ctx.closePath(); ctx.stroke();
+
+        // Hai vành khuyên đồng & hai chổi quét lá đồng (dưới khung dây)
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(cx, 232, 24, 9, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, 260, 24, 9, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(cx - 42, 227, 18, 10); ctx.fillRect(cx + 24, 255, 18, 10);
+
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 11.5px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('Hai vành khuyên đồng', cx, 290);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText('Chổi quét', cx - 68, 236); ctx.fillText('Chổi quét', cx + 72, 264);
+
+        // Dây ra 2 đèn LED Đỏ – Vàng
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(cx - 42, 232); ctx.lineTo(80, 232); ctx.lineTo(80, 335); ctx.lineTo(345, 335); ctx.lineTo(345, 260); ctx.lineTo(cx + 42, 260); ctx.stroke();
+      } else {
+        // Cách 2: Nam châm quay trước cuộn dây đứng yên
+        ctx.save(); ctx.translate(150, 155); ctx.rotate(l5.angle);
+        drawMagnet(ctx, 0, 0, 120, 34, false);
+        ctx.restore();
+        drawCoil(ctx, 305, 155, 92, 84, 5 + l5.turns);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(305, 198); ctx.lineTo(305, 335); ctx.lineTo(120, 335); ctx.lineTo(120, 260); ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Nam châm quay', 150, 235);
+        ctx.fillText('Cuộn dây đứng yên', 305, 98);
+      }
+
+      // 2 đèn LED ở mạch ngoài (dưới)
+      [165, 260].forEach((lx, idx) => {
+        const isRed = idx === 0;
+        const on = isRed ? redLit : yelLit;
+        const col = isRed ? '#ef4444' : '#facc15';
+        if (on) {
+          ctx.fillStyle = isRed ? 'rgba(239,68,68,0.35)' : 'rgba(250,204,21,0.35)';
+          ctx.beginPath(); ctx.arc(lx, 335, 26, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = on ? col : '#1e293b'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(lx, 335, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(isRed ? 'LED Đỏ Đ₁' : 'LED Vàng Đ₂', lx, 368);
+      });
+
+      // === BÊN PHẢI: 2 ĐỒ THỊ ĐỒNG BỘ (TỪ THÔNG & DÒNG XOAY CHIỀU H14.7) ===
+      // 1. Cột Từ thông
+      ctx.fillStyle = '#111a2e'; ctx.strokeStyle = '#26344d'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(430, 20, 390, 96, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('TỪ THÔNG (Số đường sức từ xuyên qua khung dây):', 446, 44);
+      ctx.fillStyle = '#070c18'; ctx.fillRect(446, 58, 358, 26);
+      const fluxW = Math.abs(flux) * 358;
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(446, 58, fluxW, 26);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 11.5px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('Mức từ thông: ' + Math.round(Math.abs(flux) * 100) + '% (tăng – giảm luân phiên)', 446, 102);
+
+      // 2. Đồ thị i(t) hình sin chuẩn Hình 14.7 SGK
+      ctx.fillStyle = '#111a2e'; ctx.strokeStyle = '#26344d';
+      ctx.beginPath(); ctx.roundRect(430, 132, 390, 238, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('ĐỒ THỊ CƯỜNG ĐỘ DÒNG XOAY CHIỀU i(t) – HÌNH 14.7', 446, 154);
+
+      const gx0 = 468, gy0 = 252, gw = 330, gh = 72;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx0, gy0 - gh - 12); ctx.lineTo(gx0, gy0 + gh + 12); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + gw, gy0); ctx.stroke();
+
+      // Nhãn trục t (0, 5, 10, 15, 20, 25, 30 x 10^-3 s)
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      [0, 5, 10, 15, 20, 25, 30].forEach((ms, i) => {
+        const tx = gx0 + (i / 6) * (gw - 20);
+        ctx.fillText(ms, tx, gy0 + 16);
+      });
+      ctx.fillText('t (×10⁻³ s)', gx0 + gw - 30, gy0 + 34);
+      ctx.fillText('i (A)', gx0 - 16, gy0 - gh - 2);
+
+      // Đường cong hình sin (1.5 chu kì = 30 ms)
+      const amp = (gh * 0.78) * (l5.turns / 5 + 0.35);
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let px = 0; px <= gw - 20; px += 2) {
+        const phase = (px / (gw - 20)) * 3 * Math.PI;
+        const py = gy0 - Math.sin(phase) * Math.min(gh - 4, amp);
+        if (px === 0) ctx.moveTo(gx0 + px, py); else ctx.lineTo(gx0 + px, py);
+      }
+      ctx.stroke();
+
+      // Chấm sáng đồng bộ góc quay
+      const normAngle = ((l5.angle % (3 * Math.PI)) + 3 * Math.PI) % (3 * Math.PI);
+      const dotX = gx0 + (normAngle / (3 * Math.PI)) * (gw - 20);
+      const dotY = gy0 - Math.sin(normAngle) * Math.min(gh - 4, amp);
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.arc(dotX, dotY, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+    }
+
+    /* ---------- 9. ĐẤU TRƯỜNG 8 CÂU TRẮC NGHIỆM CHUẨN KHBD ---------- */
+    const ARENA_QS = [
+      { q: 'Câu 1. Điều kiện để xuất hiện dòng điện cảm ứng trong cuộn dây dẫn kín là gì?', tag: 'BIẾT', cls: 'level-know', opts: ['A. Đặt một nam châm mạnh đứng yên ở giữa lòng cuộn dây dẫn kín.', 'B. Số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín biến thiên.', 'C. Cho nam châm và cuộn dây chuyển động cùng chiều với cùng tốc độ.', 'D. Đặt cuộn dây dẫn kín song song với thanh nam châm cố định.'], ans: 'B', exp: 'Điều kiện xuất hiện dòng điện cảm ứng là số đường sức từ xuyên qua tiết diện của cuộn dây dẫn kín biến thiên.' },
+      { q: 'Câu 2. Trong Thí nghiệm 1 (Hình 14.1 SGK), khi đưa cực Bắc của thanh nam châm vĩnh cửu lại gần cuộn dây dẫn theo phương vuông góc với tiết diện cuộn dây thì số đường sức từ xuyên qua tiết diện cuộn dây thay đổi như thế nào?', tag: 'BIẾT', cls: 'level-know', opts: ['A. Tăng lên.', 'B. Giảm đi.', 'C. Không thay đổi.', 'D. Giảm về bằng 0.'], ans: 'A', exp: 'Đưa cực nam châm lại gần làm số đường sức từ xuyên qua tiết diện cuộn dây tăng lên.' },
+      { q: 'Câu 3. Trong Thí nghiệm 2 dùng nam châm điện (Hình 14.3 SGK), khi nào kim điện kế bị lệch khỏi vạch 0?', tag: 'HIỂU', cls: 'level-understand', opts: ['A. Khi công tắc luôn mở.', 'B. Khi công tắc đã đóng lâu và dòng điện qua nam châm điện ổn định.', 'C. Trong khoảng thời gian đóng hoặc mở công tắc.', 'D. Khi tháo rời hoàn toàn nguồn điện khỏi mạch nam châm điện.'], ans: 'C', exp: 'Chỉ trong khoảng thời gian đóng hoặc mở công tắc thì từ trường nam châm điện mới biến thiên làm lệch kim điện kế.' },
+      { q: 'Câu 4. Trong Thí nghiệm 3 (Hình 14.4 và 14.5 SGK), hai đèn LED đỏ và vàng mắc song song ngược cực vào hai đầu cuộn dây kín. Khi quay đều thanh nam châm trước cuộn dây, ta quan sát thấy hiện tượng nào?', tag: 'HIỂU', cls: 'level-understand', opts: ['A. Chỉ có đèn LED đỏ sáng liên tục.', 'B. Chỉ có đèn LED vàng sáng liên tục.', 'C. Cả hai đèn LED đều không sáng.', 'D. Hai đèn LED đỏ và vàng luân phiên sáng, tắt.'], ans: 'D', exp: 'Dòng điện cảm ứng đổi chiều luân phiên nên hai đèn LED mắc ngược cực luân phiên sáng, tắt.' },
+      { q: 'Câu 5. Dòng điện xoay chiều lưới điện gia đình Việt Nam có tần số 50 Hz. Trong 1 giây, chiều của dòng điện này thay đổi bao nhiêu lần?', tag: 'BIẾT', cls: 'level-know', opts: ['A. 25 lần.', 'B. 50 lần.', 'C. 100 lần.', 'D. 200 lần.'], ans: 'C', exp: 'Theo SGK trang 70, dòng điện xoay chiều 50 Hz đổi chiều 100 lần trong 1 giây.' },
+      { q: 'Câu 6. Trong mô hình máy phát điện xoay chiều có khung dây quay trong từ trường đều (Hình 14.9 SGK), bộ phận nào dùng để dẫn dòng điện xoay chiều ra mạch ngoài mà không làm xoắn dây?', tag: 'BIẾT', cls: 'level-know', opts: ['A. Hai công tắc ngắt mở luân phiên.', 'B. Hai vành khuyên bằng đồng và hai chổi quét bằng lá đồng.', 'C. Hai thanh nam châm điện đặt vuông góc nhau.', 'D. Một điện trở biến thiên nối tiếp với đèn LED.'], ans: 'B', exp: 'Bộ hai vành khuyên đồng quay cùng khung và hai chổi quét lá đồng cố định giúp dẫn điện ra mạch ngoài không bị xoắn dây.' },
+      { q: 'Câu 7. Cách làm nào sau đây KHÔNG tạo ra dòng điện xoay chiều trong cuộn dây dẫn kín?', tag: 'HIỂU', cls: 'level-understand', opts: ['A. Cho cuộn dây dẫn kín quay đều trong từ trường của nam châm.', 'B. Cho nam châm quay đều trước cuộn dây dẫn kín đứng yên.', 'C. Giữ cố định cả nam châm vĩnh cửu và cuộn dây dẫn kín cạnh nhau.', 'D. Cho nam châm điện có dòng điện luân phiên đổi chiều đặt sát cuộn dây dẫn kín.'], ans: 'C', exp: 'Giữ cố định cả nam châm và cuộn dây thì số đường sức từ không biến thiên nên không xuất hiện dòng điện.' },
+      { q: 'Câu 8. Khi tìm kiếm video mô phỏng sự biến thiên từ thông trên mạng Internet, hành động nào sau đây thể hiện đúng quy tắc An toàn mạng (ATM1 & ATM4)?', tag: 'ATM1 & ATM4', cls: 'level-nls', opts: ['A. Tải phần mềm mô phỏng từ tệp đính kèm không rõ nguồn gốc trong bình luận mạng xã hội.', 'B. Chia sẻ ngay video “máy phát điện vĩnh cửu miễn phí năng lượng” mà không cần kiểm chứng.', 'C. Bấm vào cửa sổ quảng cáo bật lên để nhận tài liệu Vật lí miễn phí.', 'D. Chọn video từ kênh giáo dục uy tín, đối chiếu với SGK/PhET và chỉ dùng phần mềm từ nguồn chính thống.'], ans: 'D', exp: 'Luôn kiểm chứng ít nhất 02 nguồn giáo dục uy tín (ATM1) và chỉ dùng phần mềm từ nguồn chính thống (ATM4).' }
+    ];
+    let arenaAns = {};
+
+    function renderArenaQuiz() {
+      document.getElementById('arena-quiz-list').innerHTML = ARENA_QS.map((item, i) => `
+        <div class="quiz-card" id="aq-${i}">
+          <div class="quiz-q-text"><span class="level-tag ${item.cls}">${item.tag}</span>${item.q}</div>
+          <div class="options-grid">
+            ${item.opts.map(op => `<button type="button" class="option-btn" onclick="pickArena(${i}, '${op.charAt(0)}', this)">${op}</button>`).join('')}
+          </div>
+          <div class="quiz-feedback" id="afb-${i}"></div>
+        </div>`).join('');
+      updateArenaStats();
+    }
+    function pickArena(i, letter, btn) {
+      const item = ARENA_QS[i];
+      const card = document.getElementById('aq-' + i);
+      const fb = document.getElementById('afb-' + i);
+      card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      const ok = letter === item.ans;
+      arenaAns[i] = ok;
+      if (ok) {
+        btn.classList.add('correct');
+        fb.className = 'quiz-feedback show ok';
+        fb.innerHTML = '🎉 <strong>Chính xác!</strong> ' + item.exp;
+        playSound(true);
+      } else {
+        btn.classList.add('wrong');
+        card.querySelectorAll('.option-btn').forEach(b => { if (b.textContent.trim().startsWith(item.ans + '.')) b.classList.add('correct'); });
+        fb.className = 'quiz-feedback show err';
+        fb.innerHTML = '❌ <strong>Chưa chính xác!</strong> Đáp án đúng là <strong>' + item.ans + '</strong>. ' + item.exp;
+        playSound(false);
+      }
+      updateArenaStats();
+    }
+    function updateArenaStats() {
+      const ks = Object.keys(arenaAns);
+      document.getElementById('arena-done').textContent = ks.length;
+      document.getElementById('arena-score').textContent = ks.filter(k => arenaAns[k]).length;
+      document.getElementById('arena-progress').style.width = ((ks.length / ARENA_QS.length) * 100) + '%';
+    }
+    function resetArenaQuiz() { arenaAns = {}; renderArenaQuiz(); }
+
+    /* ---------- 10. KHO TƯ LIỆU & VIDEO (NHÚNG SẴN + XUẤT FILE HTML ĐÓNG GÓI) ---------- */
+    const LS_KEY = 'khtn9_bai14_resources_v1';
+
+    /* BEGIN_EMBEDDED_RESOURCES */
+    const EMBEDDED_RESOURCES = {
+      videos: [
+        { id: 'yt_14_1', title: 'Thí nghiệm Cảm ứng điện từ Faraday (Nam châm & Cuộn dây)', url: 'https://www.youtube.com/watch?v=vwIdZjjd8fo', videoId: 'vwIdZjjd8fo' },
+        { id: 'yt_14_2', title: 'Nguyên tắc tạo dòng điện xoay chiều & Bộ vành khuyên – chổi quét', url: 'https://www.youtube.com/watch?v=gQyamjPrw-U', videoId: 'gQyamjPrw-U' },
+        { id: 'yt_14_3', title: 'Ứng dụng Cảm ứng điện từ trong đời sống (Thủy điện, Bếp từ, Sạc không dây)', url: 'https://www.youtube.com/watch?v=20Vb6hlLQSg', videoId: '20Vb6hlLQSg' }
+      ],
+      webs: [
+        { id: 'web_14_1', title: 'PhET – Phòng thí nghiệm điện từ Faraday (Tiếng Việt)', url: 'https://phet.colorado.edu/vi/simulations/faradays-electromagnetic-lab', host: 'phet.colorado.edu' },
+        { id: 'web_14_2', title: 'PhET – Máy phát điện (Generator)', url: 'https://phet.colorado.edu/vi/simulations/generator', host: 'phet.colorado.edu' },
+        { id: 'web_14_3', title: 'Azota – Nền tảng luyện tập & chấm trắc nghiệm trực tuyến', url: 'https://azota.vn', host: 'azota.vn' },
+        { id: 'web_14_4', title: 'Google Forms – Phiếu kiểm tra & nộp bài trực tuyến', url: 'https://docs.google.com/forms', host: 'docs.google.com' }
+      ]
+    };
+    /* END_EMBEDDED_RESOURCES */
+
+    let videoList = [], webLinkList = [];
+    function parseYoutubeId(u) {
+      const m = (u || '').trim().match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+      return m ? m[1] : null;
+    }
+    function normalizeUrl(raw) {
+      let u = (raw || '').trim();
+      if (!u) return null;
+      if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      try { return new URL(u).href; } catch (e) { return null; }
+    }
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function loadStoredResources() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          videoList = Array.isArray(p.videos) ? p.videos : EMBEDDED_RESOURCES.videos.map(x => ({ ...x }));
+          webLinkList = Array.isArray(p.webs) ? p.webs : EMBEDDED_RESOURCES.webs.map(x => ({ ...x }));
+        } else {
+          videoList = EMBEDDED_RESOURCES.videos.map(x => ({ ...x }));
+          webLinkList = EMBEDDED_RESOURCES.webs.map(x => ({ ...x }));
+        }
+      } catch (e) {
+        videoList = EMBEDDED_RESOURCES.videos.map(x => ({ ...x }));
+        webLinkList = EMBEDDED_RESOURCES.webs.map(x => ({ ...x }));
+      }
+      updateBadges(); renderVideos(); renderWebLinks();
+    }
+    function persistResources() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ videos: videoList, webs: webLinkList })); } catch (e) {}
+      updateBadges();
+    }
+    function resetToDefaultResources() {
+      videoList = EMBEDDED_RESOURCES.videos.map(x => ({ ...x }));
+      webLinkList = EMBEDDED_RESOURCES.webs.map(x => ({ ...x }));
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      updateBadges(); renderVideos(); renderWebLinks();
+      showNotice('notice-yt', '✅ Đã khôi phục danh sách tư liệu mặc định!', false);
+    }
+    function exportStandaloneHtml() {
+      try {
+        stopPlayer();
+        const rawDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const block =
+          '/* BEGIN_EMBEDDED_RESOURCES */\n' +
+          '    const EMBEDDED_RESOURCES = ' + JSON.stringify({ videos: videoList, webs: webLinkList }, null, 2) + ';\n' +
+          '    /* END_EMBEDDED_RESOURCES */';
+        const updated = rawDoc.replace(/\/\* BEGIN_EMBEDDED_RESOURCES \*\/[\s\S]*?\/\* END_EMBEDDED_RESOURCES \*\//, block);
+        const blob = new Blob([updated], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Bai14_CamUngDienTu_DongGoi.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showNotice('notice-yt', '🎉 Đã tải về file "Bai14_CamUngDienTu_DongGoi.html" chứa trọn bộ tư liệu!', false);
+      } catch (e) {
+        showNotice('notice-yt', '⚠️ Không thể xuất file tự động trên trình duyệt này.', true);
+      }
+    }
+    function updateBadges() {
+      document.getElementById('nav-total-count').textContent = videoList.length + webLinkList.length;
+      document.getElementById('yt-badge-count').textContent = videoList.length + ' video';
+      document.getElementById('web-badge-count').textContent = webLinkList.length + ' trang web';
+    }
+    function openResourceModal() { document.getElementById('resource-modal').classList.add('open'); renderVideos(); renderWebLinks(); }
+    function closeResourceModal() { document.getElementById('resource-modal').classList.remove('open'); stopPlayer(); }
+    function handleBackdropClick(e) { if (e.target.id === 'resource-modal') closeResourceModal(); }
+    function stopPlayer() { document.getElementById('yt-player-iframe').src = ''; document.getElementById('player-stage').classList.remove('active'); }
+    function showNotice(id, msg, err) {
+      const el = document.getElementById(id);
+      el.textContent = msg; el.style.color = err ? '#dc2626' : '#0f766e'; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3500);
+    }
+    function handleAddVideo() {
+      const tIn = document.getElementById('input-yt-title'), uIn = document.getElementById('input-yt-url');
+      const vid = parseYoutubeId(uIn.value);
+      if (!vid) { showNotice('notice-yt', '⚠️ Link YouTube chưa đúng định dạng!', true); return; }
+      const title = tIn.value.trim() || ('Video bài giảng #' + (videoList.length + 1));
+      const url = uIn.value.trim();
+      videoList.unshift({ id: 'yt_' + Date.now(), title, url, videoId: vid });
+      tIn.value = ''; uIn.value = '';
+      persistResources(); renderVideos(); playVideoItem(vid, title, url);
+      showNotice('notice-yt', '✅ Đã lưu video YouTube vào bài giảng!', false);
+    }
+    function playVideoItem(vid, title, url) {
+      document.getElementById('player-stage').classList.add('active');
+      document.getElementById('yt-player-iframe').src = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0';
+      document.getElementById('player-title').textContent = '🎬 ' + title;
+      document.getElementById('player-ext-link').href = url || ('https://www.youtube.com/watch?v=' + vid);
+    }
+    function removeVideoItem(id) { videoList = videoList.filter(x => x.id !== id); persistResources(); renderVideos(); }
+    function renderVideos() {
+      const box = document.getElementById('list-yt');
+      if (!videoList.length) { box.innerHTML = '<div style="grid-column:1/-1;font-size:0.85rem;color:#64748b;font-style:italic;">Chưa có video YouTube nào.</div>'; return; }
+      box.innerHTML = videoList.map(item => {
+        const jt = item.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const ju = item.url.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<div class="res-item">
+          <img class="res-thumb" src="https://img.youtube.com/vi/${item.videoId}/mqdefault.jpg" alt="Thumbnail" onclick="playVideoItem('${item.videoId}','${jt}','${ju}')" />
+          <div class="res-info">
+            <div class="res-title" title="${esc(item.title)}">${esc(item.title)}</div>
+            <div class="res-actions">
+              <button type="button" class="btn-mini play" onclick="playVideoItem('${item.videoId}','${jt}','${ju}')">▶ Phát</button>
+              <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-mini ext">↗ YouTube</a>
+              <button type="button" class="btn-mini del" onclick="removeVideoItem('${item.id}')">🗑</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function handleAddWebLink() {
+      const tIn = document.getElementById('input-web-title'), uIn = document.getElementById('input-web-url');
+      const valid = normalizeUrl(uIn.value);
+      if (!valid) { showNotice('notice-web', '⚠️ Địa chỉ trang web chưa hợp lệ!', true); return; }
+      let host = ''; try { host = new URL(valid).hostname.replace(/^www\./, ''); } catch (e) {}
+      const title = tIn.value.trim() || host || ('Trang web #' + (webLinkList.length + 1));
+      webLinkList.unshift({ id: 'web_' + Date.now(), title, url: valid, host });
+      tIn.value = ''; uIn.value = '';
+      persistResources(); renderWebLinks();
+      showNotice('notice-web', '✅ Đã lưu link trang web vào kho tư liệu!', false);
+    }
+    function removeWebLink(id) { webLinkList = webLinkList.filter(x => x.id !== id); persistResources(); renderWebLinks(); }
+    function renderWebLinks() {
+      const box = document.getElementById('list-web');
+      if (!webLinkList.length) { box.innerHTML = '<div style="grid-column:1/-1;font-size:0.85rem;color:#64748b;font-style:italic;">Chưa có trang web nào.</div>'; return; }
+      box.innerHTML = webLinkList.map(item => `
+        <div class="res-item">
+          <div class="res-info">
+            <div class="res-title" title="${esc(item.title)}">🌐 ${esc(item.title)}</div>
+            <div class="res-meta">${esc(item.host || item.url)}</div>
+          </div>
+          <div class="res-actions">
+            <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-mini open-web">↗ Mở web</a>
+            <button type="button" class="btn-mini del" onclick="removeWebLink('${item.id}')">🗑</button>
+          </div>
+        </div>`).join('');
+    }
+
+    /* ---------- 11. VÒNG LẶP ANIMATION 60FPS & KHỞI CHẠY ---------- */
+    let lastTs = 0;
+    function loop(ts) {
+      const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+      lastTs = ts;
+      drawLab0(dt);
+      drawLab1(dt);
+      drawLab2(dt);
+      drawLab3(dt);
+      drawLab4(dt);
+      drawLab5(dt);
+      requestAnimationFrame(loop);
+    }
+
+    window.onload = function () {
+      initLab1Drag();
+      lab5UpdateParams();
+      renderArenaQuiz();
+      loadStoredResources();
+      requestAnimationFrame(loop);
+    };
+  </script>
+</body>
+</html>

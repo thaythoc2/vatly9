@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phòng Tập Thuyết Trình KHKT – Mô Hình 3C Kết Nối</title>
+<style>
+  :root {
+    --navy: #163A5F; --blue: #2563EB; --teal: #0F766E; --green: #16A34A;
+    --amber: #D97706; --red: #DC2626; --bg: #F1F5F9; --card: #FFFFFF;
+    --text: #0F172A; --muted: #475569; --border: #CBD5E1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  header {
+    background: linear-gradient(135deg, #102A43 0%, #163A5F 60%, #0F766E 100%);
+    color: #fff; padding: 18px 20px; text-align: center; box-shadow: 0 3px 12px rgba(15,23,42,0.18);
+  }
+  header h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.3px; }
+  header p { font-size: 0.92rem; color: #BAE6FD; margin-top: 4px; }
+  .nav-tabs {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    background: #fff; padding: 12px 16px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .tab-btn {
+    border: 1.5px solid var(--border); background: #F8FAFC; color: var(--navy);
+    padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #EFF6FF; border-color: var(--blue); }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .container { max-width: 1080px; margin: 20px auto; padding: 0 16px 50px; }
+  .panel { display: none; animation: fadeIn 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+  }
+  /* Timer Bar */
+  .timer-box {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    background: linear-gradient(135deg, #EFF6FF, #F0FDF4); border: 2px solid var(--navy);
+  }
+  .clock-display {
+    font-size: 3rem; font-weight: 900; font-variant-numeric: tabular-nums;
+    color: var(--navy); min-width: 170px; text-align: center;
+    background: #fff; padding: 6px 18px; border-radius: 12px; border: 2px solid var(--border);
+  }
+  .clock-display.warn { color: var(--amber); border-color: var(--amber); background: #FFFBEB; }
+  .clock-display.danger { color: var(--red); border-color: var(--red); background: #FEF2F2; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+  .btn {
+    border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 0.92rem;
+    cursor: pointer; transition: transform 0.1s, opacity 0.2s; color: #fff;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-start { background: var(--green); }
+  .btn-pause { background: var(--amber); }
+  .btn-reset { background: var(--muted); }
+  .btn-blue  { background: var(--blue); }
+  .btn-navy  { background: var(--navy); }
+  .btn-red   { background: var(--red); }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+  .mode-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .mode-pill {
+    padding: 5px 12px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--muted);
+  }
+  .mode-pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .progress-wrap { width: 100%; height: 10px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--blue)); transition: width 0.3s; }
+
+  /* Script Steps */
+  .step-card {
+    border-left: 6px solid var(--navy); border-radius: 12px; background: #fff;
+    border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 16px 18px; margin-bottom: 14px; transition: all 0.25s;
+  }
+  .step-card.nguyen { border-left-color: #D97706; }
+  .step-card.bao { border-left-color: #2563EB; }
+  .step-card.both { border-left-color: #0F766E; }
+  .step-card.current { box-shadow: 0 0 0 3px rgba(37,99,235,0.28); background: #F8FAFF; }
+  .step-hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 800; color: #fff; }
+  .bg-nguyen { background: #D97706; } .bg-bao { background: #2563EB; } .bg-both { background: #0F766E; }
+  .bg-poster { background: #163A5F; } .bg-time { background: #475569; }
+  .cue-box {
+    background: #F0FDF4; border: 1px dashed #16A34A; border-radius: 8px;
+    padding: 8px 12px; font-size: 0.88rem; color: #166534; margin-top: 10px;
+  }
+  .speech-text { font-size: 1.02rem; line-height: 1.65; color: #1E293B; }
+  .speech-text strong { color: var(--navy); }
+
+  /* Mock Judge Q&A */
+  .qa-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .filter-btn {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--muted);
+  }
+  .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .flashcard {
+    background: #fff; border: 2px solid var(--navy); border-radius: 16px;
+    padding: 24px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .q-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .q-text { font-size: 1.18rem; font-weight: 800; color: var(--navy); line-height: 1.45; margin-bottom: 16px; }
+  .answer-box {
+    background: #F0FDF4; border-left: 5px solid var(--green); border-radius: 10px;
+    padding: 14px 16px; font-size: 0.98rem; line-height: 1.62; display: none; margin-top: 12px;
+  }
+  .answer-box.show { display: block; animation: fadeIn 0.25s; }
+  .qa-timer { font-weight: 800; color: var(--red); font-size: 1.05rem; }
+
+  /* Golden Numbers Quiz */
+  .num-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .num-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 14px;
+    text-align: center; cursor: pointer; transition: all 0.2s; user-select: none;
+  }
+  .num-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .num-q { font-size: 0.9rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .num-val { font-size: 1.55rem; font-weight: 900; color: var(--navy); }
+  .num-val.hidden { background: #E2E8F0; color: transparent; border-radius: 8px; }
+  .num-hint { font-size: 0.78rem; color: var(--teal); margin-top: 6px; }
+
+  /* Rubric Table */
+  table.rubric { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.94rem; }
+  table.rubric th, table.rubric td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+  table.rubric th { background: var(--navy); color: #fff; text-align: center; }
+  input.score-in {
+    width: 72px; padding: 6px; text-align: center; font-weight: 800; font-size: 1rem;
+    border: 1.5px solid var(--blue); border-radius: 8px; color: var(--navy);
+  }
+  .total-score-box {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    background: #EFF6FF; border: 2px solid var(--blue); border-radius: 12px; padding: 14px 18px; margin-top: 14px;
+  }
+  .total-num { font-size: 2rem; font-weight: 900; color: var(--blue); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PHÒNG TẬP THUYẾT TRÌNH &amp; PHẢN BIỆN KHKT CẤP TỈNH</h1>
+  <p>Dự án: Mô hình 3C Kết nối • Lê Quốc Bảo (8D4) &amp; Dương Khánh Nguyên (9D1) • Đồng bộ Poster 3 cột (40–80–40 cm)</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="openTab('tab-script', this)">⏱️ 1. Tập nói &amp; Bấm giờ (5 phút)</button>
+  <button class="tab-btn" onclick="openTab('tab-qa', this)">🎤 2. Giám khảo hỏi xoáy (20 câu)</button>
+  <button class="tab-btn" onclick="openTab('tab-numbers', this)">🔢 3. Lật thẻ Con số vàng</button>
+  <button class="tab-btn" onclick="openTab('tab-rubric', this)">📋 4. Phiếu chấm thử (100đ)</button>
+</nav>
+
+<div class="container">
+
+  <!-- TAB 1: SCRIPT + LIVE TIMER -->
+  <section id="tab-script" class="panel active">
+    <div class="card timer-box">
+      <div>
+        <div class="mode-pills">
+          <button class="mode-pill active" onclick="setMode(300, this)">Chuẩn 5 phút (Vòng 1 nói / Vòng 2)</button>
+          <button class="mode-pill" onclick="setMode(600, this)">Trọn gói 10 phút (5' nói + 5' hỏi đáp)</button>
+        </div>
+        <div style="font-size:0.88rem; color:var(--muted);" id="stageStatus">Sẵn sàng: Bấm <b>Bắt đầu</b> để chạy đồng hồ và tự động tô sáng đoạn đang nói!</div>
+      </div>
+      <div class="clock-display" id="clockDisplay">00:00</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-start" onclick="startTimer()">▶ Bắt đầu</button>
+        <button class="btn btn-pause" onclick="pauseTimer()">⏸ Tạm dừng</button>
+        <button class="btn btn-reset" onclick="resetTimer()">↺ Đặt lại</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <div class="step-card nguyen" data-start="0" data-end="50">
+      <div class="step-hdr">
+        <div>
+          <span class="badge bg-nguyen">KHÁNH NGUYÊN</span>
+          <span class="badge bg-poster">CỘT TRÁI: Mục 01 – 02 – 03</span>
+        </div>
+        <span class="badge bg-time">0:00 – 0:50 (50 giây)</span>
+      </div>
+      <div class="speech-text">
+        “Em xin kính chào quý thầy cô trong Ban Giám khảo! Em là Dương Khánh Nguyên, còn đây là bạn Lê Quốc Bảo. Hôm nay chúng em xin trình bày dự án: <strong>Giải pháp xây dựng mô hình ba cấp ghi nhận nhu cầu và kết nối hỗ trợ cảm xúc cho học sinh THCS – gọi gọn là Mô hình 3C Kết nối</strong>.<br>
+        Thưa thầy cô, khi khảo sát <strong>315 học sinh</strong> thuộc 8 lớp khối 8–9 ở trường, có tới <strong>66,24%</strong> bạn thường xuyên mệt mỏi, căng thẳng; thế nhưng <strong>76,92%</strong> chọn giữ trong lòng và chỉ <strong>0,64%</strong> – đúng 2 bạn – chủ động gặp thầy cô vì sợ bị đánh giá (38,54%), ngại mở lời (26,75%) và sợ lộ bí mật (23,25%). Đặc biệt, <strong>95,81%</strong> học sinh ủng hộ một kênh chia sẻ kín đáo theo 3 bước. Trước khi làm, 100% học sinh đều tự nguyện ký Phiếu đồng ý IVd và nhà trường cam kết không dùng dữ liệu cảm xúc xét thi đua.”
+      </div>
+      <div class="cue-box">👉 <b>Động tác:</b> Nguyên đứng mép Trái, mở lòng bàn tay chỉ vào <b>Biểu đồ Hình 1a, 1b (Mục 01)</b>, lướt tay xuống <b>Mục 03 (Bảo mật)</b>.</div>
+    </div>
+
+    <div class="step-card bao" data-start="50" data-end="120">
+      <div class="step-hdr">
+        <div>
+          <span class="badge bg-bao">QUỐC BẢO</span>
+          <span class="badge bg-poster">CỘT GIỮA (TRÊN): 4 thẻ KPI &amp; Mục 04</span>
+        </div>
+        <span class="badge bg-time">0:50 – 2:00 (70 giây)</span>
+      </div>
+      <div class="speech-text">
+        “Từ thực tế đó và học hỏi mô hình hỗ trợ nhiều tầng MTSS cùng Thông tư 18/2025 của Bộ GDĐT, chúng em tự xây dựng <strong>Mô hình 3C Kết nối chạy hoàn toàn miễn phí (0 đồng)</strong> trên Google Forms, Sheets và Apps Script gồm 3 cấp liên thông:<br>
+        • <strong>Cấp 1 (Học sinh):</strong> Quét mã QR tại lớp mất chưa tới 1 phút điền Phiếu Check-in 3 câu. Nếu chọn cần lắng nghe, Apps Script lập tức gửi email báo sớm về duy nhất cô phụ trách.<br>
+        • <strong>Cấp 2 (Lớp học):</strong> Hàm <strong>IMPORTRANGE và QUERY</strong> tự động tách riêng 08 bảng tính cho 08 GVCN – đảm bảo không xem chéo lớp khác – kèm báo cáo biểu đồ tròn.<br>
+        • <strong>Cấp 3 (Nhà trường):</strong> Bảng School Dashboard tự tính tỷ lệ áp lực mức D, E, bật đèn 3 màu (Xanh &lt;10%, Vàng 10–20%, Đỏ &gt;20%) và chỉ số tích cực toàn trường <strong>SHI</strong>.<br>
+        Đặc biệt, khi chạy thật đêm 15/11 lúc 23h11 từng có lỗi đầy bộ nhớ Google Drive không gửi được email ở ca HS04, nhưng cô vẫn gặp kịp sáng hôm sau nhờ mở bảng gốc đối soát. Từ đó nhóm chuẩn hóa quy trình <strong>‘kiểm tra hai lần’</strong> để không bao giờ bỏ sót bạn nào.”
+      </div>
+      <div class="cue-box">👉 <b>Động tác:</b> Bảo bước nhẹ sát Cột Giữa, quét tay qua <b>4 thẻ KPI</b> rồi chỉ theo mũi tên <b>Sơ đồ 3C (Mục 04)</b> từ trái sang phải.</div>
+    </div>
+
+    <div class="step-card nguyen" data-start="120" data-end="200">
+      <div class="step-hdr">
+        <div>
+          <span class="badge bg-nguyen">KHÁNH NGUYÊN</span>
+          <span class="badge bg-poster">CỘT GIỮA (DƯỚI): Mục 05 &amp; 3 Ảnh lớp học</span>
+        </div>
+        <span class="badge bg-time">2:00 – 3:20 (80 giây)</span>
+      </div>
+      <div class="speech-text">
+        “Điểm chúng em tâm đắc nhất là biến dữ liệu thành hành động hỗ trợ thực tế trong suốt 3 tháng từ tháng 10 đến tháng 12/2026:<br>
+        • <strong>Ở Cấp 1:</strong> Cô phụ trách đã gặp riêng kịp thời <strong>10 trường hợp</strong> – mã hóa bảo mật <strong>HS01–HS10</strong> – trong vòng 24–48 giờ (gồm 5 bạn bài vở, 3 bạn buồn khi bị nhắc nhở, 2 bạn hiểu lầm bạn bè). Có ca HS03 gặp ngay trong ngày, ca HS10 lo âu mạnh được kết nối khẩn lên Ban Giám hiệu để bảo vệ an toàn. Cả <strong>10/10 bạn</strong> đều nhẹ lòng hơn.<br>
+        • <strong>Ở Cấp 2 (‘Một dữ liệu, một thay đổi’ – 35 phút):</strong> Tháng 10, lớp <strong>8D4 bật đèn Đỏ 23,53%</strong> (4/4 lượt hiểu lầm bạn bè). Ngày 02/11, lớp vẽ áp phích ‘Hỏi lại để hiểu nhau’ → tỷ lệ áp lực giảm về <strong>0,00% suốt tháng 11 và 12</strong>. Tháng 11, lớp <strong>9D3 bật đèn Đỏ 27,03%</strong> kèm 4 ca Cấp 1 do dồn bài và áp lực điểm số. Ngày 04/12, lớp lập ‘Bảng lịch học tuần’ → đến mốc chốt 08/12 giảm gần 3 lần xuống <strong>9,09% (mức Xanh)</strong>.”
+      </div>
+      <div class="cue-box">👉 <b>Động tác:</b> Nguyên chỉ nửa trái Mục 05 (biểu đồ 10 ca), chuyển sang nửa phải (biểu đồ 8D4–9D3) và lướt tay qua <b>03 ảnh thực tế cuối Cột Giữa</b>.</div>
+    </div>
+
+    <div class="step-card bao" data-start="200" data-end="255">
+      <div class="step-hdr">
+        <div>
+          <span class="badge bg-bao">QUỐC BẢO</span>
+          <span class="badge bg-poster">CỘT PHẢI (TRÊN): Mục 06 &amp; Mục 07</span>
+        </div>
+        <span class="badge bg-time">3:20 – 4:15 (55 giây)</span>
+      </div>
+      <div class="speech-text">
+        “Tổng hợp <strong>773 lượt Check-in</strong> qua 3 tháng, kết quả toàn khối chuyển biến rất rõ:<br>
+        • Tỷ lệ áp lực cao mức D, E giảm hơn một nửa: từ <strong>7,64% xuống 3,37%</strong>.<br>
+        • Cảm xúc ‘Rất vui’ tăng từ <strong>28,66% lên 44,78%</strong>; nhóm ‘Hoàn toàn thoải mái’ tăng từ <strong>36,94% lên 59,93%</strong>.<br>
+        • Chỉ số <strong>SHI</strong> tăng đều: <strong>91,97% → 93,59% → 96,44%</strong>, đưa cả <strong>8/8 lớp về mức Xanh</strong>.<br>
+        Ở Phiếu đánh giá lại số 3 với <strong>291 học sinh</strong> và <strong>8/8 GVCN</strong>, có <strong>0 lượt Không đồng ý</strong>. <strong>98,28%</strong> học sinh yên tâm bảo mật (ĐTB <strong>4,69/5,00</strong>) và <strong>100% GVCN</strong> ủng hộ mở rộng (ĐTB <strong>4,63/5,00</strong>) – vượt xa mốc 85% kỳ vọng ban đầu.”
+      </div>
+      <div class="cue-box">👉 <b>Động tác:</b> Bảo đứng bên Phải, chỉ rõ <b>Biểu đồ SHI (Mục 06)</b> rồi hạ tay xuống <b>Biểu đồ Phiếu số 3 (Mục 07)</b>.</div>
+    </div>
+
+    <div class="step-card both" data-start="255" data-end="300">
+      <div class="step-hdr">
+        <div>
+          <span class="badge bg-both">NGUYÊN → BẢO CHỐT</span>
+          <span class="badge bg-poster">CỘT PHẢI (DƯỚI): Mục 08</span>
+        </div>
+        <span class="badge bg-time">4:15 – 5:00 (45 giây)</span>
+      </div>
+      <div class="speech-text">
+        <strong>[Khánh Nguyên]:</strong> “Bên cạnh kết quả đạt được, nhóm thẳng thắn nhìn nhận 3 hạn chế: mới thử nghiệm 3 tháng ở khối 8–9 chưa tách đối chứng; giáo viên bận giờ dạy nên còn <strong>10,65%</strong> (31 lượt) chưa kịp lịch gặp; và email phụ thuộc dung lượng Google Drive.”<br>
+        <strong>[Quốc Bảo]:</strong> “Thời gian tới, nhóm đề xuất 3 hướng mở rộng: (1) Áp dụng thêm khối 6–7 kèm khung giờ trực cố định 15 phút ra chơi/cuối buổi; (2) Tối ưu Phiếu số 2 trên điện thoại và duy trì ‘kiểm tra hai lần’; (3) Xây kho kịch bản 15–35 phút ‘Một dữ liệu, một thay đổi’. Phần trình bày của nhóm xin kết thúc. Rất mong nhận được câu hỏi và góp ý của quý thầy cô. Chúng em xin trân trọng cảm ơn!”
+      </div>
+      <div class="cue-box">👉 <b>Động tác:</b> Nguyên chỉ khung Vàng (Hạn chế), Bảo chỉ khung Xanh (Mở rộng) ở <b>Mục 08</b>. Cả hai cúi chào đều nhau và mỉm cười chờ BGK hỏi.</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOCK JUDGE Q&A (20 QUESTIONS) -->
+  <section id="tab-qa" class="panel">
+    <div class="card">
+      <div class="qa-controls">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="filter-btn active" onclick="filterQA('all', this)">Tất cả (20 câu)</button>
+          <button class="filter-btn" onclick="filterQA('basic', this)">12 câu Cơ bản</button>
+          <button class="filter-btn" onclick="filterQA('hard', this)">8 câu Xoáy/Bẫy nâng cao</button>
+          <button class="filter-btn" onclick="filterQA('bao', this)">Vai Quốc Bảo</button>
+          <button class="filter-btn" onclick="filterQA('nguyen', this)">Vai Khánh Nguyên</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-navy" onclick="randomQA()">🎲 Bốc thăm ngẫu nhiên</button>
+        </div>
+      </div>
+
+      <div class="flashcard">
+        <div>
+          <div class="q-meta">
+            <span class="badge bg-poster" id="qaIndex">Câu 1 / 20</span>
+            <span class="badge bg-both" id="qaLevel">Cơ bản</span>
+            <span class="badge bg-bao" id="qaWho">Ưu tiên: Khánh Nguyên</span>
+            <span class="qa-timer" id="qaTimer" style="margin-left:auto;">⏱️ 45s</span>
+          </div>
+          <div class="q-text" id="qaQuestion">Đang tải câu hỏi...</div>
+          <div class="answer-box" id="qaAnswer"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; justify-content:space-between; align-items:center;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-start" onclick="toggleAnswer()">👁️ Hiện / Ẩn gợi ý trả lời</button>
+            <button class="btn btn-pause" onclick="startQATimer()">⏱️ Đếm ngược 45 giây trả lời</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" onclick="prevQA()">◀ Câu trước</button>
+            <button class="btn btn-blue" onclick="nextQA()">Câu tiếp ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: GOLDEN NUMBERS FLASHCARDS -->
+  <section id="tab-numbers" class="panel">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h3 style="color:var(--navy);">Bài kiểm tra trí nhớ: Bấm từng thẻ để kiểm tra độ thuộc Con số vàng!</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">Gợi ý: Bấm “Ẩn tất cả số” rồi tự đọc to trước khi bấm lật từng thẻ để đối chiếu.</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-navy" onclick="hideAllNums()">🙈 Ẩn tất cả số</button>
+        <button class="btn btn-start" onclick="showAllNums()">👀 Hiện tất cả số</button>
+      </div>
+    </div>
+    <div class="num-grid" id="numGrid"></div>
+  </section>
+
+  <!-- TAB 4: 100-POINT MOCK RUBRIC -->
+  <section id="tab-rubric" class="panel">
+    <div class="card">
+      <h3 style="color:var(--navy); margin-bottom:4px;">Phiếu chấm thử luyện tập (Dành cho cô Hòa, thầy Thọ &amp; BGH)</h3>
+      <p style="font-size:0.88rem; color:var(--muted);">Nhập điểm từng tiêu chí sau mỗi lượt tập để theo dõi tiến bộ của Quốc Bảo và Khánh Nguyên.</p>
+      <table class="rubric">
+        <thead>
+          <tr><th style="width:26%;">Tiêu chí</th><th>Yêu cầu đạt điểm tối đa</th><th style="width:11%;">Tối đa</th><th style="width:14%;">Điểm chấm</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>1. Mở đầu &amp; Phong thái</b></td><td>Chào lễ phép, cười tự tin, ánh mắt hướng BGK, giọng rõ ràng, không đọc vẹt.</td><td style="text-align:center;">15</td><td style="text-align:center;"><input type="number" class="score-in" min="0" max="15" value="13" oninput="calcTotal()"></td></tr>
+          <tr><td><b>2. Phối hợp Poster 3 cột</b></td><td>Đứng gọn 2 bên không che Cột Giữa; chỉ tay nhịp nhàng đúng Mục 01 → 08; chuyển vai mượt.</td><td style="text-align:center;">15</td><td style="text-align:center;"><input type="number" class="score-in" min="0" max="15" value="13" oninput="calcTotal()"></td></tr>
+          <tr><td><b>3. Chính xác khoa học &amp; Số liệu</b></td><td>Đúng cơ chế 3C, “Một dữ liệu, một thay đổi”, “kiểm tra 2 lần” và chuẩn xác mọi con số vàng.</td><td style="text-align:center;">20</td><td style="text-align:center;"><input type="number" class="score-in" min="0" max="20" value="18" oninput="calcTotal()"></td></tr>
+          <tr><td><b>4. Kiểm soát thời gian (≤ 5’)</b></td><td>Nói trọn vẹn trong 4’30” – 5’00”, không hụt giờ hay quá giờ cắt mất phần Kết luận.</td><td style="text-align:center;">10</td><td style="text-align:center;"><input type="number" class="score-in" min="0" max="10" value="9" oninput="calcTotal()"></td></tr>
+          <tr><td><b>5. Phản biện &amp; Trung thực</b></td><td>Nghe hết câu, trả lời thẳng trọng tâm, minh bạch AI (Phụ lục VI), biết “đỡ lời” cho nhau.</td><td style="text-align:center;">30</td><td style="text-align:center;"><input type="number" class="score-in" min="0" max="30" value="26" oninput="calcTotal()"></td></tr>
+          <tr><td><b>6. Demo &amp; Hồ sơ trưng bày</b></td><td>Mở nhanh video demo offline/Nhật ký khi BGK hỏi; bàn gọn gàng, không vật cấm (kể cả chai nước).</td><td style="text-align:center;">10</td><td style="text-align:center;"><input type="number" class="score-in" min="0" max="10" value="9" oninput="calcTotal()"></td></tr>
+        </tbody>
+      </table>
+      <div class="total-score-box">
+        <div>
+          <div style="font-weight:800; color:var(--navy); font-size:1.05rem;">TỔNG ĐIỂM LƯỢT TẬP THỬ</div>
+          <div id="scoreRank" style="font-size:0.92rem; color:var(--teal); font-weight:700;">Đạt mức Tốt – Cố gắng luyện đạt ≥ 92/100 điểm nhé!</div>
+        </div>
+        <div class="total-num"><span id="totalScore">88</span> / 100</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// TAB NAVIGATION
+function openTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// AUDIO BEEP (Web Audio API - 100% offline)
+function beep(freq=880, dur=0.18) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+
+// PRESENTATION TIMER
+let totalSec = 300, elapsed = 0, timerId = null;
+function setMode(sec, el) {
+  totalSec = sec;
+  document.querySelectorAll('.mode-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  resetTimer();
+}
+function fmtTime(s) {
+  const m = Math.floor(s/60), r = s%60;
+  return String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0');
+}
+function updateTimerUI() {
+  const clk = document.getElementById('clockDisplay');
+  const bar = document.getElementById('progressBar');
+  const st  = document.getElementById('stageStatus');
+  clk.textContent = fmtTime(elapsed);
+  bar.style.width = Math.min(100, (elapsed / totalSec) * 100) + '%';
+  clk.classList.remove('warn', 'danger');
+  if (elapsed >= 285 && elapsed < 300) { clk.classList.add('danger'); }
+  else if (elapsed >= 240 && elapsed < 285) { clk.classList.add('warn'); }
+  else if (elapsed >= totalSec) { clk.classList.add('danger'); }
+
+  // Highlight active script segment
+  document.querySelectorAll('.step-card').forEach(card => {
+    const s = +card.dataset.start, e = +card.dataset.end;
+    if (elapsed > 0 && elapsed >= s && elapsed < e) {
+      card.classList.add('current');
+      st.innerHTML = `Đang ở đoạn: <b>${card.querySelector('.badge').textContent}</b> (${card.querySelector('.bg-poster').textContent})`;
+    } else {
+      card.classList.remove('current');
+    }
+  });
+  if (elapsed >= 300 && totalSec === 600) {
+    st.innerHTML = '🎤 <b>Đã hết 5 phút thuyết trình!</b> Chuyển sang phần Ban Giám khảo hỏi đáp (5 phút còn lại).';
+  }
+}
+function startTimer() {
+  if (timerId) return;
+  if (elapsed === 0) beep(660, 0.15);
+  timerId = setInterval(() => {
+    elapsed++;
+    if (elapsed === 240) beep(740, 0.2);
+    if (elapsed === 285) { beep(980, 0.15); setTimeout(()=>beep(980,0.15), 220); }
+    if (elapsed === 300) { beep(520, 0.45); }
+    updateTimerUI();
+    if (elapsed >= totalSec) { pauseTimer(); beep(440, 0.6); }
+  }, 1000);
+}
+function pauseTimer() { clearInterval(timerId); timerId = null; }
+function resetTimer() { pauseTimer(); elapsed = 0; updateTimerUI(); document.getElementById('stageStatus').innerHTML = 'Sẵn sàng: Bấm <b>Bắt đầu</b> để chạy đồng hồ!'; }
+
+// 20 MOCK JUDGE QUESTIONS
+const qaData = [
+  {lvl:'basic', who:'nguyen', whoLbl:'Khánh Nguyên', q:'1. Dự án không có nhóm đối chứng, sao khẳng định giảm áp lực là do Mô hình 3C chứ không phải do học sinh tự hết thi?', a:'Dạ, nhóm không tách nhóm đối chứng vì lý do đạo đức học đường: cả 315 bạn khối 8–9 đều cần cơ hội được lắng nghe bình đẳng. Nhóm ghi nhận thẳng điều này ở phần Hạn chế và không khẳng định 3C là nguyên nhân duy nhất, nhưng bằng chứng đi cùng rất rõ: lớp 8D4 sau buổi 02/11 giữ mức áp lực 0,00% suốt cả tháng 11 (cao điểm thi giữa kỳ) và tháng 12; lớp 9D3 giảm bước đầu từ 27,03% xuống 9,09% và cần tiếp tục theo dõi thêm.'},
+  {lvl:'basic', who:'nguyen', whoLbl:'Khánh Nguyên', q:'2. Tại sao Phiếu số 3 có 64 lượt học sinh nói được thầy cô gặp, nhưng Cấp 1 báo cáo chỉ ghi 10 hồ sơ HS01–HS10?', a:'Dạ không mâu thuẫn ạ (đã giải thích ở mục 3.3.2): 10 hồ sơ HS01–HS10 là các bạn gửi đề nghị qua kênh Check-in, hệ thống báo email về cô phụ trách để gặp riêng và lập hồ sơ mã hóa chính thức. Còn 64 lượt ở Phiếu số 3 là số lượt học sinh tự ghi nhận đã được thầy cô nói chung – gồm cả 8 GVCN hỏi thăm, động viên trực tiếp tại lớp sau khi xem báo cáo Cấp 2 ạ.'},
+  {lvl:'basic', who:'bao', whoLbl:'Quốc Bảo', q:'3. Tổng 773 lượt Check-in trên 315 HS, có tình trạng một bạn gửi lặp nhiều lần làm sai lệch tỷ lệ không?', a:'Dạ vì Phiếu số 2 cho phép Check-in hằng tuần nên một bạn có thể gửi nhiều lượt trong tháng (T11 có 319 lượt). Để tránh hiểu nhầm, nhóm tuyệt đối không lấy tổng lượt chia 315 để gọi là tỷ lệ học sinh tham gia, mà luôn dùng đơn vị “lượt phản hồi” và so sánh theo tỷ lệ phần trăm (%) giữa các tháng để quan sát xu hướng chung ạ.'},
+  {lvl:'basic', who:'nguyen', whoLbl:'Khánh Nguyên', q:'4. Tại sao nguyên nhân “bị thầy cô nhắc nhở, phê bình” lại tăng nhẹ từ 3,18% lên 6,40% vào tháng 12?', a:'Dạ nhóm giữ nguyên con số tăng này vì đó là dữ liệu trung thực 100% và rất có giá trị thực tế. Tháng 12 là giai đoạn ôn thi cuối kỳ I nên thầy cô nhắc nề nếp, bài vở nhiều hơn. Nhờ 3C phát hiện tín hiệu tăng nhẹ này, nhà trường và thầy cô có căn cứ điều chỉnh cách góp ý nhẹ nhàng, động viên học sinh hơn trong mùa thi ạ.'},
+  {lvl:'basic', who:'bao', whoLbl:'Quốc Bảo', q:'5. Phiếu số 2 yêu cầu ghi họ tên để gặp riêng, vậy học sinh có sợ bị lộ bí mật hay bị bạn bè, giáo viên khác biết không?', a:'Dạ nhóm bảo mật 3 lớp chặt chẽ: (1) Bảng gốc Database có tên thật chỉ duy nhất cô phụ trách giữ, nhóm HS cũng không xem tên; (2) 08 bảng tính Cấp 2 tách quyền riêng cho từng GVCN, không xem chéo, còn bảng Cấp 3 chỉ hiện % và màu đèn; (3) Cam kết không dùng xét thi đua/rèn luyện. Kết quả Phiếu số 3 có tới 98,28% HS yên tâm bảo mật ạ.'},
+  {lvl:'basic', who:'nguyen', whoLbl:'Khánh Nguyên', q:'6. Các em mới là học sinh lớp 8–9, các em có tự đi tư vấn tâm lý cho bạn không? Nếu gặp ca trầm cảm nặng thì sao?', a:'Dạ tuyệt đối không ạ! Nhóm học sinh chỉ thiết kế công cụ, xử lý số liệu ẩn danh và phối hợp tổ chức sinh hoạt lớp dưới sự giám sát của GVCN. Việc gặp riêng Cấp 1 hoàn toàn do cô giáo phụ trách đảm nhận. Đèn 3 màu chỉ là quy ước theo dõi sớm, không phải chẩn đoán tâm lý; khi có tình huống lo âu mạnh (như ca HS10 ngày 06/12), cô lập tức kết nối khẩn lên Ban Giám hiệu để bảo vệ an toàn ạ.'},
+  {lvl:'basic', who:'bao', whoLbl:'Quốc Bảo', q:'7. Phụ lục VI khai báo dùng AI Gemini, vậy phần kỹ thuật là do các em làm hay AI làm hết?', a:'Dạ toàn bộ ý tưởng 3 cấp, thiết kế bảng dữ liệu, ngưỡng đèn 3 màu và quy trình phân quyền đều do nhóm tự thiết kế. Nhóm chỉ tham khảo Gemini như công cụ hỗ trợ kỹ thuật ở các cú pháp khó (hàm MailApp gửi email, kết hợp IMPORTRANGE + QUERY tách lớp và lọc ngày T11–T12 trên Biểu mẫu 5), sau đó tự lắp ghép, thử sai, sửa lỗi thực tế và kê khai minh bạch tại Phụ lục VI (Minh chứng 14) ạ.'},
+  {lvl:'basic', who:'bao', whoLbl:'Quốc Bảo', q:'8. Em giải thích nhanh cơ chế IMPORTRANGE/QUERY tách lớp và cách xử lý lỗi đầy Google Drive?', a:'Dạ ở mỗi file riêng của 8 lớp, em dùng hàm IMPORTRANGE kết hợp QUERY đặt điều kiện lọc đúng tên lớp (ví dụ cột Lớp = "8D4") rồi chỉ cấp quyền cho email GVCN lớp đó nên không thể xem chéo. Còn khi đêm 15/11 tài khoản Gmail giữ bảng chung bị đầy Google Drive làm Apps Script không gửi được email (ca HS04), nhóm đã giải phóng bộ nhớ và đặt quy trình “kiểm tra hai lần”: nhận email tự động kết hợp định kỳ mở bảng gốc đối soát mỗi ngày ạ.'},
+  {lvl:'basic', who:'nguyen', whoLbl:'Khánh Nguyên', q:'9. Trường nào cũng có hòm thư “Điều em muốn nói”, vậy Mô hình 3C có điểm gì mới hơn?', a:'Dạ hòm thư giấy thường chậm (cả tuần/tháng mới mở), dễ lộ nét chữ và khó thống kê xu hướng cả lớp. Mô hình 3C khắc phục cả 3 điểm này với chi phí 0 đồng: (1) Báo sớm gần như tức thời qua email để cô gặp trong 24–48 giờ; (2) Nối liền 3 cấp biến dữ liệu thành hoạt động 35 phút “Một dữ liệu, một thay đổi” đánh trúng lớp Đỏ; (3) Tự động vẽ biểu đồ, giảm tải sổ sách cho GVCN ạ.'},
+  {lvl:'basic', who:'nguyen', whoLbl:'Khánh Nguyên', q:'10. Còn 31 lượt (10,65%) học sinh gửi mong muốn lắng nghe nhưng chưa kịp sắp lịch gặp vì thầy cô bận. Giải pháp là gì?', a:'Dạ nhờ đối chiếu góp ý mở của 8/8 GVCN và học sinh ở Phiếu số 3 mà nhóm phát hiện rất rõ điểm nghẽn này. Khi mở rộng, nhóm đề xuất phối hợp Tổ tư vấn học đường bố trí khung giờ trực cố định (15 phút giờ ra chơi hoặc 15 phút cuối buổi) luân phiên giữa các thầy cô, không dồn vào một người hay chờ giờ trống ngẫu nhiên ạ.'},
+  {lvl:'basic', who:'bao', whoLbl:'Quốc Bảo', q:'11. Trường THCS vùng xa giáo viên không rành viết mã Apps Script thì có áp dụng được mô hình này không?', a:'Dạ hoàn toàn được ạ! Nhóm có thể đóng gói thành bộ “Bản sao mẫu” (Template) trên Google Drive kèm hướng dẫn 3 bước: sao chép về Drive trường, dán danh sách email GVCN/BGH vào bảng cấu hình và bật trình kích hoạt (Trigger) có sẵn. Thầy cô không cần viết lại dòng mã nào, chỉ mất khoảng 15–20 phút là dùng ngay ạ.'},
+  {lvl:'basic', who:'both', whoLbl:'Cả hai cùng đáp', q:'12. Qua 3 tháng làm dự án này, bài học lớn nhất hai em rút ra là gì?', a:'[Bảo]: Em học được cách dùng công nghệ đơn giản tạo giá trị thật cho bạn bè, và hiểu làm kỹ thuật luôn cần phương án dự phòng như “kiểm tra 2 lần” để không bỏ sót con người. [Nguyên]: Em học được sự trung thực, thận trọng khi đọc số liệu và cảm nhận niềm vui thật sự khi thấy các bạn lớp 8D4, 9D3 nhẹ lòng hơn sau mỗi buổi gỡ khó ạ.'},
+  {lvl:'hard', who:'bao', whoLbl:'Quốc Bảo', q:'13. [XOÁY] Ảnh email Cấp 2 lớp 9D3 tháng 11 (Hình 7) báo màu Vàng 18,92%, sao Bảng 5 lại ghi màu Đỏ 27,03%? Có sửa số liệu không?', a:'Dạ tuyệt đối không sửa số liệu ạ! Nhóm đã giữ nguyên ảnh email gốc và giải thích rõ ở mục 3.2.2: Hình 7 là email tự động gửi sớm trong đợt khi chưa cộng đủ lượt gửi bổ sung cuối tháng (7/37 = 18,92%). Khi chốt bảng gốc cuối tháng 30/11 có đủ 10/37 lượt D/E = 27,03% (Đỏ). Đây chính là minh chứng cho thấy cần kết hợp email tự động với “kiểm tra hai lần” để không bỏ sót lớp đang căng thẳng ạ.'},
+  {lvl:'hard', who:'bao', whoLbl:'Quốc Bảo', q:'14. [XOÁY] Bảng 5 tháng 10 có D/E chung 7,64% (100% - 7,64% = 92,36%), tại sao SHI các em tính ra 91,97%?', a:'Dạ ở Bảng 2 nhóm định nghĩa rõ sự khác nhau: D/E chung (7,64%) = Tổng lượt D/E / Tổng lượt gửi cả khối (12/157), bị ảnh hưởng nếu lớp nào gửi nhiều phiếu. Còn SHI (91,97%) = 100% trừ đi trung bình cộng tỷ lệ P_lớp của cả 08 lớp (mỗi lớp trọng số ngang nhau). Nhờ vậy lớp gửi ít phiếu như 8D4 (17 lượt, Đỏ 23,53%) vẫn được phản ánh công bằng vào chỉ số chung của trường ạ.'},
+  {lvl:'hard', who:'nguyen', whoLbl:'Khánh Nguyên', q:'15. [XOÁY] Sao tháng 12 chỉ chốt 297 lượt đến 08/12 mà bỏ 13 lượt ngày 09/12 ra? Có phải 13 lượt đó làm tăng áp lực nên giấu không?', a:'Dạ không phải giấu ạ! Ngày 08/12 là mốc khóa trang Data_T12 để kịp lập 8 phiếu Cấp 2 cho GVCN xác nhận và hoàn thiện báo cáo đúng kế hoạch. Toàn bộ 13 lượt phát sinh ngày 09/12 vẫn được giữ nguyên vẹn trong Biểu mẫu 5 (tổng 629 lượt T11–T12) và được nhóm kê khai minh bạch trong cả Báo cáo (mục 3.3.1) lẫn Nhật ký nghiên cứu (Phụ lục V) ạ.'},
+  {lvl:'hard', who:'bao', whoLbl:'Quốc Bảo', q:'16. [BẪY KỸ THUẬT] Nếu có học sinh nghịch phá quét mã QR gửi liên tiếp 20 phiếu mức E để trêu thầy cô thì hệ thống xử lý sao?', a:'Dạ vì Phiếu 2 có ghi họ tên/lớp (chỉ cô phụ trách thấy) và Google Forms tự ghi dấu thời gian (Timestamp) từng giây, nên nếu có bạn gửi lặp liên tiếp trong vài phút, cô phụ trách sẽ phát hiện ngay trên bảng gốc để lọc trùng và nhắc nhở nhẹ nhàng. Ở bản nâng cấp, nhóm có thể bật giới hạn 1 lượt/tài khoản hoặc thêm công thức UNIQUE lọc trùng theo ngày trên Sheets ạ.'},
+  {lvl:'hard', who:'nguyen', whoLbl:'Khánh Nguyên', q:'17. [XOÁY KHOA HỌC] Dựa vào đâu chọn mốc Xanh <10%, Vàng 10–20%, Đỏ >20%? Có chuẩn tâm lý nào quy định thế không?', a:'Dạ nhóm tham khảo tỷ lệ phân tầng của mô hình MTSS (khoảng 80% học sinh ổn định ở Tầng 1, 10–15% cần hỗ trợ nhóm Tầng 2 và ~5% cần hỗ trợ cá nhân Tầng 3). Với sĩ số gần 40 HS/lớp ở trường, mốc <10% (<4 bạn) là Xanh, 10–20% là Vàng và >20% (≥8 bạn) là Đỏ rất trực quan để ưu tiên nguồn lực. Nhóm cũng ghi rõ đây là quy ước theo dõi nhanh, không phải chuẩn chẩn đoán tâm lý ạ.'},
+  {lvl:'hard', who:'nguyen', whoLbl:'Khánh Nguyên', q:'18. [XOÁY THỰC TIỄN] Một buổi sinh hoạt 35 phút liệu có giải quyết được áp lực thật không hay chỉ vui lúc đó rồi đâu lại vào đấy?', a:'Dạ 35 phút không thể giải quyết hết mọi áp lực ngay, nhưng điểm cốt lõi của “Một dữ liệu, một thay đổi” là tạo ra sản phẩm duy trì hằng ngày: áp phích “Hỏi lại để hiểu nhau” treo góc lớp 8D4 suốt 2 tháng giúp giữ mức 0,00% cả T11–T12; còn “Bảng lịch học tuần” được HS 9D3 mang về dán bàn học. Với 9D3, do mốc 08/12 mới cách 4 ngày nên nhóm đánh giá thận trọng đây là tín hiệu giảm bước đầu và cần theo dõi tiếp ạ.'},
+  {lvl:'hard', who:'nguyen', whoLbl:'Khánh Nguyên', q:'19. [VĂN BẢN PHÁP LÝ] Báo cáo có dẫn Thông tư 18/2025/TT-BGDĐT. Em hiểu tinh thần chính của Thông tư này gắn với dự án ra sao?', a:'Dạ Thông tư 18/2025/TT-BGDĐT (hiệu lực 31/10/2025, thay thế Thông tư 31/2017) hướng dẫn công tác tư vấn học đường và công tác xã hội trong trường học, đề cao phòng ngừa sớm, tôn trọng quyền riêng tư, bảo mật thông tin học sinh và phối hợp đồng bộ giáo viên – nhà trường – gia đình. Mô hình 3C chính là cách cụ thể hóa tinh thần đó bằng công nghệ 0 đồng phù hợp bậc THCS ạ.'},
+  {lvl:'hard', who:'bao', whoLbl:'Quốc Bảo', q:'20. [KIỂM TRA THỰC LỰC] Em mới học lớp 8, làm sao biết dùng IMPORTRANGE, QUERY và Apps Script? Chỗ nào khó nhất?', a:'Dạ ban đầu em chỉ biết các hàm cơ bản như SUM, COUNTIF. Khi làm 3C, khó nhất là hai chỗ: nối IMPORTRANGE + QUERY bị lỗi #REF! (do chưa cấp quyền Allow Access và phải gọi tên cột là Col1, Col2 thay vì A, B) và viết điều kiện lọc ngày tháng tách Data_T11, Data_T12 trên Biểu mẫu 5. Hai chỗ này em tham khảo cú pháp từ Gemini, đọc hiểu rồi tự thử sai trên dữ liệu mẫu đến khi chạy chuẩn và kê khai đầy đủ ở Phụ lục VI ạ.'}
+];
+
+let filteredQA = [...qaData], curQA = 0, qaTimerId = null, qaLeft = 45;
+function filterQA(type, el) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (type === 'all') filteredQA = [...qaData];
+  else if (type === 'basic' || type === 'hard') filteredQA = qaData.filter(x => x.lvl === type);
+  else filteredQA = qaData.filter(x => x.who === type || x.who === 'both');
+  curQA = 0; renderQA();
+}
+function renderQA() {
+  stopQATimer();
+  const item = filteredQA[curQA];
+  document.getElementById('qaIndex').textContent = `Câu ${curQA + 1} / ${filteredQA.length}`;
+  const lv = document.getElementById('qaLevel');
+  lv.textContent = item.lvl === 'hard' ? '🔥 Xoáy / Bẫy nâng cao' : '📘 Cơ bản';
+  lv.style.background = item.lvl === 'hard' ? '#DC2626' : '#0F766E';
+  const wh = document.getElementById('qaWho');
+  wh.textContent = 'Ưu tiên: ' + item.whoLbl;
+  wh.className = 'badge ' + (item.who === 'bao' ? 'bg-bao' : item.who === 'nguyen' ? 'bg-nguyen' : 'bg-both');
+  document.getElementById('qaQuestion').textContent = item.q;
+  const ans = document.getElementById('qaAnswer');
+  ans.textContent = item.a;
+  ans.classList.remove('show');
+  document.getElementById('qaTimer').textContent = '⏱️ 45s';
+}
+function toggleAnswer() { document.getElementById('qaAnswer').classList.toggle('show'); }
+function nextQA() { curQA = (curQA + 1) % filteredQA.length; renderQA(); }
+function prevQA() { curQA = (curQA - 1 + filteredQA.length) % filteredQA.length; renderQA(); }
+function randomQA() { curQA = Math.floor(Math.random() * filteredQA.length); renderQA(); beep(780, 0.12); }
+function stopQATimer() { clearInterval(qaTimerId); qaTimerId = null; }
+function startQATimer() {
+  stopQATimer(); qaLeft = 45;
+  document.getElementById('qaTimer').textContent = `⏱️ ${qaLeft}s`;
+  qaTimerId = setInterval(() => {
+    qaLeft--;
+    document.getElementById('qaTimer').textContent = `⏱️ ${qaLeft}s`;
+    if (qaLeft === 10) beep(880, 0.12);
+    if (qaLeft <= 0) { stopQATimer(); beep(440, 0.4); document.getElementById('qaTimer').textContent = '⏰ Hết 45s!'; }
+  }, 1000);
+}
+
+// GOLDEN NUMBERS FLASHCARDS
+const goldenNums = [
+  ['Tổng số HS khảo sát ban đầu (8 lớp K8–9)', '315 HS (100% IVd)', 'Phiếu số 1 ngày 02/10'],
+  ['Tỷ lệ HS thường xuyên căng thẳng (Phiếu 1)', '66,24%', '208 / 314 lượt hợp lệ'],
+  ['Tỷ lệ HS chọn giữ khó khăn trong lòng', '76,92%', '240 / 312 lượt hợp lệ'],
+  ['Tỷ lệ HS chủ động gặp giáo viên (Phiếu 1)', '0,64%', 'Chỉ 2 / 312 bạn'],
+  ['Tỷ lệ HS ủng hộ mô hình 3 bước kín đáo', '95,81%', '297 / 310 lượt hợp lệ'],
+  ['Tổng lượt Check-in lập báo cáo 3 tháng', '773 lượt', 'T10: 157 • T11: 319 • T12: 297'],
+  ['Áp lực cao (D, E) giảm qua 3 tháng', '7,64% → 3,37%', 'Giảm hơn một nửa'],
+  ['Chỉ số SHI tăng đều qua 3 tháng', '91,97% → 96,44%', 'T11: 93,59% • 8/8 lớp Xanh'],
+  ['Số ca hỗ trợ riêng bảo mật Cấp 1', '10 ca (HS01–HS10)', '5 bài vở • 3 nhắc nhở • 2 bạn bè'],
+  ['Lớp 8D4 sau buổi gỡ khó 02/11', '23,53% → 0,00%', 'Giữ vững 0,00% suốt T11–T12'],
+  ['Lớp 9D3 sau buổi gỡ khó 04/12', '27,03% → 9,09%', 'Mốc chốt 08/12 (về mức Xanh)'],
+  ['HS yên tâm bảo mật & ĐTB Phiếu số 3', '98,28% | 4,69/5', '291 phiếu • 0 Không đồng ý'],
+  ['GVCN ủng hộ mở rộng & ĐTB Phiếu số 3', '100% | 4,63/5', '8/8 GVCN • ĐTB chung 4,40/5'],
+  ['Lượt HS tự ghi nhận gặp thầy cô vs chờ lịch', '64 gặp | 31 chờ', '21,99% đã gặp • 10,65% chờ lịch']
+];
+const grid = document.getElementById('numGrid');
+goldenNums.forEach(([q, val, hint]) => {
+  const d = document.createElement('div');
+  d.className = 'num-card';
+  d.innerHTML = `<div class="num-q">${q}</div><div class="num-val">${val}</div><div class="num-hint">${hint}</div>`;
+  d.onclick = () => d.querySelector('.num-val').classList.toggle('hidden');
+  grid.appendChild(d);
+});
+function hideAllNums() { document.querySelectorAll('.num-val').forEach(v => v.classList.add('hidden')); }
+function showAllNums() { document.querySelectorAll('.num-val').forEach(v => v.classList.remove('hidden')); }
+
+// RUBRIC SCORE CALCULATOR
+function calcTotal() {
+  let sum = 0;
+  document.querySelectorAll('.score-in').forEach(inp => {
+    const mx = +inp.max; let v = +inp.value || 0;
+    if (v > mx) { v = mx; inp.value = mx; }
+    if (v < 0) { v = 0; inp.value = 0; }
+    sum += v;
+  });
+  document.getElementById('totalScore').textContent = sum;
+  const rk = document.getElementById('scoreRank');
+  if (sum >= 92) { rk.textContent = '🏆 Xuất sắc! Sẵn sàng tự tin dự thi cấp tỉnh & vòng chọn quốc gia!'; rk.style.color = '#16A34A'; }
+  else if (sum >= 82) { rk.textContent = '👍 Mức Tốt – Chỉ cần trau chuốt thêm phản xạ trả lời và kiểm soát giây.'; rk.style.color = '#0F766E'; }
+  else { rk.textContent = '⚠️ Cần luyện thêm phần thuộc số liệu, chỉ tay Poster và phản biện nâng cao.'; rk.style.color = '#D97706'; }
+}
+
+renderQA();
+calcTotal();
+</script>
+</body>
+</html>

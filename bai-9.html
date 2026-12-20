@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 9: Thực hành đo tiêu cự của thấu kính hội tụ — KHTN 9 (KNTT)</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-light: #1e6fb8;
+    --accent: #0ea5e9;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --lab-bg: #0b1220;
+    --font-scale: 1;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.65;
+    padding-top: 76px;
+  }
+
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.6px solid currentColor; padding: 0 4px 1px; }
+  .frac .den { padding: 1px 4px 0; }
+
+  /* ===== TOP PRESENTATION BAR ===== */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, #0b2c4d, #0f4c81, #135d96);
+    color: #fff;
+    padding: 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(11, 44, 77, 0.28);
+  }
+  .topbar-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+  .nav-btn.active { background: #38bdf8; color: #082f49; border-color: #7dd3fc; }
+  .nav-btn.home-btn { background: #f59e0b; color: #1e293b; border-color: #fcd34d; }
+  .nav-btn.home-btn:hover { background: #fbbf24; }
+  .nav-btn.media-btn { background: #10b981; color: #fff; border-color: #34d399; }
+  .nav-btn.media-btn:hover { background: #059669; }
+  .badge-count {
+    background: rgba(0,0,0,0.28);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-size: 12px;
+  }
+
+  /* ===== CONTAINER & HERO ===== */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 60px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0b2c4d 0%, #0f4c81 55%, #0284c7 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 28px rgba(15, 76, 129, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.28), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.85em;
+    line-height: 1.25;
+  }
+  .hero-sub {
+    margin: 0 0 14px;
+    color: #e0f2fe;
+    font-size: 0.98em;
+  }
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .goal-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.9em;
+  }
+  .goal-pill strong { color: #fde047; }
+
+  /* ===== SECTIONS (SLIDE MODE SUPPORT) ===== */
+  .lesson-section {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+    margin-bottom: 24px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+  }
+  body.slide-mode .lesson-section { display: none; }
+  body.slide-mode .lesson-section.slide-active { display: block; animation: fadeIn 0.28s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .sec-header {
+    background: linear-gradient(90deg, #0f4c81, #0284c7);
+    color: #fff;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sec-header h2 {
+    margin: 0;
+    font-size: 1.25em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .sec-body { padding: 20px 24px; }
+
+  .sub-title {
+    color: var(--primary);
+    font-size: 1.12em;
+    font-weight: 700;
+    margin: 18px 0 10px;
+    padding-left: 12px;
+    border-left: 4px solid var(--teal);
+  }
+  .sub-title:first-child { margin-top: 0; }
+
+  /* ===== KNOWLEDGE & FORMULA BOXES ===== */
+  .board-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .board-box ul { margin: 6px 0 0; padding-left: 20px; }
+  .board-box li { margin-bottom: 6px; }
+
+  .formula-card {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: center;
+    margin: 14px 0;
+  }
+  .formula-big {
+    font-size: 1.35em;
+    font-weight: 800;
+    color: #9a3412;
+    letter-spacing: 0.4px;
+    margin: 6px 0;
+  }
+
+  .nls-atm-box {
+    background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+    border: 1px solid #5eead4;
+    border-left: 5px solid #0d9488;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.94em;
+  }
+  .atm-warn {
+    background: linear-gradient(135deg, #fef2f2, #fff1f2);
+    border: 1px solid #fca5a5;
+    border-left: 5px solid #dc2626;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.94em;
+  }
+  .hskt-box {
+    background: linear-gradient(135deg, #eff6ff, #eef2ff);
+    border: 1px solid #93c5fd;
+    border-left: 5px solid #2563eb;
+    border-radius: 10px;
+    padding: 11px 15px;
+    margin: 12px 0;
+    font-size: 0.94em;
+  }
+
+  /* ===== VIRTUAL LAB PANEL (DARK LAB THEME) ===== */
+  .lab-panel {
+    background: var(--lab-bg);
+    color: #f8fafc;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.32);
+    border: 1px solid #1e293b;
+  }
+  .lab-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .lab-title {
+    font-weight: 700;
+    font-size: 1.05em;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .lab-btn {
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 7px 13px;
+    border-radius: 99px;
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lab-btn:hover { background: #334155; border-color: #64748b; }
+  .lab-btn.active {
+    background: linear-gradient(90deg, #0d9488, #0284c7);
+    color: #fff;
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+  }
+  .lab-btn.warn-btn.active, .lab-btn.warn-btn:hover {
+    background: linear-gradient(90deg, #dc2626, #ea580c);
+    color: #fff;
+    border-color: #fca5a5;
+  }
+  .lab-btn.gold-btn {
+    background: linear-gradient(90deg, #d97706, #eab308);
+    color: #0f172a;
+    border-color: #fde047;
+  }
+  .lab-btn.gold-btn:hover { filter: brightness(1.08); }
+
+  .canvas-wrap {
+    width: 100%;
+    background: #060b16;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow: hidden;
+    position: relative;
+  }
+  .canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+    background: #111c33;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .slider-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88em;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .slider-item label span.val { color: #fde047; font-weight: 700; }
+  .slider-item input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+  .lab-readout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .readout-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .readout-card .lbl { font-size: 0.78em; color: #94a3b8; }
+  .readout-card .num { font-size: 1.15em; font-weight: 800; color: #38bdf8; margin-top: 2px; }
+  .readout-card .num.good { color: #4ade80; }
+  .readout-card .num.warn { color: #fbbf24; }
+  .readout-card .num.hot { color: #f87171; }
+
+  .lab-caption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.92em;
+    font-weight: 600;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.08);
+    border: 1px solid rgba(250, 204, 21, 0.22);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+
+  /* ===== SGK Q&A TOGGLE CARDS ===== */
+  .sgk-qa {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .sgk-q-title {
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sgk-q-text {
+    font-style: italic;
+    color: #1e293b;
+    margin: 4px 0 10px;
+  }
+  .btn-reveal {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-reveal:hover { background: var(--primary-light); }
+  .sgk-answer {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+    color: #0f172a;
+  }
+  .sgk-answer.open { display: block; animation: fadeIn 0.22s ease; }
+
+  /* ===== TABLES (BẢNG 9.1 & SO SÁNH) ===== */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93em;
+    background: #fff;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #cbd5e1;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  table.data-table th {
+    background: #0f4c81;
+    color: #fff;
+    font-weight: 700;
+  }
+  table.data-table tr:nth-child(even) td { background: #f8fafc; }
+  table.data-table tr.avg-row td {
+    background: #ecfdf5;
+    font-weight: 700;
+    color: #065f46;
+  }
+  .sheet-input {
+    width: 78px;
+    padding: 5px 6px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95em;
+    color: #0f172a;
+  }
+  .sheet-input:focus { outline: 2px solid #0ea5e9; border-color: #0ea5e9; }
+  .sheet-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin: 12px 0 8px;
+  }
+  .fx-pill {
+    font-family: 'Consolas', monospace;
+    background: #fff;
+    border: 1px solid #a7f3d0;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.86em;
+    color: #065f46;
+  }
+
+  /* ===== QUIZ & ARENA ===== */
+  .quiz-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 18px;
+  }
+  .quiz-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quiz-head h3 { margin: 0; color: #0369a1; font-size: 1.08em; }
+  .q-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .q-stem { font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+  .q-level {
+    display: inline-block;
+    font-size: 0.76em;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-right: 6px;
+    font-weight: 700;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .q-level.hieu { background: #fef3c7; color: #b45309; }
+  .q-level.vd { background: #fce7f3; color: #be185d; }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 0.94em;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: #0284c7; background: #e0f2fe; }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-feedback {
+    display: none;
+    margin-top: 9px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.9em;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+  .q-feedback.err { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+
+  .arena-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(90deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e, #38bdf8);
+    transition: width 0.3s ease;
+  }
+
+  /* ===== SLIDE NAVIGATION FOOTER ===== */
+  .slide-nav-footer {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-top: 16px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  body.slide-mode .slide-nav-footer { display: flex; }
+
+  /* ===== MODAL: TƯ LIỆU & VIDEO ===== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 820px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    padding: 20px 24px;
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-close:hover { background: #fee2e2; color: #dc2626; }
+  .res-form {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr auto;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .res-form input {
+    padding: 8px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.92em;
+  }
+  .res-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .res-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    flex-wrap: wrap;
+  }
+  .res-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .yt-player-wrap {
+    display: none;
+    margin-bottom: 16px;
+    background: #0f172a;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 10px;
+    color: #fff;
+  }
+  .yt-player-wrap.active { display: block; }
+  .yt-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 8px;
+    background: #000;
+  }
+
+  /* ===== APPARATUS CHIPS ===== */
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+  .part-chip {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+  }
+  .part-chip:hover, .part-chip.active {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    color: #0c4a6e;
+  }
+
+  /* Snapshot preview */
+  .snap-preview {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .snap-preview.show { display: block; }
+  .snap-preview img {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    margin-bottom: 8px;
+  }
+
+  /* HSKT visual cards */
+  .hskt-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .hskt-choice {
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .hskt-choice:hover { border-color: #2563eb; background: #eff6ff; }
+  .hskt-choice.correct { border-color: #16a34a; background: #dcfce7; }
+  .hskt-choice.wrong { border-color: #dc2626; background: #fee2e2; }
+
+  .site-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88em;
+    padding: 18px 10px 30px;
+  }
+
+  @media (max-width: 720px) {
+    body { padding-top: 118px; }
+    .res-form { grid-template-columns: 1fr; }
+    .sec-body { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== THANH CÔNG CỤ TRÌNH CHIẾU LỚP HỌC ===== -->
+<header class="topbar">
+  <div class="topbar-group">
+    <a class="nav-btn home-btn" href="index.html" title="Quay về Trang chủ Mục lục SGK">🏠 Trang chủ</a>
+    <button class="nav-btn active" onclick="goSection(0)">Khởi động</button>
+    <button class="nav-btn" onclick="goSection(1)">I. Lí thuyết</button>
+    <button class="nav-btn" onclick="goSection(2)">II. Thực hành đo f</button>
+    <button class="nav-btn" onclick="goSection(3)">III. Nhận xét</button>
+    <button class="nav-btn" onclick="goSection(4)">Luyện tập</button>
+    <button class="nav-btn" onclick="goSection(5)">Vận dụng</button>
+  </div>
+  <div class="topbar-group">
+    <button class="nav-btn media-btn" onclick="openResourceModal()">🎬 Tư liệu &amp; Video <span class="badge-count" id="resCountBadge">0</span></button>
+    <button class="nav-btn" id="btnModeToggle" onclick="toggleSlideMode()">🎞️ Chế độ Từng mục</button>
+    <button class="nav-btn" id="btnAllAns" onclick="toggleAllAnswers()">👁️ Mở hết đáp án</button>
+    <button class="nav-btn" onclick="changeFont(-0.08)" title="Giảm cỡ chữ">A-</button>
+    <button class="nav-btn" onclick="changeFont(0.08)" title="Tăng cỡ chữ">A+</button>
+    <button class="nav-btn" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero">
+    <div class="hero-tag">CHƯƠNG II: ÁNH SÁNG • KHTN 9 (KẾT NỐI TRI THỨC) • TRANG 47–48 • TIẾT PPCT: 61 (L22)</div>
+    <h1>BÀI 9: THỰC HÀNH ĐO TIÊU CỰ CỦA THẤU KÍNH HỘI TỤ</h1>
+    <p class="hero-sub">Tổ Khoa học tự nhiên – Công nghệ • Trường THCS Ninh Hòa • Bài giảng điện tử tích hợp Thí nghiệm ảo, Năng lực số &amp; An toàn mạng</p>
+    <div class="goals-grid">
+      <div class="goal-pill"><strong>🎯 Kiến thức &amp; Thực hành:</strong> Chứng minh và thực hiện đo tiêu cự <i>f</i> bằng phương pháp đối xứng Silbermann (<i>d</i> = <i>d'</i> = 2<i>f</i> ⇒ <i>f</i> = <span class="frac"><span class="num"><i>d</i> + <i>d'</i></span><span class="den">4</span></span>).</div>
+      <div class="goal-pill"><strong>💻 Năng lực số:</strong> <code>[5.3.TC2a]</code> Xử lí Bảng 9.1 bằng bảng tính &amp; mô phỏng kiểm chứng; <code>[3.1.TC2a]</code> Tạo Báo cáo thực hành số kèm ảnh minh chứng.</div>
+      <div class="goal-pill"><strong>🛡️ An toàn mạng &amp; Quang học:</strong> <code>ATM4 [B]</code> Nguồn phần mềm chính thống, không chiếu sáng mạnh vào mắt/camera; <code>ATM6 [B]</code> Số liệu &amp; ảnh chụp trung thực, tôn trọng quyền riêng tư.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC 0: HOẠT ĐỘNG KHỞI ĐỘNG (TRANG 47 SGK) -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section slide-active" data-sec="0" id="sec-0">
+    <div class="sec-header">
+      <h2>🚀 HOẠT ĐỘNG 1: MỞ ĐẦU – VÌ SAO CẦN PHƯƠNG PHÁP ĐO CHÍNH XÁC HƠN?</h2>
+      <span class="sec-badge">SGK Trang 47 • 5 phút</span>
+    </div>
+    <div class="sec-body">
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>❓ Tình huống mở đầu (Nguyên văn SGK trang 47):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“Ta đã biết, khi chiếu chùm sáng song song với trục chính của một thấu kính hội tụ thì chùm tia ló sẽ đi qua tiêu điểm chính của thấu kính. Vậy để đo tiêu cự của thấu kính hội tụ có thể dùng phương án đo trực tiếp khoảng cách từ quang tâm O tới tiêu điểm chính F hay không? Cách đo này có nhược điểm gì?”</p>
+        <div class="sgk-answer">
+          <strong>Hướng dẫn trả lời:</strong>
+          <ul>
+            <li><strong>Có thể</strong> đo trực tiếp khoảng cách <i>OF</i> bằng cách chiếu chùm sáng song song rồi hứng điểm sáng hội tụ nhỏ nhất trên màn chắn.</li>
+            <li><strong>Tuy nhiên, cách đo trực tiếp có 3 nhược điểm lớn gây sai số:</strong>
+              <ol>
+                <li>Trong phòng thí nghiệm <strong>khó tạo được chùm tia tới thật sự song song</strong> hoàn toàn với trục chính.</li>
+                <li>Khó xác định chính xác tuyệt đối tâm của điểm sáng nhỏ và độ sắc nét tối ưu trên màn.</li>
+                <li><strong>Quang tâm <i>O</i> nằm ở bên trong bề dày của thấu kính</strong> nên khó đặt vạch 0 của thước đo trùng khít với <i>O</i>.</li>
+              </ol>
+            </li>
+            <li>⇒ Khắc phục bằng <strong>phương pháp đối xứng (phương pháp Silbermann)</strong> trong bài thực hành hôm nay!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 0: ĐO TRỰC TIẾP OF -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">🔬 Thí nghiệm ảo 0: Kiểm chứng nhược điểm của cách đo trực tiếp khoảng cách OF</div>
+        </div>
+        <div class="lab-controls">
+          <button class="lab-btn active" id="btnLab0Ideal" onclick="setLab0Mode('ideal')">✨ Trường hợp lí tưởng (Tia song song tuyệt đối)</button>
+          <button class="lab-btn warn-btn" id="btnLab0Real" onclick="setLab0Mode('real')">⚠️ Thực tế phòng thí nghiệm (Thấy rõ sai số đo OF)</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasLab0" width="900" height="310"></canvas>
+        </div>
+        <div class="lab-caption" id="capLab0">
+          Chùm tia sáng đỏ song song trục chính qua thấu kính hội tụ cho chùm tia ló hội tụ đúng tại tiêu điểm chính F (OF = f = 100 mm).
+        </div>
+      </div>
+
+      <div class="hskt-box">
+        <strong>💙 Góc hòa nhập HSKT (Lớp 9E3):</strong> Em hãy quan sát chiếc thấu kính hội tụ (rìa mỏng hơn phần giữa) và chỉ vào <strong>điểm sáng hội tụ F</strong> sáng rực trên màn chắn ở mô phỏng phía trên.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC I: DỤNG CỤ & CƠ SỞ LÍ THUYẾT PHƯƠNG PHÁP SILBERMANN -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="1" id="sec-1">
+    <div class="sec-header">
+      <h2>📐 I. DỤNG CỤ THÍ NGHIỆM &amp; CƠ SỞ LÍ THUYẾT (PHƯƠNG PHÁP SILBERMANN)</h2>
+      <span class="sec-badge">SGK Trang 47 • 8 phút</span>
+    </div>
+    <div class="sec-body">
+      <div class="sub-title">1. Bộ dụng cụ thí nghiệm đo tiêu cự thấu kính hội tụ (Hình 9.1 SGK)</div>
+      <p style="margin:4px 0 8px;">Bấm vào từng bộ phận dưới đây để nhận diện chức năng (hỗ trợ cả học sinh lớp 9E3 nhận diện trực quan):</p>
+      <div class="parts-grid" id="partsGrid">
+        <button class="part-chip active" onclick="highlightPart(1, this)">(1) Nguồn sáng (đèn chiếu)</button>
+        <button class="part-chip" onclick="highlightPart(2, this)">(2) Vật sáng kính mờ hình chữ F</button>
+        <button class="part-chip" onclick="highlightPart(3, this)">(3) Thấu kính hội tụ cần đo f</button>
+        <button class="part-chip" onclick="highlightPart(4, this)">(4) Màn chắn hứng ảnh</button>
+        <button class="part-chip" onclick="highlightPart(5, this)">(5) Giá quang học có thước mm</button>
+        <button class="part-chip" onclick="highlightPart(6, this)">(6) Nguồn điện 12 V và dây nối</button>
+      </div>
+      <div class="board-box" id="partDescBox">
+        <strong>(1) Nguồn sáng:</strong> Cung cấp chùm ánh sáng chiếu sáng rực rỡ qua tấm kính mờ hình chữ F để tạo vật sáng rõ nét.
+      </div>
+
+      <div class="sub-title">2. Cơ sở lí thuyết: Chứng minh công thức phương pháp đối xứng Silbermann</div>
+      <div class="board-box">
+        <ul>
+          <li>Đặt vật phẳng nhỏ <strong>AB</strong> (chiều cao <i>h</i>) vuông góc với trục chính của thấu kính hội tụ tại vị trí <strong><i>d</i> = <i>OA</i> = 2<i>f</i></strong>.</li>
+          <li>Dựng ảnh <strong>A'B'</strong> bằng 2 tia sáng đặc biệt:
+            <ul>
+              <li>Tia từ B song song trục chính Δ → tia ló đi qua tiêu điểm chính <i>F'</i> (cùng màu đỏ).</li>
+              <li>Tia từ B qua quang tâm <i>O</i> → truyền thẳng không đổi hướng (cùng màu xanh dương).</li>
+            </ul>
+          </li>
+          <li>Khi <strong><i>d</i> = 2<i>f</i></strong> ta thu được ảnh <strong>A'B'</strong> là <strong>ảnh thật, ngược chiều, kích thước bằng vật (<i>h'</i> = <i>h</i>)</strong> và cách thấu kính đúng bằng <strong><i>d'</i> = <i>OA'</i> = 2<i>f</i> = <i>d</i></strong>.</li>
+        </ul>
+      </div>
+
+      <div class="formula-card">
+        <div>Công thức đo tiêu cự thấu kính hội tụ theo phương pháp đối xứng (Silbermann):</div>
+        <div class="formula-big">d = d' = 2f &nbsp;&nbsp;⇒&nbsp;&nbsp; d + d' = 4f &nbsp;&nbsp;⇒&nbsp;&nbsp; f = (d + d') / 4</div>
+        <div style="font-size:0.9em; color:#78350f;">(Và kiểm tra điều kiện đối xứng bằng chiều cao ảnh: <strong>h' = h</strong>)</div>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 1: CHỨNG MINH HÌNH HỌC d = 2f -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">📐 Thí nghiệm ảo 1: Trình diễn dựng ảnh &amp; chứng minh trường hợp đối xứng d = 2f</div>
+        </div>
+        <div class="lab-controls">
+          <button class="lab-btn gold-btn" onclick="snapSilbermann()">🎯 Đặt đúng d = 2f (Đối xứng Silbermann)</button>
+          <button class="lab-btn" onclick="stepProof(1)">Bước 1: Đặt vật d = 2f</button>
+          <button class="lab-btn" onclick="stepProof(2)">Bước 2: Tia 1 (// Δ → F')</button>
+          <button class="lab-btn" onclick="stepProof(3)">Bước 3: Tia 2 (Qua O)</button>
+          <button class="lab-btn active" onclick="stepProof(4)">Bước 4: Dựng ảnh A'B' &amp; Chứng minh</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasLab1" width="900" height="360"></canvas>
+        </div>
+        <div class="slider-grid">
+          <div class="slider-item">
+            <label>Khoảng cách vật d (tỉ lệ theo f = 100 mm): <span class="val" id="valL1D">200 mm (2.00f)</span></label>
+            <input type="range" id="sliderL1D" min="130" max="320" step="2" value="200" oninput="updateLab1()">
+          </div>
+          <div class="slider-item">
+            <label>Chiều cao vật h = AB: <span class="val" id="valL1H">40 mm</span></label>
+            <input type="range" id="sliderL1H" min="25" max="60" step="1" value="40" oninput="updateLab1()">
+          </div>
+        </div>
+        <div class="lab-readout">
+          <div class="readout-card"><div class="lbl">Khoảng cách vật (d)</div><div class="num" id="roL1D">200 mm</div></div>
+          <div class="readout-card"><div class="lbl">Khoảng cách ảnh (d')</div><div class="num" id="roL1Dp">200 mm</div></div>
+          <div class="readout-card"><div class="lbl">Chiều cao ảnh (h')</div><div class="num good" id="roL1Hp">40.0 mm (= h)</div></div>
+          <div class="readout-card"><div class="lbl">Giá trị (d + d') / 4</div><div class="num warn" id="roL1F">100.0 mm</div></div>
+        </div>
+        <div class="lab-caption" id="capLab1">
+          Tại d = 2f = 200 mm: ΔOAB = ΔOA'B' ⇒ d' = d = 200 mm, h' = h = 40 mm và f = (d + d') / 4 = 100 mm!
+        </div>
+      </div>
+
+      <!-- PHIẾU HỌC TẬP SỐ 1 (SGK TRANG 47) -->
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>📝 Phiếu học tập số 1 – Câu hỏi SGK mục I.2 (Trang 47):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <div class="sgk-q-text">
+          <p style="margin:4px 0;"><strong>Câu 1:</strong> Dựng ảnh A'B' của vật AB đặt vuông góc với trục chính của thấu kính hội tụ tại vị trí d = OA = 2f. Dựa vào hình vẽ chứng minh d' = OA' = d.</p>
+          <p style="margin:4px 0;"><strong>Câu 2:</strong> Ảnh A'B' có tính chất và kích thước như thế nào so với vật AB?</p>
+          <p style="margin:4px 0;"><strong>Câu 3:</strong> Chứng minh công thức tính tiêu cự trong trường hợp này: f = (d + d') / 4.</p>
+        </div>
+        <div class="sgk-answer">
+          <p><strong>Câu 1:</strong> Vẽ tia tới <i>BI</i> ∥ Δ cho tia ló qua <i>F'</i>, và tia tới <i>BO</i> truyền thẳng; hai tia ló cắt nhau tại <i>B'</i>. Hạ <i>B'A'</i> ⊥ Δ. Xét cặp tam giác đồng dạng Δ<i>OAB</i> ∼ Δ<i>OA'B'</i> và Δ<i>F'OI</i> ∼ Δ<i>F'A'B'</i> (với <i>OI</i> = <i>AB</i>):</p>
+          <p style="margin-left:16px;"><span class="frac"><span class="num"><i>OA'</i></span><span class="den"><i>OA</i></span></span> = <span class="frac"><span class="num"><i>A'B'</i></span><span class="den"><i>AB</i></span></span> = <span class="frac"><span class="num"><i>A'F'</i></span><span class="den"><i>OF'</i></span></span> = <span class="frac"><span class="num"><i>OA'</i> − <i>f</i></span><span class="den"><i>f</i></span></span>. Thay <i>OA</i> = 2<i>f</i> ta được <span class="frac"><span class="num"><i>OA'</i></span><span class="den">2<i>f</i></span></span> = <span class="frac"><span class="num"><i>OA'</i> − <i>f</i></span><span class="den"><i>f</i></span></span> ⇒ <i>OA'</i> = 2<i>OA'</i> − 2<i>f</i> ⇒ <i>OA'</i> = 2<i>f</i> = <i>OA</i>, tức là <strong><i>d'</i> = <i>d</i></strong>.</p>
+          <p><strong>Câu 2:</strong> Vì <i>OA'</i> = <i>OA</i> nên Δ<i>OAB</i> = Δ<i>OA'B'</i> ⇒ <i>A'B'</i> = <i>AB</i> (<i>h'</i> = <i>h</i>). Vậy ảnh <i>A'B'</i> là <strong>ảnh thật, ngược chiều và có kích thước bằng vật</strong>.</p>
+          <p><strong>Câu 3:</strong> Vì <i>d</i> = 2<i>f</i> và <i>d'</i> = 2<i>f</i> nên khoảng cách từ vật đến màn chắn là <i>d</i> + <i>d'</i> = 2<i>f</i> + 2<i>f</i> = 4<i>f</i> ⇒ <strong><i>f</i> = <span class="frac"><span class="num"><i>d</i> + <i>d'</i></span><span class="den">4</span></span></strong>.</p>
+        </div>
+      </div>
+
+      <!-- TRẮC NGHIỆM CỦNG CỐ MỤC I -->
+      <div class="quiz-box" data-quiz-group="m1">
+        <div class="quiz-head">
+          <h3>✅ Câu hỏi củng cố nhanh Mục I (Biết – Hiểu)</h3>
+          <button class="btn-reveal" onclick="resetQuizGroup('m1')">🔄 Làm lại</button>
+        </div>
+        <div class="q-card" data-ans="1" data-exp="Trong phương pháp đối xứng Silbermann, đặt vật tại d = 2f thì thu được ảnh thật tại d' = 2f = d, có chiều cao h' = h.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 1: Khi đặt vật phẳng nhỏ AB vuông góc với trục chính của thấu kính hội tụ có tiêu cự f tại vị trí d = 2f, ảnh A'B' thu được có đặc điểm nào?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. Ảnh ảo, cùng chiều, lớn hơn vật.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. Ảnh thật, ngược chiều, bằng vật (h' = h).</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. Ảnh thật, ngược chiều, nhỏ hơn vật.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. Ảnh ảo, cùng chiều, bằng vật.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+        <div class="q-card" data-ans="2" data-exp="Vì d = d' = 2f nên tổng khoảng cách vật – màn chắn là L = d + d' = 4f ⇒ L = 4 × 12 = 48 cm.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 2: Một thấu kính hội tụ có tiêu cự f = 12 cm. Khi điều chỉnh đúng vị trí đối xứng (d = d' = 2f) để ảnh bằng vật, khoảng cách từ vật sáng đến màn chắn bằng bao nhiêu?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. 12 cm.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. 24 cm.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. 48 cm.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. 36 cm.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC II: THÍ NGHIỆM ẢO GIÁ QUANG HỌC HÌNH 9.1 & BẢNG TÍNH SỐ 9.1 -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="2" id="sec-2">
+    <div class="sec-header">
+      <h2>🔬 II. TIẾN HÀNH THÍ NGHIỆM ĐO TIÊU CỰ &amp; XỬ LÍ SỐ LIỆU SỐ</h2>
+      <span class="sec-badge">SGK Trang 48 • [5.3.TC2a] • [3.1.TC2a]</span>
+    </div>
+    <div class="sec-body">
+      <div class="board-box">
+        <strong>Quy trình 3 bước tiến hành thí nghiệm (SGK trang 48):</strong>
+        <ul>
+          <li><strong>Bước 1:</strong> Lắp ráp dụng cụ đồng trục theo Hình 9.1. Đo chiều cao <strong><i>h</i></strong> của vật sáng hình chữ F.</li>
+          <li><strong>Bước 2:</strong> Đặt vật sáng và màn chắn sát thấu kính; <strong>dịch chuyển đồng thời</strong> vật và màn chắn ra xa dần thấu kính những khoảng bằng nhau (<i>d</i> = <i>d'</i>) cho đến khi thu được ảnh chữ F rõ nét trên màn chắn. Đọc và ghi lại <i>d</i>, <i>d'</i> vào Bảng 9.1.</li>
+          <li><strong>Bước 3:</strong> Đo chiều cao <strong><i>h'</i></strong> của ảnh chữ F trên màn chắn. Lặp lại thí nghiệm thêm <strong>2 lần nữa</strong> (tổng 3 lần đo) để tính giá trị trung bình.</li>
+        </ul>
+      </div>
+
+      <!-- SIÊU THÍ NGHIỆM ẢO 2: GIÁ QUANG HỌC HÌNH 9.1 -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">🧪 Thí nghiệm ảo 2 (Hình 9.1): Giá quang học đồng trục đo tiêu cự thấu kính hội tụ</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="lab-btn active" id="btnPower" onclick="toggleLab2Power()">💡 Nguồn 12 V: BẬT</button>
+            <button class="lab-btn active" id="btnSync" onclick="toggleLab2Sync()">🔗 Dịch chuyển đồng thời (d = d'): BẬT</button>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600;">Chọn thấu kính:</span>
+          <button class="lab-btn active" id="btnLens100" onclick="selectLab2Lens(100, false, this)">TK1 (f = 100 mm)</button>
+          <button class="lab-btn" id="btnLens120" onclick="selectLab2Lens(120, false, this)">TK2 (f = 120 mm)</button>
+          <button class="lab-btn" id="btnLens150" onclick="selectLab2Lens(150, false, this)">TK3 (f = 150 mm)</button>
+          <button class="lab-btn gold-btn" id="btnLensMystery" onclick="selectLab2Lens(115, true, this)">❓ Thấu kính bí ẩn (Tự đo!)</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvasLab2" width="900" height="415"></canvas>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-item">
+            <label>Dịch chuyển Vật chữ F (khoảng cách d): <span class="val" id="valL2D">120 mm</span></label>
+            <input type="range" id="sliderL2D" min="60" max="360" step="1" value="120" oninput="onLab2Move('d')">
+          </div>
+          <div class="slider-item">
+            <label>Dịch chuyển Màn chắn (khoảng cách d'): <span class="val" id="valL2Dp">120 mm</span></label>
+            <input type="range" id="sliderL2Dp" min="60" max="360" step="1" value="120" oninput="onLab2Move('dp')">
+          </div>
+        </div>
+
+        <div class="lab-controls" style="margin-top:12px; margin-bottom:6px; justify-content:space-between;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="lab-btn" onclick="nudgeLab2(-10)">⏪ -10 mm</button>
+            <button class="lab-btn" onclick="nudgeLab2(-1)">◀ -1 mm</button>
+            <button class="lab-btn" onclick="nudgeLab2(1)">▶ +1 mm</button>
+            <button class="lab-btn" onclick="nudgeLab2(10)">⏩ +10 mm</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="lab-btn gold-btn" onclick="recordMeasurement()">📝 Ghi kết quả vào Bảng 9.1</button>
+            <button class="lab-btn active" onclick="captureLab2Snapshot()">📸 Chụp ảnh minh chứng [3.1.TC2a]</button>
+          </div>
+        </div>
+
+        <div class="lab-readout">
+          <div class="readout-card"><div class="lbl">Khoảng cách vật (d)</div><div class="num" id="roL2D">120 mm</div></div>
+          <div class="readout-card"><div class="lbl">Khoảng cách ảnh (d')</div><div class="num" id="roL2Dp">120 mm</div></div>
+          <div class="readout-card"><div class="lbl">Chiều cao vật (h) / ảnh (h')</div><div class="num" id="roL2H">30 / 30.0 mm</div></div>
+          <div class="readout-card"><div class="lbl">Độ sắc nét ảnh chữ F</div><div class="num hot" id="roL2Sharp">18% (Rất nhòe)</div></div>
+        </div>
+        <div class="lab-caption" id="capLab2">
+          Kéo thanh trượt để dịch chuyển đồng thời vật chữ F và màn chắn ra xa thấu kính cho đến khi ảnh chữ F trên màn chắn hiện sắc nét 100%!
+        </div>
+
+        <!-- Ảnh chụp minh chứng [3.1.TC2a] -->
+        <div class="snap-preview" id="snapPreview">
+          <div style="color:#38bdf8; font-weight:700; margin-bottom:8px;">📸 Ảnh minh chứng Báo cáo thực hành số [3.1.TC2a] (Chỉ chụp thiết bị &amp; màn chắn – đúng chuẩn ATM6)</div>
+          <img id="snapImg" alt="Ảnh chụp thí nghiệm đo tiêu cự">
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <a id="snapDownload" class="nav-btn media-btn" download="MinhChung_Bai9_DoTieuCu.png">⬇️ Tải ảnh về chèn vào Báo cáo</a>
+            <button class="lab-btn" onclick="document.getElementById('snapPreview').classList.remove('show')">✖ Đóng ảnh xem trước</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG TÍNH XỬ LÍ SỐ LIỆU BẢNG 9.1 [5.3.TC2a] -->
+      <div class="sub-title">Bảng tính xử lí số liệu số – Bảng 9.1 (Tích hợp Năng lực số [5.3.TC2a])</div>
+      <div class="sheet-bar">
+        <div>
+          <strong>📊 Mô phỏng Google Sheets / Excel:</strong>
+          <span class="fx-pill">=AVERAGE(B2:B4)</span>
+          <span class="fx-pill">=(B5+C5)/4</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-reveal" style="background:#0d9488;" onclick="fillSampleTable()">📋 Nạp số liệu mẫu (TK 100 mm)</button>
+          <button class="btn-reveal" style="background:#64748b;" onclick="clearTable91()">🗑️ Xóa bảng làm lại</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="table91">
+          <thead>
+            <tr>
+              <th>Lần đo</th>
+              <th>Khoảng cách vật<br>d (mm)</th>
+              <th>Khoảng cách ảnh<br>d' (mm)</th>
+              <th>Chiều cao vật<br>h (mm)</th>
+              <th>Chiều cao ảnh<br>h' (mm)</th>
+              <th>f = (d + d') / 4<br>(mm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lần 1</strong></td>
+              <td><input class="sheet-input" type="number" id="d1" placeholder="..." oninput="calcTable91()"></td>
+              <td><input class="sheet-input" type="number" id="dp1" placeholder="..." oninput="calcTable91()"></td>
+              <td><input class="sheet-input" type="number" id="h1" placeholder="..." oninput="calcTable91()"></td>
+              <td><input class="sheet-input" type="number" id="hp1" placeholder="..." oninput="calcTable91()"></td>
+              <td id="f1">—</td>
+            </tr>
+            <tr>
+              <td><strong>Lần 2</strong></td>
+              <td><input class="sheet-input" type="number" id="d2" placeholder="..." oninput="calcTable91()"></td>
+              <td><input class="sheet-input" type="number" id="dp2" placeholder="..." oninput="calcTable91()"></td>
+              <td><input class="sheet-input" type="number" id="h2" placeholder="..." oninput="calcTable91()"></td>
+              <td><input class="sheet-input" type="number" id="hp2" placeholder="..." oninput="calcTable91()"></td>
+              <td id="f2">—</td>
+            </tr>
+            <tr>
+              <td><strong>Lần 3</strong></td>
+              <td><input class="sheet-input" type="number" id="d3" placeholder="..." oninput="calcTable91()"></td>
+              <td><input class="sheet-input" type="number" id="dp3" placeholder="..." oninput="calcTable91()"></td>
+              <td><input class="sheet-input" type="number" id="h3" placeholder="..." oninput="calcTable91()"></td>
+              <td><input class="sheet-input" type="number" id="hp3" placeholder="..." oninput="calcTable91()"></td>
+              <td id="f3">—</td>
+            </tr>
+            <tr class="avg-row">
+              <td>Trung bình</td>
+              <td id="d_tb">—</td>
+              <td id="dp_tb">—</td>
+              <td id="h_tb">—</td>
+              <td id="hp_tb">—</td>
+              <td id="f_tb" style="font-size:1.12em; color:#b91c1c;">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="board-box" id="tableSummaryBox" style="background:#f0fdf4; border-left-color:#16a34a;">
+        <strong>Kết quả tự động:</strong> Hãy bấm <em>“Ghi kết quả vào Bảng 9.1”</em> sau khi điều chỉnh ảnh sắc nét trên giá quang học (đủ 3 lần đo) hoặc nhập trực tiếp số đo của nhóm vào bảng để phần mềm tự tính <strong>f = (d<sub>tb</sub> + d'<sub>tb</sub>) / 4</strong>.
+      </div>
+
+      <div class="atm-warn">
+        <strong>🛡️ Quy tắc An toàn quang học &amp; An toàn mạng khi thực hành (ATM4 [B] &amp; ATM6 [B]):</strong>
+        <ul style="margin:6px 0 0; padding-left:20px;">
+          <li><strong>ATM4 [B]:</strong> Chỉ truy cập bảng tính và mô phỏng quang học từ nguồn chính thống (Google Sheets, <code>phet.colorado.edu</code>); <strong>tuyệt đối không</strong> chiếu chùm sáng mạnh hay ánh sáng Mặt Trời qua thấu kính vào mắt hoặc trực tiếp vào ống kính camera điện thoại (gây tổn thương võng mạc và cháy cảm biến).</li>
+          <li><strong>ATM6 [B]:</strong> Ghi chép trung thực 100% số đo có sai số tự nhiên, không tự ý sửa số liệu cho trùng khớp giả tạo; khi chụp ảnh minh chứng chỉ chụp thiết bị và màn chắn, <strong>không chụp lộ gương mặt/thông tin cá nhân</strong> của bạn khi chưa được đồng ý.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC III: BÁO CÁO THỰC HÀNH, NHẬN XÉT & SO SÁNH PHƯƠNG PHÁP -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="3" id="sec-3">
+    <div class="sec-header">
+      <h2>📊 III. NHẬN XÉT KẾT QUẢ &amp; SO SÁNH CÁC PHƯƠNG ÁN ĐO TIÊU CỰ</h2>
+      <span class="sec-badge">SGK Trang 48 • Báo cáo thực hành</span>
+    </div>
+    <div class="sec-body">
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>❓ 3 câu hỏi thảo luận mục III – Báo cáo thực hành (Nguyên văn SGK trang 48):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <div class="sgk-q-text">
+          <p style="margin:4px 0;"><strong>1.</strong> So sánh chiều cao h' của ảnh với chiều cao h của vật.</p>
+          <p style="margin:4px 0;"><strong>2.</strong> So sánh giá trị tiêu cự f đo được với số liệu ghi trên thấu kính và nhận xét về sai số.</p>
+          <p style="margin:4px 0;"><strong>3.</strong> So sánh ưu điểm và nhược điểm của phương pháp đo tiêu cự Silbermann với phương án đo trực tiếp khoảng cách từ quang tâm O tới tiêu điểm chính F.</p>
+        </div>
+        <div class="sgk-answer">
+          <p><strong>1. So sánh h' và h:</strong> Chiều cao ảnh <strong><i>h'</i> ≈ <i>h</i></strong> (gần bằng nhau; chênh lệch nhỏ cỡ 0,5 – 1 mm do sai số đọc thước và xác định độ nét).</p>
+          <p><strong>2. So sánh f đo được với số ghi trên thấu kính:</strong> Giá trị trung bình <i>f</i> = <span class="frac"><span class="num"><i>d</i><sub>tb</sub> + <i>d'</i><sub>tb</sub></span><span class="den">4</span></span> <strong>xấp xỉ bằng</strong> tiêu cự danh định ghi trên thấu kính. Nguyên nhân sai số nhỏ: độ chia nhỏ nhất của thước (1 mm), cảm quan xác định vị trí ảnh nét nhất, vật – thấu kính – màn chắn chưa đồng trục tuyệt đối.</p>
+          <p><strong>3. So sánh ưu – nhược điểm phương pháp Silbermann với cách đo trực tiếp OF:</strong> Xem bảng đối chiếu chuẩn bên dưới.</p>
+        </div>
+      </div>
+
+      <div class="sub-title">Bảng tổng hợp đối chiếu hai phương pháp đo tiêu cự</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">Tiêu chí</th>
+              <th style="width:40%;">Phương pháp đối xứng (Silbermann)</th>
+              <th style="width:40%;">Đo trực tiếp khoảng cách OF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ưu điểm</strong></td>
+              <td style="text-align:left;">
+                • Dễ bố trí trong phòng thí nghiệm với nguồn sáng thường (không cần chùm tia song song chuẩn).<br>
+                • Ảnh chữ F to, rõ nét, dễ xác định vị trí chính xác.<br>
+                • Khoảng cách đo lớn (<i>d</i> + <i>d'</i> = 4<i>f</i>) và đo giữa vật – màn nên <strong>giảm mạnh sai số</strong> (không phải xác định trực tiếp quang tâm <i>O</i> nằm trong kính).
+              </td>
+              <td style="text-align:left;">
+                • Dụng cụ đơn giản (chỉ cần thấu kính, màn chắn và thước kẻ).<br>
+                • Thao tác thực hiện rất nhanh (đặc biệt khi đo nhanh ngoài trời bằng vật ở xa).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Nhược điểm</strong></td>
+              <td style="text-align:left;">
+                • Cần bộ giá quang học đồng trục đầy đủ.<br>
+                • Tốn nhiều thời gian căn chỉnh và thao tác dịch chuyển đồng thời hai bên (vật và màn chắn).
+              </td>
+              <td style="text-align:left;">
+                • Khó tạo chùm tia tới thật sự song song trong phòng học.<br>
+                • Điểm sáng hội tụ rất nhỏ, khó xác định đúng vị trí quang tâm <i>O</i> nằm trong bề dày thấu kính ⇒ <strong>sai số lớn</strong>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TRẮC NGHIỆM CỦNG CỐ MỤC III -->
+      <div class="quiz-box" data-quiz-group="m3">
+        <div class="quiz-head">
+          <h3>✅ Câu hỏi củng cố nhanh Mục III (Hiểu)</h3>
+          <button class="btn-reveal" onclick="resetQuizGroup('m3')">🔄 Làm lại</button>
+        </div>
+        <div class="q-card" data-ans="0" data-exp="Đo khoảng cách lớn d + d' = 4f trực tiếp giữa vật và màn chắn giúp tránh việc phải xác định quang tâm O ẩn bên trong bề dày thấu kính, đồng thời chia cho 4 làm sai số của f giảm đi 4 lần.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 1: Vì sao phương pháp Silbermann cho độ chính xác cao hơn phương pháp đo trực tiếp khoảng cách OF?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. Không cần tạo chùm sáng song song chuẩn và tránh được sai số xác định quang tâm O nằm bên trong thấu kính.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. Vì phương pháp Silbermann không cần dùng đến thước đo độ dài.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. Vì ảnh thu được trên màn chắn luôn là ảnh ảo phóng đại rất lớn.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. Vì thấu kính hội tụ tự thay đổi tiêu cự cho khớp với màn chắn.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC IV: LUYỆN TẬP – ĐẤU TRƯỜNG 6 CÂU TRẮC NGHIỆM (CHUẨN KHBD) -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="4" id="sec-4">
+    <div class="sec-header">
+      <h2>🏆 HOẠT ĐỘNG 3: LUYỆN TẬP – ĐẤU TRƯỜNG 6 CÂU TRẮC NGHIỆM</h2>
+      <span class="sec-badge">Chuẩn KHBD • 10 phút</span>
+    </div>
+    <div class="sec-body">
+      <div class="arena-bar">
+        <div>
+          <strong>⚡ ĐẤU TRƯỜNG BÀI 9: ĐO TIÊU CỰ THẤU KÍNH HỘI TỤ</strong>
+          <div style="font-size:0.85em; color:#cbd5e1;">Trả lời đúng 6 câu hỏi trọng tâm về lí thuyết, thực hành và ATM4 – ATM6</div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <span>⏱️ Thời gian: <strong id="arenaTimer" style="color:#fde047;">00:00</strong></span>
+          <span>🎯 Điểm: <strong id="arenaScore" style="color:#4ade80;">0 / 6</strong></span>
+          <button class="lab-btn gold-btn" onclick="resetArena()">🔄 Làm lại Đấu trường</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="arenaProgress"></div></div>
+      </div>
+
+      <div id="arenaContainer">
+        <div class="q-card arena-q" data-ans="1" data-exp="Khi đặt vật tại d = 2f trước thấu kính hội tụ thì thu được ảnh thật tại d' = 2f có kích thước bằng vật (h' = h).">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 1. Trong thí nghiệm đo tiêu cự của thấu kính hội tụ bằng phương pháp Silbermann, điều kiện để ảnh thật có kích thước bằng vật (h' = h) là vật phải đặt cách thấu kính một khoảng:</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. d = f.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. d = 2f.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. d &lt; f.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. d = 4f.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="1" data-exp="Vì d = 2f và d' = 2f nên d + d' = 4f ⇒ f = (d + d') / 4.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 2. Khi đo tiêu cự thấu kính hội tụ bằng phương pháp đối xứng, biết khoảng cách từ vật đến thấu kính là d và từ ảnh đến thấu kính là d' (với d = d'), công thức tính tiêu cự f là:</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. f = (d + d') / 2.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. f = (d + d') / 4.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. f = d + d'.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. f = (d · d') / 4.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="2" data-exp="Theo Bước 2 SGK trang 48: đặt vật và màn chắn sát thấu kính, sau đó dịch chuyển đồng thời cả hai ra xa thấu kính những khoảng bằng nhau cho tới khi ảnh chữ F rõ nét trên màn chắn.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 3. Trong thí nghiệm đo tiêu cự thấu kính hội tụ (Hình 9.1), để thu được ảnh có kích thước bằng vật, ta thao tác như thế nào?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. Giữ cố định vật, chỉ dịch chuyển màn chắn ra xa thấu kính.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. Giữ cố định màn chắn, chỉ dịch chuyển thấu kính lại gần vật.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. Đặt vật và màn chắn sát thấu kính rồi dịch chuyển đồng thời cả hai ra xa thấu kính những khoảng bằng nhau cho đến khi ảnh rõ nét.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. Đặt vật và màn chắn ở hai đầu xa nhất của giá quang học rồi tắt đèn nguồn sáng.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="1" data-exp="Áp dụng công thức phương pháp Silbermann: f = (d_tb + d'_tb) / 4 = (202 + 198) / 4 = 400 / 4 = 100 mm.">
+          <div class="q-stem"><span class="q-level vd">Vận dụng</span>Câu 4. Một nhóm học sinh tiến hành đo tiêu cự thấu kính hội tụ theo phương pháp Silbermann, thu được giá trị trung bình d<sub>tb</sub> = 202 mm và d'<sub>tb</sub> = 198 mm. Giá trị trung bình của tiêu cự f là:</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. 200 mm.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. 100 mm.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. 50 mm.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. 400 mm.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="2" data-exp="Lặp lại phép đo nhiều lần và lấy giá trị trung bình cộng là quy tắc chuẩn trong thực hành Vật lí giúp giảm sai số ngẫu nhiên và tăng độ chính xác của kết quả đo.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 5. Vì sao trong Bài 9 ta cần lặp lại phép đo ít nhất 3 lần và tính giá trị trung bình?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. Để làm thay đổi tiêu cự của thấu kính.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. Để phóng đại kích thước chữ F lớn hơn nữa.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. Để giảm sai số ngẫu nhiên và tăng độ chính xác cho kết quả đo tiêu cự.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. Để kiểm tra độ bền của giá quang học.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="2" data-exp="Tuân thủ ATM4 (không chiếu nắng qua TKHT vào mắt/camera, không dùng phần mềm bẻ khóa) và ATM6 (ghi số liệu trung thực, chỉ chụp thiết bị & màn chắn không lộ mặt bạn).">
+          <div class="q-stem"><span class="q-level hieu">NLS – ATM</span>Câu 6. Hành vi nào sau đây đảm bảo an toàn quang học và an toàn mạng (ATM4, ATM6) khi thực hành đo tiêu cự thấu kính hội tụ?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. Hướng thấu kính hội tụ trực tiếp vào Mặt Trời rồi đặt ống kính điện thoại ngay tại tiêu điểm để chụp ảnh.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. Sửa lại số liệu đo trong Bảng 9.1 cho trùng khớp tuyệt đối với số ghi trên thấu kính trước khi nộp.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. Ghi nhận số liệu đo trung thực vào bảng tính chính thống, chỉ chụp ảnh thiết bị và màn chắn làm minh chứng.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. Tải phần mềm bảng tính bẻ khóa từ trang web lạ về máy để vẽ biểu đồ.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+
+      <!-- GÓC HÒA NHẬP HSKT LỚP 9E3 (2 CÂU HÌNH ẢNH TỐI GIẢN) -->
+      <div class="hskt-box" style="margin-top:18px;">
+        <strong>💙 Phiếu hình ảnh tối giản dành riêng cho học sinh hòa nhập (Lớp 9E3):</strong>
+        <p style="margin:6px 0;"><strong>Câu 1:</strong> Em hãy bấm chọn vào hình <strong>Thấu kính hội tụ (rìa mỏng, phần giữa phồng to)</strong>:</p>
+        <div class="hskt-cards">
+          <div class="hskt-choice" onclick="checkHskt(this, true, 'hsktFb1')">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+              <path d="M40 8 Q62 40 40 72 Q18 40 40 8 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+            </svg>
+            <div><strong>Hình A</strong> (Rìa mỏng, giữa phồng)</div>
+          </div>
+          <div class="hskt-choice" onclick="checkHskt(this, false, 'hsktFb1')">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+              <path d="M22 8 L58 8 Q44 40 58 72 L22 72 Q36 40 22 8 Z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+            </svg>
+            <div><strong>Hình B</strong> (Rìa dày, giữa lõm)</div>
+          </div>
+        </div>
+        <div id="hsktFb1" style="margin-top:8px; font-weight:700;"></div>
+
+        <p style="margin:12px 0 6px;"><strong>Câu 2:</strong> Em hãy bấm chọn vào hình <strong>Màn chắn hứng ảnh chữ F rõ nét</strong>:</p>
+        <div class="hskt-cards">
+          <div class="hskt-choice" onclick="checkHskt(this, false, 'hsktFb2')">
+            <svg width="90" height="75" viewBox="0 0 90 75">
+              <rect x="10" y="25" width="70" height="26" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+              <text x="45" y="43" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">12 V</text>
+            </svg>
+            <div><strong>Hình A</strong> (Nguồn điện)</div>
+          </div>
+          <div class="hskt-choice" onclick="checkHskt(this, true, 'hsktFb2')">
+            <svg width="90" height="75" viewBox="0 0 90 75">
+              <rect x="15" y="10" width="60" height="55" rx="4" fill="#ffffff" stroke="#0f4c81" stroke-width="3"/>
+              <text x="45" y="48" text-anchor="middle" font-size="30" font-weight="bold" fill="#dc2626" transform="rotate(180 45 38)">F</text>
+            </svg>
+            <div><strong>Hình B</strong> (Màn chắn hứng chữ F)</div>
+          </div>
+        </div>
+        <div id="hsktFb2" style="margin-top:8px; font-weight:700;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC V: VẬN DỤNG & EM CÓ THỂ (ĐO NHANH TIÊU CỰ BẰNG VẬT Ở XA) -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="5" id="sec-5">
+    <div class="sec-header">
+      <h2>🌳 HOẠT ĐỘNG 4: VẬN DỤNG &amp; EM CÓ THỂ – ĐO NHANH TIÊU CỰ BẰNG VẬT Ở XA</h2>
+      <span class="sec-badge">SGK Trang 48 • 5 phút &amp; Nhiệm vụ về nhà</span>
+    </div>
+    <div class="sec-body">
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>💡 Câu hỏi Vận dụng (Em có thể – Trang 48 SGK):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“Nếu không có giá quang học đồng trục, chỉ có 1 thấu kính hội tụ, 1 tờ giấy trắng làm màn chắn và 1 chiếc thước kẻ, làm thế nào để đo nhanh tiêu cự của thấu kính bằng nguồn sáng / vật ở rất xa (như hàng cây, tòa nhà ngoài cửa sổ)? Cần lưu ý an toàn gì?”</p>
+        <div class="sgk-answer">
+          <ul>
+            <li><strong>Cách tiến hành:</strong> Đứng trong phòng hướng thấu kính hội tụ về phía hàng cây hoặc tòa nhà ở rất xa ngoài cửa sổ (vì <i>d</i> ≫ <i>f</i> nên chùm sáng từ vật truyền tới thấu kính gần như là chùm tia song song). Dịch chuyển tờ giấy trắng phía sau thấu kính cho đến khi thu được <strong>ảnh thật, ngược chiều, rất rõ nét</strong> của hàng cây/tòa nhà trên tờ giấy.</li>
+            <li><strong>Xác định tiêu cự:</strong> Dùng thước đo khoảng cách <i>d'</i> từ thấu kính tới tờ giấy trắng ⇒ <strong><i>f</i> ≈ <i>d'</i></strong>.</li>
+            <li><strong>Cảnh báo an toàn (ATM4):</strong> Tuyệt đối <strong>không hướng thấu kính về phía Mặt Trời</strong> để nhìn bằng mắt hoặc đặt camera điện thoại tại tiêu điểm (gây bỏng võng mạc, hỏng cảm biến hoặc gây cháy giấy/vật dễ cháy).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 3: ĐO TIÊU CỰ BẰNG VẬT Ở RẤT XA NGOÀI CỬA SỔ -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">🪟 Thí nghiệm ảo 3: Đo nhanh tiêu cự thấu kính hội tụ bằng hàng cây ngoài cửa sổ (d ≫ f ⇒ d' ≈ f)</div>
+        </div>
+        <div class="lab-controls">
+          <button class="lab-btn active" id="btnFarTree" onclick="setFarMode('tree')">🌳 Hướng về hàng cây ngoài cửa sổ (An toàn)</button>
+          <button class="lab-btn warn-btn" id="btnFarSun" onclick="setFarMode('sun')">☀️ Thử hướng thẳng Mặt Trời (Xem cảnh báo ATM4)</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasLab3" width="900" height="330"></canvas>
+        </div>
+        <div class="slider-grid">
+          <div class="slider-item">
+            <label>Dịch chuyển tờ giấy trắng (khoảng cách d' trên thước): <span class="val" id="valL3Dp">70 mm</span></label>
+            <input type="range" id="sliderL3Dp" min="40" max="200" step="1" value="70" oninput="updateLab3()">
+          </div>
+          <div class="slider-item">
+            <label>Tiêu cự thật của thấu kính mẫu: <span class="val">110 mm</span></label>
+            <div style="font-size:0.86em; color:#94a3b8; margin-top:4px;">Kéo tờ giấy đến đúng vị trí ảnh hàng cây nét nhất để đọc <i>f</i> ≈ <i>d'</i>!</div>
+          </div>
+        </div>
+        <div class="lab-caption" id="capLab3">
+          Kéo tờ giấy trắng dọc theo thước kẻ để hứng ảnh rõ nét của hàng cây ngoài cửa sổ.
+        </div>
+      </div>
+
+      <div class="nls-atm-box">
+        <strong>📌 Nhiệm vụ về nhà – Hoàn thiện Báo cáo thực hành số ([3.1.TC2a], ATM4, ATM6):</strong>
+        <ul style="margin:6px 0 0; padding-left:20px;">
+          <li>Mỗi nhóm hoàn thiện <strong>Báo cáo thực hành số</strong> (Google Docs / Canva / PowerPoint) gồm: (1) Bảng 9.1 xử lí bằng công thức bảng tính <code>[5.3.TC2a]</code>; (2) 02 ảnh chụp minh chứng có chú thích <i>d</i>, <i>d'</i>, <i>h</i>, <i>h'</i> <code>[3.1.TC2a]</code>; (3) Trả lời 3 câu hỏi nhận xét mục III; (4) Bảng phân công nhiệm vụ trung thực của từng thành viên <code>ATM6 [B]</code> và nộp đúng không gian lớp.</li>
+          <li><strong>Học sinh hòa nhập (Lớp 9E3):</strong> Cùng người thân tìm 01 đồ vật có thấu kính tại gia đình (kính lúp, kính lão, ống nhòm...) và chụp 01 bức ảnh gửi thầy.</li>
+          <li>Đọc trước <strong>Bài 10: Kính lúp. Bài tập thấu kính</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- THANH CHUYỂN SLIDE (CHỈ HIỆN KHI BẬT CHẾ ĐỘ TỪNG MỤC) -->
+  <div class="slide-nav-footer">
+    <button class="btn-reveal" onclick="stepSlide(-1)">⬅️ Mục trước</button>
+    <strong id="slideIndicator" style="color:#0f4c81;">Mục 1 / 6: Khởi động</strong>
+    <button class="btn-reveal" onclick="stepSlide(1)">Mục tiếp theo ➡️</button>
+  </div>
+
+  <footer class="site-footer">
+    Bài giảng điện tử tương tác KHTN 9 (Kết nối tri thức với cuộc sống) • Bài 9: Thực hành đo tiêu cự của thấu kính hội tụ • Tổ KHTN – Công nghệ, Trường THCS Ninh Hòa
+  </footer>
+</main>
+
+<!-- ===== MODAL KHO TƯ LIỆU & VIDEO BÀI GIẢNG ===== -->
+<div class="modal-backdrop" id="resourceModal" onclick="if(event.target===this) closeResourceModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h3 style="margin:0; color:#0f4c81;">🎬 Kho Tư Liệu &amp; Video Bài Giảng — Bài 9</h3>
+        <div style="font-size:0.84em; color:#64748b;">Tự động lưu trên trình duyệt • Có nút đóng gói thành file HTML mới mang đi mọi máy tính</div>
+      </div>
+      <button class="modal-close" onclick="closeResourceModal()">✕</button>
+    </div>
+
+    <!-- Trình phát YouTube tích hợp -->
+    <div class="yt-player-wrap" id="ytPlayerWrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+        <strong id="ytPlayerTitle">Đang phát video...</strong>
+        <div style="display:flex; gap:8px;">
+          <a id="ytExternalLink" href="#" target="_blank" rel="noopener" class="nav-btn" style="padding:4px 10px;">↗️ Mở trực tiếp trên YouTube</a>
+          <button class="lab-btn" onclick="closeYtPlayer()">Đóng trình phát</button>
+        </div>
+      </div>
+      <iframe id="ytIframe" class="yt-frame" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+
+    <!-- Khu vực 1: Video YouTube -->
+    <div class="sub-title" style="margin-top:4px;">1. Thêm Video YouTube mới vào bài giảng (<span id="vidCount">0</span> video)</div>
+    <div class="res-form">
+      <input type="text" id="vidTitle" placeholder="Tên gợi nhớ (VD: Thí nghiệm đo tiêu cự TKHT)">
+      <input type="text" id="vidUrl" placeholder="Dán đường link YouTube (https://youtu.be/...)">
+      <button class="btn-reveal" style="background:#dc2626;" onclick="addVideoItem()">+ Lưu video</button>
+    </div>
+    <div class="res-list" id="videoList"></div>
+
+    <!-- Khu vực 2: Link Trang web bất kỳ -->
+    <div class="sub-title">2. Thêm Link Trang Web bất kỳ (PhET, Google Sheets, Azota...) (<span id="webCount">0</span> trang web)</div>
+    <div class="res-form">
+      <input type="text" id="webTitle" placeholder="Tên gợi nhớ (VD: Mô phỏng PhET Quang hình học)">
+      <input type="text" id="webUrl" placeholder="Dán địa chỉ URL trang web (https://...)">
+      <button class="btn-reveal" style="background:#0284c7;" onclick="addWebItem()">+ Lưu web</button>
+    </div>
+    <div class="res-list" id="webList"></div>
+
+    <!-- Nút đóng gói mang đi mọi máy -->
+    <div style="margin-top:16px; padding-top:14px; border-top:2px dashed #cbd5e1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="font-size:0.86em; color:#475569;">
+        💡 Sau khi thêm link video/web riêng của thầy, bấm nút bên phải để tải về file <code>.html</code> đã <strong>nhúng cứng 100% link</strong> mang sang máy khác dạy không bị mất!
+      </div>
+      <button class="btn-reveal" style="background:linear-gradient(90deg,#0d9488,#0284c7); padding:9px 16px;" onclick="exportPackagedHtml()">
+        💾 Lưu thành file HTML mới (Mang đi mọi máy)
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   1. DỮ LIỆU TƯ LIỆU MẶC ĐỊNH (NHÚNG CỨNG TRONG FILE HTML)
+   ========================================================================= */
+const DEFAULT_RESOURCES = /*__EMBEDDED_RESOURCES_START__*/{
+  "videos": [
+    { "title": "Thí nghiệm thực hành đo tiêu cự của thấu kính hội tụ (KHTN 9)", "url": "https://www.youtube.com/results?search_query=th%C3%AD+nghi%E1%BB%87m+%C4%91o+ti%C3%AAu+c%E1%BB%B1+th%E1%BA%A5u+k%C3%ADnh+h%E1%BB%99i+t%E1%BB%A5+khtn+9" },
+    { "title": "Hướng dẫn dùng phương pháp Silbermann (d = d' = 2f)", "url": "https://www.youtube.com/results?search_query=ph%C6%B0%C6%A1ng+ph%C3%A1p+silbermann+%C4%91o+ti%C3%AAu+c%E1%BB%B1+th%E1%BA%A5u+k%C3%ADnh" },
+    { "title": "Kênh bài giảng KHTN – Công nghệ (@khtncn)", "url": "https://www.youtube.com/@khtncn" }
+  ],
+  "webs": [
+    { "title": "PhET Interactive Simulations – Quang hình học (Geometric Optics)", "url": "https://phet.colorado.edu/vi/simulations/geometric-optics" },
+    { "title": "Google Sheets – Tạo bảng tính xử lí số liệu Bảng 9.1 [5.3.TC2a]", "url": "https://sheets.new" },
+    { "title": "Trang ôn tập Vật lí 9 – Thầy Thọ C2", "url": "https://thaythoc2.github.io/vatly9" },
+    { "title": "Azota – Hệ thống luyện tập & kiểm tra trực tuyến", "url": "https://azota.vn" }
+  ]
+}/*__EMBEDDED_RESOURCES_END__*/;
+
+const STORAGE_KEY = 'bai9_khtn9_resources_v1';
+let resources = loadResources();
+
+function loadResources() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.videos) && Array.isArray(parsed.webs)) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_RESOURCES));
+}
+function saveResources() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(resources)); } catch (e) {}
+  renderResources();
+}
+
+/* =========================================================================
+   2. ĐIỀU HƯỚNG TRÌNH CHIẾU, CỠ CHỮ, ĐÁP ÁN & ÂM THANH
+   ========================================================================= */
+let currentSlide = 0;
+let isSlideMode = false;
+let fontScale = 1;
+let allAnsOpen = false;
+const slideNames = ['Khởi động', 'I. Dụng cụ & Lí thuyết', 'II. Thực hành đo f', 'III. Báo cáo & Nhận xét', 'Luyện tập (6 câu)', 'Vận dụng & Em có thể'];
+
+function goSection(idx) {
+  currentSlide = idx;
+  document.querySelectorAll('.topbar .nav-btn[onclick^="goSection"]').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  if (isSlideMode) {
+    document.querySelectorAll('.lesson-section').forEach((s, i) => {
+      s.classList.toggle('slide-active', i === idx);
+    });
+    document.getElementById('slideIndicator').textContent = `Mục ${idx + 1} / 6: ${slideNames[idx]}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    const el = document.getElementById('sec-' + idx);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+}
+
+function toggleSlideMode() {
+  isSlideMode = !isSlideMode;
+  document.body.classList.toggle('slide-mode', isSlideMode);
+  document.getElementById('btnModeToggle').textContent = isSlideMode ? '📜 Xem toàn bài' : '🎞️ Chế độ Từng mục';
+  if (isSlideMode) goSection(currentSlide);
+}
+
+function stepSlide(delta) {
+  const next = Math.max(0, Math.min(5, currentSlide + delta));
+  goSection(next);
+}
+
+function changeFont(delta) {
+  fontScale = Math.max(0.85, Math.min(1.45, +(fontScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function toggleAnswer(btn) {
+  const box = btn.closest('.sgk-qa').querySelector('.sgk-answer');
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? 'Ẩn đáp án' : 'Xem đáp án';
+}
+
+function toggleAllAnswers() {
+  allAnsOpen = !allAnsOpen;
+  document.querySelectorAll('.sgk-qa').forEach(qa => {
+    const ans = qa.querySelector('.sgk-answer');
+    const btn = qa.querySelector('.btn-reveal');
+    if (ans) ans.classList.toggle('open', allAnsOpen);
+    if (btn) btn.textContent = allAnsOpen ? 'Ẩn đáp án' : 'Xem đáp án';
+  });
+  document.getElementById('btnAllAns').textContent = allAnsOpen ? '🙈 Ẩn hết đáp án' : '👁️ Mở hết đáp án';
+}
+
+// Web Audio API feedback
+let audioCtx = null;
+function playTone(ok) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (ok) {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.09);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.29);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(175, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.29);
+    }
+  } catch (e) {}
+}
+
+/* =========================================================================
+   3. CANVAS HELPER FUNCTIONS (VẼ TIA LASER PHÁT SÁNG 3 LỚP, KHÔNG BAO GIỜ MẤT NÉT)
+   ========================================================================= */
+function drawGrid(ctx, w, h) {
+  ctx.fillStyle = '#060b16';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= w; x += 30) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+  }
+  for (let y = 0; y <= h; y += 30) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+}
+
+function drawGlowRay(ctx, x1, y1, x2, y2, color, width = 2.6, dashed = false) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  if (dashed) {
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.restore();
+    return;
+  }
+  // Lớp 1: hào quang rộng
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = 0.22;
+  ctx.lineWidth = width + 7;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  // Lớp 2: thân tia sáng
+  ctx.globalAlpha = 0.85;
+  ctx.lineWidth = width + 1.4;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  // Lớp 3: lõi sáng trắng
+  ctx.strokeStyle = '#ffffff';
+  ctx.globalAlpha = 0.72;
+  ctx.lineWidth = Math.max(1, width * 0.42);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.restore();
+}
+
+function drawMidArrow(ctx, x1, y1, x2, y2, color = '#fde047', t = 0.52) {
+  const mx = x1 + (x2 - x1) * t;
+  const my = y1 + (y2 - y1) * t;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.translate(mx, my);
+  ctx.rotate(ang);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(7, 0);
+  ctx.lineTo(-5, -4.5);
+  ctx.lineTo(-3, 0);
+  ctx.lineTo(-5, 4.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawGlassLens(ctx, cx, cy, halfH, halfW = 18) {
+  ctx.save();
+  const grad = ctx.createLinearGradient(cx - halfW, cy, cx + halfW, cy);
+  grad.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+  grad.addColorStop(0.5, 'rgba(186, 230, 253, 0.52)');
+  grad.addColorStop(1, 'rgba(56, 189, 248, 0.24)');
+  ctx.fillStyle = grad;
+  ctx.strokeStyle = '#7dd3fc';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - halfH);
+  ctx.quadraticCurveTo(cx + halfW * 1.45, cy, cx, cy + halfH);
+  ctx.quadraticCurveTo(cx - halfW * 1.45, cy, cx, cy - halfH);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawSymbolLens(ctx, cx, cy, halfH) {
+  ctx.save();
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 3.2;
+  ctx.beginPath(); ctx.moveTo(cx, cy - halfH); ctx.lineTo(cx, cy + halfH); ctx.stroke();
+  // Mũi tên 2 đầu hướng ra ngoài (TKHT)
+  ctx.beginPath();
+  ctx.moveTo(cx - 9, cy - halfH + 12); ctx.lineTo(cx, cy - halfH); ctx.lineTo(cx + 9, cy - halfH + 12);
+  ctx.moveTo(cx - 9, cy + halfH - 12); ctx.lineTo(cx, cy + halfH); ctx.lineTo(cx + 9, cy + halfH - 12);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/* =========================================================================
+   4. THÍ NGHIỆM ẢO 0: ĐO TRỰC TIẾP OF (LÍ TƯỞNG vs THỰC TẾ)
+   ========================================================================= */
+let lab0Mode = 'ideal';
+function setLab0Mode(mode) {
+  lab0Mode = mode;
+  document.getElementById('btnLab0Ideal').classList.toggle('active', mode === 'ideal');
+  document.getElementById('btnLab0Real').classList.toggle('active', mode === 'real');
+  const cap = document.getElementById('capLab0');
+  if (mode === 'ideal') {
+    cap.textContent = 'Trường hợp lí tưởng: Chùm 3 tia sáng đỏ song song trục chính qua thấu kính hội tụ hội tụ chính xác tại F (OF = f = 100 mm).';
+  } else {
+    cap.textContent = 'Thực tế phòng thí nghiệm: Chùm tia khó song song tuyệt đối, vùng hội tụ bị nhòe và quang tâm O nằm ẩn trong bề dày kính ⇒ đo trực tiếp OF có sai số lớn!';
+  }
+}
+
+function renderLab0(t) {
+  const c = document.getElementById('canvasLab0');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  drawGrid(ctx, W, H);
+
+  const cx = 430, cy = 155, fx = cx + 220;
+
+  // Trục chính
+  ctx.save();
+  ctx.setLineDash([6, 5]);
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(40, cy); ctx.lineTo(860, cy); ctx.stroke();
+  ctx.restore();
+
+  // Đèn phát 3 tia
+  ctx.fillStyle = '#1e293b';
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(55, cy - 72, 62, 144, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ef4444';
+  [-48, 0, 48].forEach(dy => ctx.fillRect(117, cy + dy - 5, 8, 10));
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('Đèn 3 tia', 86, cy + 92);
+
+  // Thấu kính hội tụ
+  drawGlassLens(ctx, cx, cy, 105, lab0Mode === 'real' ? 24 : 18);
+
+  // Vẽ 3 tia sáng ĐỎ ĐỒNG NHẤT trước và sau thấu kính
+  const ys = [cy - 48, cy, cy + 48];
+  const spread = lab0Mode === 'real' ? 14 : 0; // hơi lệch song song ở chế độ thực tế
+  ys.forEach((yStart, idx) => {
+    const yHit = lab0Mode === 'real' ? yStart + (idx === 0 ? -9 : idx === 2 ? 9 : 2) : yStart;
+    drawGlowRay(ctx, 125, yStart, cx, yHit, '#ef4444', 2.8);
+    drawMidArrow(ctx, 125, yStart, cx, yHit, '#fde047', (0.25 + (t * 0.0004)) % 0.7 + 0.15);
+
+    const fTargetX = lab0Mode === 'real' ? fx + (idx === 0 ? 22 : idx === 2 ? -18 : 0) : fx;
+    const fTargetY = lab0Mode === 'real' ? cy + (idx === 1 ? 5 : 0) : cy;
+    const xEnd = 780;
+    const yEnd = yHit + (fTargetY - yHit) * ((xEnd - cx) / (fTargetX - cx));
+    drawGlowRay(ctx, cx, yHit, xEnd, yEnd, '#ef4444', 2.8);
+    drawMidArrow(ctx, cx, yHit, fTargetX, fTargetY, '#fde047', 0.55);
+  });
+
+  // Màn chắn tại F
+  ctx.fillStyle = 'rgba(226, 232, 240, 0.9)';
+  ctx.fillRect(fx - 3, cy - 88, 6, 176);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('Màn chắn', fx, cy - 96);
+
+  // Vùng hội tụ F
+  if (lab0Mode === 'ideal') {
+    ctx.beginPath(); ctx.arc(fx, cy, 8, 0, Math.PI * 2);
+    ctx.fillStyle = '#fde047'; ctx.fill();
+    ctx.fillStyle = '#fde047'; ctx.font = '700 15px Segoe UI';
+    ctx.fillText('F (sắc nét)', fx + 4, cy - 16);
+  } else {
+    // Vùng nhòe rộng
+    const g = ctx.createRadialGradient(fx, cy, 2, fx, cy, 26);
+    g.addColorStop(0, 'rgba(253, 224, 71, 0.85)');
+    g.addColorStop(1, 'rgba(239, 68, 68, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(fx, cy, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f87171'; ctx.font = '700 13.5px Segoe UI';
+    ctx.fillText('Vùng sáng nhòe (khó chốt tâm F)', fx + 8, cy - 30);
+
+    // Dấu hỏi quanh quang tâm O trong bề dày kính
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+    ctx.strokeRect(cx - 24, cy - 22, 48, 44);
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#fbbf24'; ctx.font = '700 12.5px Segoe UI';
+    ctx.fillText('O nằm bên trong kính?', cx, cy - 114);
+  }
+
+  // Điểm O và thước đo OF
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '700 14px Segoe UI'; ctx.fillText('O', cx - 14, cy + 20);
+
+  // Đoạn đo f phía dưới
+  const ry = 272;
+  ctx.strokeStyle = lab0Mode === 'ideal' ? '#4ade80' : '#f87171';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, ry); ctx.lineTo(fx, ry); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx, ry - 7); ctx.lineTo(cx, ry + 7);
+  ctx.moveTo(fx, ry - 7); ctx.lineTo(fx, ry + 7);
+  ctx.stroke();
+  ctx.fillStyle = lab0Mode === 'ideal' ? '#4ade80' : '#f87171';
+  ctx.font = '700 14px Segoe UI';
+  ctx.fillText(lab0Mode === 'ideal' ? 'OF = f = 100 mm' : 'OF = f ± sai số lớn (khó đặt vạch 0 tại O)', (cx + fx) / 2, ry - 8);
+}
+
+/* =========================================================================
+   5. MỤC I: 6 BỘ PHẬN DỤNG CỤ & THÍ NGHIỆM ẢO 1 (CHỨNG MINH d = 2f)
+   ========================================================================= */
+const partDescriptions = {
+  1: '<strong>(1) Nguồn sáng (đèn chiếu):</strong> Tạo chùm sáng mạnh chiếu qua kính mờ hình chữ F để làm vật sáng.',
+  2: '<strong>(2) Vật sáng bằng kính mờ hình chữ F:</strong> Có kích thước cố định (h ≈ 30 mm), bất đối xứng giúp học sinh dễ nhận biết ảnh ngược chiều và đo chính xác chiều cao ảnh h\'.',
+  3: '<strong>(3) Thấu kính hội tụ:</strong> Đặt cố định ở giữa giá quang học, có tiêu cự cần đo (f).',
+  4: '<strong>(4) Màn chắn hứng ảnh:</strong> Dùng để hứng ảnh thật rõ nét của chữ F và đo chiều cao ảnh h\'.',
+  5: '<strong>(5) Giá quang học đồng trục có thước chia độ đến mm:</strong> Giữ đèn, chữ F, thấu kính và màn chắn thẳng hàng cùng độ cao, giúp đọc trực tiếp d và d\'.',
+  6: '<strong>(6) Nguồn điện 12 V và dây nối:</strong> Cung cấp điện áp một chiều an toàn 12 V cho đèn chiếu sáng.'
+};
+
+function highlightPart(num, btn) {
+  document.querySelectorAll('#partsGrid .part-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('partDescBox').innerHTML = partDescriptions[num];
+}
+
+let lab1Step = 4;
+function stepProof(s) {
+  lab1Step = s;
+  if (s <= 4) {
+    document.getElementById('sliderL1D').value = 200;
+  }
+  updateLab1();
+}
+function snapSilbermann() {
+  document.getElementById('sliderL1D').value = 200;
+  lab1Step = 4;
+  updateLab1();
+}
+
+function updateLab1() {
+  const d = parseFloat(document.getElementById('sliderL1D').value);
+  const h = parseFloat(document.getElementById('sliderL1H').value);
+  const f = 100;
+  const dp = (d * f) / (d - f);
+  const hp = h * (dp / d);
+  const fCalc = (d + dp) / 4;
+  const isSym = Math.abs(d - 200) <= 2;
+
+  document.getElementById('valL1D').textContent = `${d} mm (${(d/f).toFixed(2)}f)`;
+  document.getElementById('valL1H').textContent = `${h} mm`;
+  document.getElementById('roL1D').textContent = `${d} mm`;
+  document.getElementById('roL1Dp').textContent = `${dp.toFixed(1)} mm`;
+  document.getElementById('roL1Hp').textContent = `${hp.toFixed(1)} mm ${isSym ? '(= h)' : (hp > h ? '(> h)' : '(< h)')}`;
+  document.getElementById('roL1Hp').className = 'num ' + (isSym ? 'good' : 'warn');
+  document.getElementById('roL1F').textContent = `${fCalc.toFixed(1)} mm`;
+  document.getElementById('roL1F').className = 'num ' + (isSym ? 'good' : 'warn');
+
+  const cap = document.getElementById('capLab1');
+  if (isSym) {
+    cap.textContent = `ĐÚNG ĐIỀU KIỆN SILBERMANN (d = 2f = 200 mm): d' = d = 200 mm, h' = h = ${h} mm và f = (d + d') / 4 = 100.0 mm!`;
+  } else {
+    cap.textContent = `Khi d = ${d} mm ≠ 2f: ảnh có h' = ${hp.toFixed(1)} mm ≠ h (${h} mm) và (d + d') / 4 = ${fCalc.toFixed(1)} mm > f thật (100 mm). Hãy đưa về d = 2f!`;
+  }
+
+  const c = document.getElementById('canvasLab1');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  drawGrid(ctx, W, H);
+
+  const cx = 450, cy = 180;
+  const scale = 1.15; // 1 mm = 1.15 px
+  const fPx = f * scale;
+  const dPx = d * scale;
+  const dpPx = Math.min(410, dp * scale);
+  const hPx = h * 2.1;
+  const hpPx = Math.min(155, hp * 2.1);
+
+  // Trục chính Δ
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.7)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(25, cy); ctx.lineTo(875, cy); ctx.stroke();
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'italic 700 14px Segoe UI'; ctx.fillText('Δ', 862, cy - 8);
+
+  // Kí hiệu TKHT
+  drawSymbolLens(ctx, cx, cy, 145);
+
+  // Các điểm O, F, F', 2F, 2F'
+  const pts = [
+    { x: cx - 2*fPx, lbl: '2F', col: '#a78bfa' },
+    { x: cx - fPx, lbl: 'F', col: '#fde047' },
+    { x: cx, lbl: 'O', col: '#ffffff' },
+    { x: cx + fPx, lbl: "F'", col: '#fde047' },
+    { x: cx + 2*fPx, lbl: "2F'", col: '#a78bfa' }
+  ];
+  pts.forEach(p => {
+    ctx.fillStyle = p.col;
+    ctx.beginPath(); ctx.arc(p.x, cy, p.lbl === 'O' ? 5 : 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '700 13.5px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(p.lbl, p.x + (p.lbl === 'O' ? -13 : 0), cy + 20);
+  });
+
+  // Vật AB
+  const ax = cx - dPx, by = cy - hPx;
+  ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(ax, cy); ctx.lineTo(ax, by); ctx.stroke();
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath(); ctx.moveTo(ax, by - 4); ctx.lineTo(ax - 6, by + 9); ctx.lineTo(ax + 6, by + 9); ctx.closePath(); ctx.fill();
+  ctx.font = '700 14px Segoe UI';
+  ctx.fillText('A', ax, cy + 36);
+  ctx.fillText('B', ax - 14, by + 4);
+
+  const apx = cx + dpPx, bpy = cy + hpPx;
+
+  // Bước 2: Tia 1 (song song trục chính → qua F', ĐỎ ĐỒNG NHẤT)
+  if (lab1Step >= 2) {
+    drawGlowRay(ctx, ax, by, cx, by, '#ef4444', 2.6);
+    drawMidArrow(ctx, ax, by, cx, by, '#fde047', 0.5);
+    const xEnd1 = Math.min(865, apx + 55);
+    const yEnd1 = by + (cy - by) * ((xEnd1 - cx) / fPx);
+    drawGlowRay(ctx, cx, by, xEnd1, yEnd1, '#ef4444', 2.6);
+    drawMidArrow(ctx, cx, by, cx + fPx, cy, '#fde047', 0.6);
+    ctx.fillStyle = '#fca5a5'; ctx.font = '700 13px Segoe UI'; ctx.fillText('I', cx + 12, by - 6);
+  }
+
+  // Bước 3: Tia 2 (qua quang tâm O truyền thẳng, XANH DƯƠNG ĐỒNG NHẤT)
+  if (lab1Step >= 3) {
+    const xEnd2 = Math.min(865, apx + 55);
+    const yEnd2 = by + (cy - by) * ((xEnd2 - ax) / (cx - ax));
+    drawGlowRay(ctx, ax, by, xEnd2, yEnd2, '#38bdf8', 2.6);
+    drawMidArrow(ctx, ax, by, cx, cy, '#ffffff', 0.55);
+    drawMidArrow(ctx, cx, cy, apx, bpy, '#ffffff', 0.55);
+  }
+
+  // Bước 4: Ảnh thật A'B' (nét liền) + chú thích đoạn d, d'
+  if (lab1Step >= 4) {
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(apx, cy); ctx.lineTo(apx, bpy); ctx.stroke();
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.moveTo(apx, bpy + 4); ctx.lineTo(apx - 6, bpy - 9); ctx.lineTo(apx + 6, bpy - 9); ctx.closePath(); ctx.fill();
+    ctx.font = '700 14px Segoe UI';
+    ctx.fillText("A'", apx, cy - 10);
+    ctx.fillText("B'", apx + 16, bpy + 5);
+
+    // Đường gióng kích thước d và d'
+    const dy = 335;
+    ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(ax, dy); ctx.lineTo(cx, dy); ctx.stroke();
+    ctx.fillStyle = '#4ade80'; ctx.font = '700 13px Segoe UI';
+    ctx.fillText(`d = ${d} mm`, (ax + cx) / 2, dy - 6);
+
+    ctx.strokeStyle = '#fbbf24';
+    ctx.beginPath(); ctx.moveTo(cx, dy); ctx.lineTo(apx, dy); ctx.stroke();
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText(`d' = ${dp.toFixed(0)} mm`, (cx + apx) / 2, dy - 6);
+  }
+}
+
+/* =========================================================================
+   6. SIÊU THÍ NGHIỆM ẢO 2: GIÁ QUANG HỌC ĐỒNG TRỤC HÌNH 9.1
+   ========================================================================= */
+let lab2Power = true;
+let lab2Sync = true;
+let lab2TrueF = 100;
+let lab2Mystery = false;
+let lab2MeasureCount = 0;
+
+function toggleLab2Power() {
+  lab2Power = !lab2Power;
+  const b = document.getElementById('btnPower');
+  b.classList.toggle('active', lab2Power);
+  b.textContent = lab2Power ? '💡 Nguồn 12 V: BẬT' : '🔌 Nguồn 12 V: TẮT';
+  renderLab2();
+}
+
+function toggleLab2Sync() {
+  lab2Sync = !lab2Sync;
+  const b = document.getElementById('btnSync');
+  b.classList.toggle('active', lab2Sync);
+  b.textContent = lab2Sync ? "🔗 Dịch chuyển đồng thời (d = d'): BẬT" : "🔓 Dịch chuyển độc lập: TẮT đồng bộ";
+  if (lab2Sync) {
+    document.getElementById('sliderL2Dp').value = document.getElementById('sliderL2D').value;
+    renderLab2();
+  }
+}
+
+function selectLab2Lens(fVal, isMystery, btn) {
+  lab2TrueF = isMystery ? [95, 110, 125, 135][Math.floor(Math.random() * 4)] : fVal;
+  lab2Mystery = isMystery;
+  ['btnLens100','btnLens120','btnLens150','btnLensMystery'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  btn.classList.add('active');
+  // Đặt lại vị trí gần thấu kính như Bước 2 SGK
+  document.getElementById('sliderL2D').value = 90;
+  document.getElementById('sliderL2Dp').value = 90;
+  renderLab2();
+}
+
+function onLab2Move(which) {
+  const sd = document.getElementById('sliderL2D');
+  const sdp = document.getElementById('sliderL2Dp');
+  if (lab2Sync) {
+    if (which === 'd') sdp.value = sd.value;
+    else sd.value = sdp.value;
+  }
+  renderLab2();
+}
+
+function nudgeLab2(delta) {
+  const sd = document.getElementById('sliderL2D');
+  const sdp = document.getElementById('sliderL2Dp');
+  const next = Math.max(60, Math.min(360, parseInt(sd.value) + delta));
+  sd.value = next;
+  if (lab2Sync) sdp.value = next;
+  renderLab2();
+}
+
+function getLab2State() {
+  const d = parseFloat(document.getElementById('sliderL2D').value);
+  const dp = parseFloat(document.getElementById('sliderL2Dp').value);
+  const h = 30; // chiều cao vật chữ F = 30 mm
+  const f = lab2TrueF;
+  // Tính vị trí ảnh thật lí thuyết nếu d > f
+  let dpExact = null, hpExact = null, blurPx = 18, sharpness = 0;
+  if (d > f + 2) {
+    dpExact = (d * f) / (d - f);
+    hpExact = h * (dpExact / d);
+    const err = Math.abs(dp - dpExact);
+    blurPx = Math.min(18, err * 0.22);
+    sharpness = Math.max(0, Math.round(100 * Math.exp(-(err * err) / (2 * 22 * 22))));
+  } else {
+    sharpness = 0;
+    blurPx = 20;
+  }
+  // Kích thước vệt sáng trên màn (khi nhòe sẽ phóng/thu nhẹ theo tỉ lệ dp/d)
+  const hOnScreen = h * (dp / d);
+  return { d, dp, h, f, dpExact, hpExact, hOnScreen, blurPx, sharpness };
+}
+
+function renderLab2() {
+  const st = getLab2State();
+  document.getElementById('valL2D').textContent = `${st.d} mm`;
+  document.getElementById('valL2Dp').textContent = `${st.dp} mm`;
+  document.getElementById('roL2D').textContent = `${st.d} mm`;
+  document.getElementById('roL2Dp').textContent = `${st.dp} mm`;
+  document.getElementById('roL2H').textContent = `${st.h} / ${st.hOnScreen.toFixed(1)} mm`;
+
+  const sharpEl = document.getElementById('roL2Sharp');
+  if (!lab2Power) {
+    sharpEl.textContent = 'Đèn đang tắt';
+    sharpEl.className = 'num hot';
+  } else if (st.sharpness >= 96) {
+    sharpEl.textContent = `${st.sharpness}% (SẮC NÉT!)`;
+    sharpEl.className = 'num good';
+  } else if (st.sharpness >= 65) {
+    sharpEl.textContent = `${st.sharpness}% (Hơi nhòe)`;
+    sharpEl.className = 'num warn';
+  } else {
+    sharpEl.textContent = `${st.sharpness}% (Rất nhòe)`;
+    sharpEl.className = 'num hot';
+  }
+
+  const cap = document.getElementById('capLab2');
+  if (!lab2Power) {
+    cap.textContent = 'Nguồn điện 12 V đang TẮT. Hãy bật nguồn điện để chiếu sáng vật hình chữ F!';
+  } else if (st.sharpness >= 96 && Math.abs(st.d - st.dp) <= 3) {
+    cap.textContent = `TUYỆT VỜI! Ảnh chữ F hiện ngược chiều, rõ nét ${st.sharpness}% và bằng vật (h' = ${st.hOnScreen.toFixed(1)} mm ≈ h = 30 mm). Bấm “Ghi kết quả vào Bảng 9.1” ngay!`;
+  } else if (st.d <= st.f) {
+    cap.textContent = 'Vật đang ở trong khoảng tiêu cự (d ≤ f) nên cho ảnh ảo — không hứng được ảnh rõ nét trên màn chắn! Hãy kéo vật và màn ra xa thêm.';
+  } else {
+    cap.textContent = 'Tiếp tục dịch chuyển đồng thời vật và màn chắn ra xa/lại gần thấu kính để tìm vị trí ảnh chữ F sắc nét nhất (gần 100%).';
+  }
+
+  const c = document.getElementById('canvasLab2');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  drawGrid(ctx, W, H);
+
+  // Bố cục: bên trái 0..690 là Giá quang học, bên phải 705..885 là Kính soi cận cảnh màn chắn
+  const railY = 335;
+  const lensX = 355;
+  const axisY = 205;
+  const pxPerMm = 0.82; // 360mm -> 295px
+  const objX = lensX - st.d * pxPerMm;
+  const scrX = lensX + st.dp * pxPerMm;
+
+  // Nhãn tiêu đề 2 vùng
+  ctx.fillStyle = '#94a3b8'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('GIÁ QUANG HỌC ĐỒNG TRỤC (HÌNH 9.1 SGK)', 18, 24);
+  ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'center';
+  ctx.fillText('CẬN CẢNH MÀN CHẮN (4)', 795, 24);
+
+  // Vách phân cách vùng cận cảnh
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(695, 10); ctx.lineTo(695, H - 10); ctx.stroke();
+
+  // Trục chính
+  ctx.save();
+  ctx.setLineDash([5, 5]);
+  ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(15, axisY); ctx.lineTo(685, axisY); ctx.stroke();
+  ctx.restore();
+
+  // (5) Giá quang học có thước chia độ mm (gốc 0 ở giữa tại thấu kính)
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(20, railY, 665, 24);
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+  ctx.strokeRect(20, railY, 665, 24);
+  // Vạch thước từ -360 đến +360
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '10px Consolas'; ctx.textAlign = 'center';
+  for (let mm = -350; mm <= 350; mm += 10) {
+    const tx = lensX + mm * pxPerMm;
+    if (tx < 24 || tx > 680) continue;
+    const isMajor = mm % 50 === 0;
+    ctx.strokeStyle = isMajor ? '#f8fafc' : '#94a3b8';
+    ctx.lineWidth = isMajor ? 1.4 : 0.9;
+    ctx.beginPath(); ctx.moveTo(tx, railY); ctx.lineTo(tx, railY + (isMajor ? 10 : 5)); ctx.stroke();
+    if (isMajor) ctx.fillText(Math.abs(mm), tx, railY + 21);
+  }
+  ctx.fillStyle = '#94a3b8'; ctx.font = '600 12px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('(5) Thước chia độ mm (0 tại quang tâm O)', 22, railY + 42);
+
+  // (6) Nguồn điện 12V góc dưới trái
+  ctx.fillStyle = '#1e293b'; ctx.strokeStyle = lab2Power ? '#22c55e' : '#64748b'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(18, 42, 92, 46, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = lab2Power ? '#4ade80' : '#94a3b8'; ctx.font = '700 12px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('(6) Nguồn 12V', 64, 62);
+  ctx.fillText(lab2Power ? '● ĐANG BẬT' : '○ ĐÃ TẮT', 64, 79);
+
+  // (1) Đèn chiếu sáng gắn phía sau vật chữ F
+  const lampX = Math.max(22, objX - 36);
+  // Dây nối từ nguồn 12V tới đèn
+  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(64, 88); ctx.quadraticCurveTo(64, 150, lampX + 12, axisY - 12); ctx.stroke();
+  ctx.fillStyle = '#475569'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(lampX, axisY - 22, 26, 44, 5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#cbd5e1'; ctx.fillRect(lampX + 10, axisY + 22, 6, railY - (axisY + 22));
+  ctx.font = '700 11px Segoe UI'; ctx.fillStyle = '#fde047';
+  ctx.fillText('(1)', lampX + 13, axisY - 28);
+
+  // (2) Vật sáng bằng kính mờ hình chữ F
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(objX - 3, axisY + 34, 6, railY - (axisY + 34));
+  ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+  ctx.fillRect(objX - 6, axisY - 34, 12, 68);
+  ctx.strokeRect(objX - 6, axisY - 34, 12, 68);
+  if (lab2Power) {
+    // Chùm sáng đỏ từ đèn chiếu vào vật và từ vật tới thấu kính
+    ctx.fillStyle = 'rgba(253, 224, 71, 0.25)';
+    ctx.beginPath();
+    ctx.moveTo(lampX + 26, axisY - 16); ctx.lineTo(objX - 6, axisY - 28);
+    ctx.lineTo(objX - 6, axisY + 28); ctx.lineTo(lampX + 26, axisY + 16);
+    ctx.closePath(); ctx.fill();
+
+    // Vẽ 2 tia biên từ đỉnh chữ F (màu đỏ đồng nhất trước và sau thấu kính)
+    const topObjY = axisY - 25;
+    drawGlowRay(ctx, objX + 6, topObjY, lensX, topObjY, '#ef4444', 2.0);
+    drawGlowRay(ctx, objX + 6, topObjY, lensX, axisY, '#38bdf8', 2.0);
+
+    // Sau thấu kính
+    const fPx = st.f * pxPerMm;
+    const y1AtScr = topObjY + (axisY - topObjY) * ((scrX - lensX) / fPx);
+    const y2AtScr = axisY + (axisY - topObjY) * ((scrX - lensX) / (lensX - objX));
+    drawGlowRay(ctx, lensX, topObjY, scrX, Math.max(40, Math.min(railY - 10, y1AtScr)), '#ef4444', 2.0);
+    drawGlowRay(ctx, lensX, axisY, scrX, Math.max(40, Math.min(railY - 10, y2AtScr)), '#38bdf8', 2.0);
+  }
+  ctx.fillStyle = '#4ade80'; ctx.font = '700 12px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('(2) Vật F', objX, axisY - 42);
+
+  // (3) Thấu kính hội tụ đặt tại giữa giá
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(lensX - 4, axisY + 62, 8, railY - (axisY + 62));
+  drawGlassLens(ctx, lensX, axisY, 62, 13);
+  ctx.fillStyle = '#38bdf8'; ctx.font = '700 12px Segoe UI';
+  ctx.fillText(lab2Mystery ? '(3) TKHT (f = ?)' : `(3) TKHT (f=${st.f}mm)`, lensX, axisY - 70);
+
+  // (4) Màn chắn hứng ảnh
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(scrX - 3, axisY + 55, 6, railY - (axisY + 55));
+  ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+  ctx.fillRect(scrX - 4, axisY - 55, 8, 110);
+  ctx.strokeRect(scrX - 4, axisY - 55, 8, 110);
+  ctx.fillStyle = '#fbbf24'; ctx.font = '700 12px Segoe UI';
+  ctx.fillText('(4) Màn', scrX, axisY - 62);
+
+  // Mũi tên khoảng cách d và d'
+  const dimY = railY - 14;
+  ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(objX, dimY); ctx.lineTo(lensX, dimY); ctx.stroke();
+  ctx.fillStyle = '#4ade80'; ctx.font = '700 12px Segoe UI';
+  ctx.fillText(`d = ${st.d} mm`, (objX + lensX) / 2, dimY - 5);
+
+  ctx.strokeStyle = '#fbbf24';
+  ctx.beginPath(); ctx.moveTo(lensX, dimY); ctx.lineTo(scrX, dimY); ctx.stroke();
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillText(`d' = ${st.dp} mm`, (lensX + scrX) / 2, dimY - 5);
+
+  // ===== KHUNG CẬN CẢNH MÀN CHẮN (BÊN PHẢI: 710..880) =====
+  const sx = 710, sy = 42, sw = 170, sh = 275;
+  ctx.fillStyle = '#111827';
+  ctx.strokeStyle = st.sharpness >= 96 && lab2Power ? '#4ade80' : '#475569';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 10); ctx.fill(); ctx.stroke();
+
+  // Thước đo chiều cao h' bên trong màn chắn (mỗi vạch 10 mm)
+  const scx = sx + sw / 2, scy = sy + sh / 2;
+  const hPxPerMm = 2.6;
+  ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(sx + 10, scy); ctx.lineTo(sx + sw - 10, scy); ctx.stroke();
+  ctx.fillStyle = '#94a3b8'; ctx.font = '10px Consolas'; ctx.textAlign = 'left';
+  for (let mm = -40; mm <= 40; mm += 10) {
+    const yy = scy + mm * hPxPerMm;
+    ctx.beginPath(); ctx.moveTo(sx + 6, yy); ctx.lineTo(sx + 16, yy); ctx.stroke();
+    if (mm % 20 === 0) ctx.fillText(Math.abs(mm), sx + 19, yy + 3);
+  }
+
+  // Vẽ hình chữ F lộn ngược trên màn chắn với độ nhòe động
+  if (lab2Power) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(sx + 2, sy + 2, sw - 4, sh - 4); ctx.clip();
+    if (st.d > st.f + 2) {
+      const fSize = Math.max(24, Math.min(180, st.hOnScreen * hPxPerMm * 1.18));
+      ctx.filter = `blur(${st.blurPx.toFixed(1)}px)`;
+      ctx.translate(scx + 8, scy);
+      ctx.scale(-1, -1); // Ảnh thật qua TKHT ngược chiều trên-dưới và trái-phải
+      ctx.fillStyle = st.sharpness >= 95 ? '#fef08a' : 'rgba(253, 224, 71, 0.72)';
+      ctx.font = `900 ${fSize.toFixed(0)}px Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('F', 0, 0);
+      ctx.filter = 'none';
+    } else {
+      // Vùng sáng loang mờ (ảnh ảo không hứng được trên màn)
+      const g = ctx.createRadialGradient(scx, scy, 5, scx, scy, 75);
+      g.addColorStop(0, 'rgba(253, 224, 71, 0.45)');
+      g.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(sx, sy, sw, sh);
+    }
+    ctx.restore();
+  }
+
+  // Chú thích dưới khung màn chắn
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 12px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(`h vật = ${st.h} mm | h' ≈ ${st.hOnScreen.toFixed(1)} mm`, scx, sy + sh + 22);
+  ctx.fillStyle = st.sharpness >= 96 && lab2Power ? '#4ade80' : '#fbbf24';
+  ctx.fillText(lab2Power ? `Độ nét: ${st.sharpness}%` : 'Màn tối (Nguồn tắt)', scx, sy + sh + 42);
+}
+
+// Ghi số liệu vào Bảng 9.1
+function recordMeasurement() {
+  const st = getLab2State();
+  if (!lab2Power) {
+    alert('Hãy bật nguồn điện 12 V trước khi đo!');
+    return;
+  }
+  if (st.sharpness < 80) {
+    alert('Ảnh chữ F trên màn chắn vẫn đang khá nhòe (' + st.sharpness + '%). Hãy dịch chuyển tiếp để thu được ảnh rõ nét nhất rồi mới ghi số liệu nhé!');
+    return;
+  }
+  const slot = (lab2MeasureCount % 3) + 1;
+  lab2MeasureCount++;
+  document.getElementById('d' + slot).value = st.d;
+  document.getElementById('dp' + slot).value = st.dp;
+  document.getElementById('h' + slot).value = st.h;
+  document.getElementById('hp' + slot).value = st.hOnScreen.toFixed(1);
+  calcTable91();
+  playTone(true);
+}
+
+function captureLab2Snapshot() {
+  const c = document.getElementById('canvasLab2');
+  const dataUrl = c.toDataURL('image/png');
+  document.getElementById('snapImg').src = dataUrl;
+  document.getElementById('snapDownload').href = dataUrl;
+  document.getElementById('snapPreview').classList.add('show');
+  playTone(true);
+}
+
+/* =========================================================================
+   7. BẢNG TÍNH XỬ LÍ SỐ LIỆU SỐ BẢNG 9.1 [5.3.TC2a]
+   ========================================================================= */
+function calcTable91() {
+  let sumD = 0, sumDp = 0, sumH = 0, sumHp = 0, cntD = 0, cntDp = 0, cntH = 0, cntHp = 0;
+  for (let i = 1; i <= 3; i++) {
+    const dv = parseFloat(document.getElementById('d' + i).value);
+    const dpv = parseFloat(document.getElementById('dp' + i).value);
+    const hv = parseFloat(document.getElementById('h' + i).value);
+    const hpv = parseFloat(document.getElementById('hp' + i).value);
+    if (!isNaN(dv)) { sumD += dv; cntD++; }
+    if (!isNaN(dpv)) { sumDp += dpv; cntDp++; }
+    if (!isNaN(hv)) { sumH += hv; cntH++; }
+    if (!isNaN(hpv)) { sumHp += hpv; cntHp++; }
+    const fCell = document.getElementById('f' + i);
+    if (!isNaN(dv) && !isNaN(dpv)) fCell.textContent = ((dv + dpv) / 4).toFixed(1);
+    else fCell.textContent = '—';
+  }
+  const dTb = cntD ? sumD / cntD : null;
+  const dpTb = cntDp ? sumDp / cntDp : null;
+  const hTb = cntH ? sumH / cntH : null;
+  const hpTb = cntHp ? sumHp / cntHp : null;
+
+  document.getElementById('d_tb').textContent = dTb !== null ? dTb.toFixed(1) : '—';
+  document.getElementById('dp_tb').textContent = dpTb !== null ? dpTb.toFixed(1) : '—';
+  document.getElementById('h_tb').textContent = hTb !== null ? hTb.toFixed(1) : '—';
+  document.getElementById('hp_tb').textContent = hpTb !== null ? hpTb.toFixed(1) : '—';
+
+  const summary = document.getElementById('tableSummaryBox');
+  if (dTb !== null && dpTb !== null) {
+    const fTb = (dTb + dpTb) / 4;
+    document.getElementById('f_tb').textContent = fTb.toFixed(1) + ' mm';
+    const errPct = (Math.abs(fTb - lab2TrueF) / lab2TrueF * 100).toFixed(1);
+    summary.innerHTML = `<strong>✅ Kết quả xử lí bảng tính [5.3.TC2a]:</strong> Giá trị trung bình tiêu cự <strong>f = (${dTb.toFixed(1)} + ${dpTb.toFixed(1)}) / 4 = <span style="color:#b91c1c; font-size:1.1em;">${fTb.toFixed(1)} mm</span></strong> (≈ ${(fTb/10).toFixed(2)} cm). `
+      + (hTb !== null && hpTb !== null ? `Chiều cao ảnh trung bình <strong>h'<sub>tb</sub> = ${hpTb.toFixed(1)} mm ≈ h<sub>tb</sub> = ${hTb.toFixed(1)} mm</strong>. ` : '')
+      + (lab2Mystery ? `<button class="btn-reveal" style="margin-left:6px; background:#d97706;" onclick="alert('Số liệu tiêu cự ghi trên thấu kính bí ẩn là: f = ' + lab2TrueF + ' mm! (Sai số phép đo của nhóm: ' + '${errPct}%' + ')')">🔍 Mở xem số ghi trên thấu kính bí ẩn</button>` : `So với số ghi trên thấu kính (${lab2TrueF} mm), sai số chỉ khoảng <strong>${errPct}%</strong>!`);
+  } else {
+    document.getElementById('f_tb').textContent = '—';
+    summary.innerHTML = '<strong>Kết quả tự động:</strong> Nhập số liệu 3 lần đo (hoặc bấm nút Ghi kết quả từ Thí nghiệm ảo 2) để tự động tính <strong>f = (d<sub>tb</sub> + d\'<sub>tb</sub>) / 4</strong>.';
+  }
+}
+
+function fillSampleTable() {
+  const sample = [
+    [202, 198, 30, 29.5],
+    [200, 200, 30, 30.0],
+    [199, 201, 30, 30.5]
+  ];
+  sample.forEach((row, idx) => {
+    const i = idx + 1;
+    document.getElementById('d' + i).value = row[0];
+    document.getElementById('dp' + i).value = row[1];
+    document.getElementById('h' + i).value = row[2];
+    document.getElementById('hp' + i).value = row[3];
+  });
+  lab2TrueF = 100; lab2Mystery = false;
+  calcTable91();
+  playTone(true);
+}
+
+function clearTable91() {
+  for (let i = 1; i <= 3; i++) {
+    ['d','dp','h','hp'].forEach(k => document.getElementById(k + i).value = '');
+  }
+  lab2MeasureCount = 0;
+  calcTable91();
+}
+
+/* =========================================================================
+   8. THÍ NGHIỆM ẢO 3: ĐO NHANH TIÊU CỰ BẰNG VẬT Ở RẤT XA (MỤC V)
+   ========================================================================= */
+let farMode = 'tree';
+function setFarMode(m) {
+  farMode = m;
+  document.getElementById('btnFarTree').classList.toggle('active', m === 'tree');
+  document.getElementById('btnFarSun').classList.toggle('active', m === 'sun');
+  updateLab3();
+}
+
+function updateLab3() {
+  const dp = parseFloat(document.getElementById('sliderL3Dp').value);
+  const f = 110;
+  document.getElementById('valL3Dp').textContent = `${dp} mm`;
+
+  const c = document.getElementById('canvasLab3');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  drawGrid(ctx, W, H);
+
+  const lensX = 430, cy = 160;
+  const scrX = lensX + dp * 1.9;
+  const err = Math.abs(dp - f);
+  const sharp = Math.max(0, Math.round(100 * Math.exp(-(err * err) / (2 * 15 * 15))));
+
+  // Khung cửa sổ phía trái
+  ctx.fillStyle = farMode === 'sun' ? '#451a03' : '#0c4a6e';
+  ctx.fillRect(18, 28, 170, 260);
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+  ctx.strokeRect(18, 28, 170, 260);
+
+  if (farMode === 'tree') {
+    // Hàng cây xanh & tòa nhà ngoài xa
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(20, 30, 166, 170);
+    ctx.fillStyle = '#15803d'; ctx.fillRect(20, 200, 166, 86);
+    // Cây ở xa
+    ctx.fillStyle = '#78350f'; ctx.fillRect(96, 150, 14, 58);
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath(); ctx.arc(103, 128, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.font = '700 12px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('Hàng cây ở rất xa (d ≫ f)', 103, 274);
+  } else {
+    // Mặt Trời rực sáng
+    const g = ctx.createRadialGradient(103, 110, 8, 103, 110, 62);
+    g.addColorStop(0, '#fef08a'); g.addColorStop(0.5, '#f97316'); g.addColorStop(1, 'rgba(239,68,68,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(103, 110, 62, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fecaca'; ctx.font = '700 12.5px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('⚠️ NGUY HIỂM: MẶT TRỜI!', 103, 274);
+  }
+
+  // Trục chính
+  ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+  ctx.beginPath(); ctx.moveTo(190, cy); ctx.lineTo(870, cy); ctx.stroke(); ctx.restore();
+
+  // Thấu kính hội tụ
+  drawGlassLens(ctx, lensX, cy, 92, 16);
+  ctx.fillStyle = '#38bdf8'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('TKHT (f = 110 mm)', lensX, cy - 102);
+
+  // Chùm tia song song từ vật ở rất xa (ĐỎ/VÀNG ĐỒNG NHẤT TRƯỚC & SAU TK)
+  const rayCol = farMode === 'sun' ? '#fb923c' : '#ef4444';
+  const fx = lensX + f * 1.9;
+  [-52, 0, 52].forEach(dy => {
+    drawGlowRay(ctx, 190, cy + dy, lensX, cy + dy, rayCol, 2.4);
+    drawMidArrow(ctx, 190, cy + dy, lensX, cy + dy, '#fde047', 0.55);
+    const yAtScr = (cy + dy) + (cy - (cy + dy)) * ((scrX - lensX) / (fx - lensX));
+    drawGlowRay(ctx, lensX, cy + dy, scrX, yAtScr, rayCol, 2.4);
+  });
+
+  // Tờ giấy trắng (màn chắn) & Thước kẻ
+  ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+  ctx.fillRect(scrX - 4, cy - 78, 8, 156);
+  ctx.strokeRect(scrX - 4, cy - 78, 8, 156);
+
+  // Vẽ ảnh cây ngược chiều hoặc điểm cháy trên mặt giấy
+  if (farMode === 'tree') {
+    ctx.save();
+    ctx.filter = `blur(${Math.min(12, err * 0.25).toFixed(1)}px)`;
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath(); ctx.arc(scrX + 26, cy + 16, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#a16207';
+    ctx.fillRect(scrX + 23, cy - 8, 6, 14);
+    ctx.filter = 'none';
+    ctx.restore();
+    ctx.fillStyle = sharp >= 95 ? '#4ade80' : '#fbbf24';
+    ctx.font = '700 12.5px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(sharp >= 95 ? 'Ảnh cây ngược chiều SẮC NÉT!' : `Độ nét: ${sharp}%`, scrX, cy - 86);
+  } else {
+    if (err < 14) {
+      // Hiệu ứng khói / bốc cháy cảnh báo ATM4
+      const fg = ctx.createRadialGradient(scrX, cy, 2, scrX, cy, 28);
+      fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.4, '#f97316'); fg.addColorStop(1, 'rgba(220,38,38,0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath(); ctx.arc(scrX, cy, 28, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#f87171'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('🚫 CẢNH BÁO ATM4: NGUY CƠ BỎNG MẮT / CHÁY GIẤY / HỎNG CAMERA!', 540, 32);
+  }
+
+  // Thước kẻ phía dưới
+  const ry = 285;
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(lensX, ry); ctx.lineTo(scrX, ry); ctx.stroke();
+  ctx.fillStyle = '#38bdf8'; ctx.font = '700 13.5px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(`d' = ${dp} mm`, (lensX + scrX) / 2, ry - 8);
+
+  const cap = document.getElementById('capLab3');
+  if (farMode === 'sun') {
+    cap.textContent = '⚠️ CẢNH BÁO AN TOÀN QUANG HỌC (ATM4): Tuyệt đối KHÔNG dùng thấu kính hội tụ hứng ánh sáng Mặt Trời chiếu vào mắt, da, vật dễ cháy hoặc ống kính camera điện thoại!';
+  } else if (sharp >= 95) {
+    cap.textContent = `CHÍNH XÁC! Ảnh hàng cây ngoài cửa sổ hiện ngược chiều sắc nét nhất tại d' = ${dp} mm ⇒ Tiêu cự thấu kính f ≈ d' = ${dp} mm!`;
+  } else {
+    cap.textContent = `Đang kéo tờ giấy ở d' = ${dp} mm (độ nét ${sharp}%). Hãy kéo tờ giấy lại gần vị trí f = 110 mm để thấy ảnh hàng cây sắc nét nhất!`;
+  }
+}
+
+/* =========================================================================
+   9. TRẮC NGHIỆM CỦNG CỐ, ĐẤU TRƯỜNG 6 CÂU & HSKT
+   ========================================================================= */
+function checkOpt(btn, idx) {
+  const card = btn.closest('.q-card');
+  if (card.dataset.answered === '1') return;
+  card.dataset.answered = '1';
+  const ans = parseInt(card.dataset.ans);
+  const btns = card.querySelectorAll('.opt-btn');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === ans) b.classList.add('correct');
+    else if (i === idx && idx !== ans) b.classList.add('wrong');
+  });
+  const fb = card.querySelector('.q-feedback');
+  const ok = idx === ans;
+  fb.className = 'q-feedback show ' + (ok ? 'ok' : 'err');
+  fb.innerHTML = (ok ? '🎉 <strong>Chính xác!</strong> ' : '❌ <strong>Chưa đúng!</strong> ') + card.dataset.exp;
+  playTone(ok);
+}
+
+function resetQuizGroup(groupName) {
+  document.querySelectorAll(`.quiz-box[data-quiz-group="${groupName}"] .q-card`).forEach(card => {
+    delete card.dataset.answered;
+    card.querySelectorAll('.opt-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct', 'wrong');
+    });
+    const fb = card.querySelector('.q-feedback');
+    fb.className = 'q-feedback';
+    fb.textContent = '';
+  });
+}
+
+// Đấu trường 6 câu có đồng hồ tăng dần
+let arenaDone = 0, arenaScore = 0, arenaSec = 0, arenaInterval = null;
+function startArenaTimerIfNeeded() {
+  if (arenaInterval) return;
+  arenaInterval = setInterval(() => {
+    arenaSec++;
+    const m = String(Math.floor(arenaSec / 60)).padStart(2, '0');
+    const s = String(arenaSec % 60).padStart(2, '0');
+    document.getElementById('arenaTimer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function checkArena(btn, idx) {
+  const card = btn.closest('.q-card');
+  if (card.dataset.answered === '1') return;
+  startArenaTimerIfNeeded();
+  card.dataset.answered = '1';
+  const ans = parseInt(card.dataset.ans);
+  const ok = idx === ans;
+  card.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.disabled = true;
+    if (i === ans) b.classList.add('correct');
+    else if (i === idx && !ok) b.classList.add('wrong');
+  });
+  const fb = card.querySelector('.q-feedback');
+  fb.className = 'q-feedback show ' + (ok ? 'ok' : 'err');
+  fb.innerHTML = (ok ? '🎉 <strong>Chính xác!</strong> ' : '❌ <strong>Chưa đúng!</strong> ') + card.dataset.exp;
+  arenaDone++;
+  if (ok) arenaScore++;
+  document.getElementById('arenaScore').textContent = `${arenaScore} / 6`;
+  document.getElementById('arenaProgress').style.width = `${(arenaDone / 6) * 100}%`;
+  playTone(ok);
+  if (arenaDone === 6 && arenaInterval) {
+    clearInterval(arenaInterval);
+    arenaInterval = null;
+  }
+}
+
+function resetArena() {
+  if (arenaInterval) { clearInterval(arenaInterval); arenaInterval = null; }
+  arenaDone = 0; arenaScore = 0; arenaSec = 0;
+  document.getElementById('arenaTimer').textContent = '00:00';
+  document.getElementById('arenaScore').textContent = '0 / 6';
+  document.getElementById('arenaProgress').style.width = '0%';
+  document.querySelectorAll('#arenaContainer .q-card').forEach(card => {
+    delete card.dataset.answered;
+    card.querySelectorAll('.opt-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct', 'wrong');
+    });
+    const fb = card.querySelector('.q-feedback');
+    fb.className = 'q-feedback';
+    fb.textContent = '';
+  });
+}
+
+function checkHskt(el, isCorrect, fbId) {
+  const parent = el.parentElement;
+  parent.querySelectorAll('.hskt-choice').forEach(c => c.classList.remove('correct', 'wrong'));
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+  const fb = document.getElementById(fbId);
+  fb.style.color = isCorrect ? '#15803d' : '#b91c1c';
+  fb.textContent = isCorrect ? '🌟 Giỏi lắm! Em đã chọn hoàn toàn chính xác!' : '💡 Chưa đúng rồi, em hãy thử chọn hình còn lại nhé!';
+  playTone(isCorrect);
+}
+
+/* =========================================================================
+   10. KHO TƯ LIỆU & VIDEO + ĐÓNG GÓI FILE HTML MANG ĐI MỌI MÁY
+   ========================================================================= */
+function openResourceModal() {
+  renderResources();
+  document.getElementById('resourceModal').classList.add('open');
+}
+function closeResourceModal() {
+  closeYtPlayer();
+  document.getElementById('resourceModal').classList.remove('open');
+}
+function extractYouTubeId(url) {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function playYouTube(idx) {
+  const item = resources.videos[idx];
+  if (!item) return;
+  const ytId = extractYouTubeId(item.url);
+  if (!ytId) {
+    window.open(item.url, '_blank', 'noopener');
+    return;
+  }
+  document.getElementById('ytPlayerTitle').textContent = '▶️ ' + item.title;
+  document.getElementById('ytExternalLink').href = item.url;
+  document.getElementById('ytIframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+  document.getElementById('ytPlayerWrap').classList.add('active');
+}
+function closeYtPlayer() {
+  document.getElementById('ytIframe').src = '';
+  document.getElementById('ytPlayerWrap').classList.remove('active');
+}
+
+function addVideoItem() {
+  const title = document.getElementById('vidTitle').value.trim();
+  const url = document.getElementById('vidUrl').value.trim();
+  if (!title || !url) { alert('Vui lòng nhập đầy đủ Tên gợi nhớ và Link YouTube!'); return; }
+  resources.videos.push({ title, url });
+  document.getElementById('vidTitle').value = '';
+  document.getElementById('vidUrl').value = '';
+  saveResources();
+}
+function addWebItem() {
+  const title = document.getElementById('webTitle').value.trim();
+  let url = document.getElementById('webUrl').value.trim();
+  if (!title || !url) { alert('Vui lòng nhập đầy đủ Tên trang web và địa chỉ URL!'); return; }
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  resources.webs.push({ title, url });
+  document.getElementById('webTitle').value = '';
+  document.getElementById('webUrl').value = '';
+  saveResources();
+}
+function deleteResource(type, idx) {
+  resources[type].splice(idx, 1);
+  saveResources();
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function renderResources() {
+  document.getElementById('resCountBadge').textContent = resources.videos.length + resources.webs.length;
+  document.getElementById('vidCount').textContent = resources.videos.length;
+  document.getElementById('webCount').textContent = resources.webs.length;
+
+  const vList = document.getElementById('videoList');
+  vList.innerHTML = resources.videos.length ? resources.videos.map((v, i) => `
+    <div class="res-item">
+      <div><strong>🎬 ${escapeHtml(v.title)}</strong><div style="font-size:0.8em;color:#64748b;word-break:break-all;">${escapeHtml(v.url)}</div></div>
+      <div class="res-actions">
+        <button class="btn-reveal" style="background:#dc2626;" onclick="playYouTube(${i})">▶️ Phát ngay</button>
+        <a class="btn-reveal" style="background:#475569;text-decoration:none;" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">↗️ Tab mới</a>
+        <button class="btn-reveal" style="background:#94a3b8;" onclick="deleteResource('videos', ${i})">🗑️</button>
+      </div>
+    </div>
+  `).join('') : '<div style="color:#64748b;font-size:0.9em;">Chưa có video nào.</div>';
+
+  const wList = document.getElementById('webList');
+  wList.innerHTML = resources.webs.length ? resources.webs.map((w, i) => `
+    <div class="res-item">
+      <div><strong>🌐 ${escapeHtml(w.title)}</strong><div style="font-size:0.8em;color:#64748b;word-break:break-all;">${escapeHtml(w.url)}</div></div>
+      <div class="res-actions">
+        <a class="btn-reveal" style="background:#0284c7;text-decoration:none;" href="${escapeHtml(w.url)}" target="_blank" rel="noopener">🚀 Mở web</a>
+        <button class="btn-reveal" style="background:#94a3b8;" onclick="deleteResource('webs', ${i})">🗑️</button>
+      </div>
+    </div>
+  `).join('') : '<div style="color:#64748b;font-size:0.9em;">Chưa có trang web nào.</div>';
+}
+
+function exportPackagedHtml() {
+  closeYtPlayer();
+  const modal = document.getElementById('resourceModal');
+  modal.classList.remove('open');
+  let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const markerRegex = /\/\*__EMBEDDED_RESOURCES_START__\*\/[\s\S]*?\/\*__EMBEDDED_RESOURCES_END__\*\//;
+  const embedded = '/*__EMBEDDED_RESOURCES_START__*/' + JSON.stringify(resources, null, 2) + '/*__EMBEDDED_RESOURCES_END__*/';
+  fullHtml = fullHtml.replace(markerRegex, embedded);
+  const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Bai9_DoTieuCuTKHT_DongGoi.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  modal.classList.add('open');
+}
+
+/* =========================================================================
+   11. KHỞI TẠO & VÒNG LẶP HOẠT HÌNH 60FPS
+   ========================================================================= */
+function animate(t) {
+  renderLab0(t);
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderResources();
+  updateLab1();
+  renderLab2();
+  updateLab3();
+  requestAnimationFrame(animate);
+});
+</script>
+</body>
+</html>

@@ -1,149 +1,2583 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bài 11. Điện trở. Định luật Ohm - KHTN 9 THCS Ninh Hòa</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <style>body { font-family: 'Be Vietnam Pro', sans-serif; }</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 11: Điện trở. Định luật Ohm — KHTN 9 (KNTT)</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-light: #1e6fb8;
+    --accent: #0ea5e9;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --lab-bg: #0b1220;
+    --font-scale: 1;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.65;
+    padding-top: 76px;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.6px solid currentColor; padding: 0 4px 1px; }
+  .frac .den { padding: 1px 4px 0; }
+
+  /* ===== TOP PRESENTATION BAR ===== */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, #0b2c4d, #0f4c81, #135d96);
+    color: #fff;
+    padding: 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(11, 44, 77, 0.28);
+  }
+  .topbar-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+  .nav-btn.active { background: #38bdf8; color: #082f49; border-color: #7dd3fc; }
+  .nav-btn.home-btn { background: #f59e0b; color: #1e293b; border-color: #fcd34d; }
+  .nav-btn.home-btn:hover { background: #fbbf24; }
+  .nav-btn.media-btn { background: #10b981; color: #fff; border-color: #34d399; }
+  .nav-btn.media-btn:hover { background: #059669; }
+  .badge-count {
+    background: rgba(0,0,0,0.28);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-size: 12px;
+  }
+
+  /* ===== CONTAINER & HERO ===== */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 60px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0b2c4d 0%, #0f4c81 55%, #0284c7 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 28px rgba(15, 76, 129, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.28), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.85em;
+    line-height: 1.25;
+  }
+  .hero-sub {
+    margin: 0 0 14px;
+    color: #e0f2fe;
+    font-size: 0.98em;
+  }
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .goal-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.9em;
+  }
+  .goal-pill strong { color: #fde047; }
+
+  /* ===== SECTIONS (SLIDE MODE SUPPORT) ===== */
+  .lesson-section {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+    margin-bottom: 24px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+  }
+  body.slide-mode .lesson-section { display: none; }
+  body.slide-mode .lesson-section.slide-active { display: block; animation: fadeIn 0.28s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .sec-header {
+    background: linear-gradient(90deg, #0f4c81, #0284c7);
+    color: #fff;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sec-header.exam {
+    background: linear-gradient(90deg, #1e3a8a, #7c3aed);
+  }
+  .sec-header.apply {
+    background: linear-gradient(90deg, #0f766e, #0284c7);
+  }
+  .sec-header h2 {
+    margin: 0;
+    font-size: 1.22em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .sec-body { padding: 20px 24px; }
+
+  .sub-title {
+    color: var(--primary);
+    font-size: 1.12em;
+    font-weight: 700;
+    margin: 18px 0 10px;
+    padding-left: 12px;
+    border-left: 4px solid var(--teal);
+  }
+  .sub-title:first-child { margin-top: 0; }
+
+  /* ===== KNOWLEDGE & FORMULA BOXES ===== */
+  .board-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .board-box ul { margin: 6px 0 0; padding-left: 20px; }
+  .board-box li { margin-bottom: 6px; }
+
+  .formula-card {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: center;
+    margin: 14px 0;
+  }
+  .formula-big {
+    font-size: 1.42em;
+    font-weight: 800;
+    color: #9a3412;
+    letter-spacing: 0.4px;
+    margin: 6px 0;
+  }
+
+  .unit-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .unit-pill {
+    background: #fff;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 4px 11px;
+    font-size: 0.88em;
+    font-weight: 700;
+    color: #78350f;
+  }
+
+  /* ===== VIRTUAL LAB PANEL (DARK LAB THEME) ===== */
+  .lab-panel {
+    background: var(--lab-bg);
+    color: #f8fafc;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.32);
+    border: 1px solid #1e293b;
+  }
+  .lab-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .lab-title {
+    font-weight: 700;
+    font-size: 1.04em;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .lab-btn {
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 7px 13px;
+    border-radius: 99px;
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lab-btn:hover { background: #334155; border-color: #64748b; }
+  .lab-btn.active {
+    background: linear-gradient(90deg, #0d9488, #0284c7);
+    color: #fff;
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+  }
+  .lab-btn.warn-btn.active, .lab-btn.warn-btn:hover {
+    background: linear-gradient(90deg, #dc2626, #ea580c);
+    color: #fff;
+    border-color: #fca5a5;
+  }
+  .lab-btn.gold-btn {
+    background: linear-gradient(90deg, #d97706, #eab308);
+    color: #0f172a;
+    border-color: #fde047;
+  }
+  .lab-btn.gold-btn:hover { filter: brightness(1.08); }
+
+  .canvas-wrap {
+    width: 100%;
+    background: #060b16;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow: hidden;
+    position: relative;
+  }
+  .canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+    background: #111c33;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .slider-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88em;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .slider-item label span.val { color: #fde047; font-weight: 700; }
+  .slider-item input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+  .lab-readout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .readout-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .readout-card .lbl { font-size: 0.78em; color: #94a3b8; }
+  .readout-card .num { font-size: 1.15em; font-weight: 800; color: #38bdf8; margin-top: 2px; }
+  .readout-card .num.good { color: #4ade80; }
+  .readout-card .num.warn { color: #fbbf24; }
+  .readout-card .num.hot { color: #f87171; }
+
+  .lab-caption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.92em;
+    font-weight: 600;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.08);
+    border: 1px solid rgba(250, 204, 21, 0.22);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+
+  /* ===== SGK Q&A TOGGLE CARDS ===== */
+  .sgk-qa {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .sgk-q-title {
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sgk-q-text {
+    font-style: italic;
+    color: #1e293b;
+    margin: 4px 0 10px;
+  }
+  .btn-reveal {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-reveal:hover { background: var(--primary-light); }
+  .sgk-answer {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+    color: #0f172a;
+  }
+  .sgk-answer.open { display: block; animation: fadeIn 0.22s ease; }
+
+  /* ===== TABLES ===== */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93em;
+    background: #fff;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  table.data-table th {
+    background: #0f4c81;
+    color: #fff;
+    font-weight: 700;
+  }
+  table.data-table tr:nth-child(even) td { background: #f8fafc; }
+  table.data-table tr.hi-row td { background: #ecfdf5; font-weight: 700; color: #065f46; }
+
+  /* ===== QUIZ, TRUE/FALSE, SHORT ANSWER & FINAL EXAM ===== */
+  .quiz-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 18px;
+  }
+  .quiz-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quiz-head h3 { margin: 0; color: #0369a1; font-size: 1.08em; }
+  .q-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .q-stem { font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+  .q-level {
+    display: inline-block;
+    font-size: 0.76em;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-right: 6px;
+    font-weight: 700;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .q-level.hieu { background: #fef3c7; color: #b45309; }
+  .q-level.vd { background: #fce7f3; color: #be185d; }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 8px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 0.94em;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: #0284c7; background: #e0f2fe; }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-feedback {
+    display: none;
+    margin-top: 9px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.9em;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+  .q-feedback.err { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+
+  /* True/False Rows */
+  .tf-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    margin-bottom: 8px;
+  }
+  .tf-text { flex: 1 1 320px; font-size: 0.95em; }
+  .tf-btns { display: flex; gap: 6px; }
+  .tf-btn {
+    padding: 6px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.88em;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .tf-btn:hover:not(:disabled) { border-color: #0284c7; background: #e0f2fe; }
+  .tf-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .tf-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .tf-exp {
+    width: 100%;
+    display: none;
+    font-size: 0.88em;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-top: 2px;
+  }
+  .tf-exp.show { display: block; }
+  .tf-exp.ok { background: #dcfce7; color: #166534; }
+  .tf-exp.err { background: #fee2e2; color: #991b1b; }
+
+  /* Short Answer Input Row */
+  .sa-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .sa-input {
+    width: 150px;
+    padding: 8px 12px;
+    border: 2px solid #94a3b8;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 700;
+    text-align: center;
+    color: #0f172a;
+  }
+  .sa-input:focus { outline: none; border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.18); }
+  .sa-input.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+  .sa-input.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+  .arena-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(90deg, #0f172a, #1e3a8a, #4c1d95);
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e, #38bdf8, #fde047);
+    transition: width 0.3s ease;
+  }
+  .part-banner {
+    background: linear-gradient(90deg, #eff6ff, #f0f9ff);
+    border: 1px solid #93c5fd;
+    border-left: 5px solid #1d4ed8;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 18px 0 12px;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+  .part-banner.tf { border-left-color: #7c3aed; background: linear-gradient(90deg, #f5f3ff, #faf5ff); border-color: #c4b5fd; color: #4c1d95; }
+  .part-banner.sa { border-left-color: #0d9488; background: linear-gradient(90deg, #f0fdfa, #ecfdf5); border-color: #5eead4; color: #115e59; }
+
+  /* ===== SLIDE NAVIGATION FOOTER ===== */
+  .slide-nav-footer {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-top: 16px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  body.slide-mode .slide-nav-footer { display: flex; }
+
+  /* ===== MODAL: TƯ LIỆU & VIDEO ===== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 820px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    padding: 20px 24px;
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-close:hover { background: #fee2e2; color: #dc2626; }
+  .res-form {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr auto;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .res-form input {
+    padding: 8px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.92em;
+  }
+  .res-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .res-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    flex-wrap: wrap;
+  }
+  .res-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .yt-player-wrap {
+    display: none;
+    margin-bottom: 16px;
+    background: #0f172a;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 10px;
+    color: #fff;
+  }
+  .yt-player-wrap.active { display: block; }
+  .yt-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 8px;
+    background: #000;
+  }
+
+  .site-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88em;
+    padding: 18px 10px 30px;
+  }
+
+  @media (max-width: 760px) {
+    body { padding-top: 124px; }
+    .res-form { grid-template-columns: 1fr; }
+    .sec-body { padding: 14px; }
+  }
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body>
 
-  <!-- Thanh điều hướng về Trang chủ -->
-  <header class="bg-blue-900 text-white shadow sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <a href="index.html" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
-        ← Trang chủ (17 bài)
-      </a>
-      <span id="lessonTopic" class="text-xs font-semibold bg-blue-700 px-3 py-1 rounded-full">Điện - Từ</span>
+<!-- ===== THANH CÔNG CỤ TRÌNH CHIẾU LỚP HỌC ===== -->
+<header class="topbar">
+  <div class="topbar-group">
+    <a class="nav-btn home-btn" href="index.html" title="Quay về Trang chủ Mục lục SGK">🏠 Trang chủ</a>
+    <button class="nav-btn active" onclick="goSection(0)">Khởi động</button>
+    <button class="nav-btn" onclick="goSection(1)">I. Điện trở</button>
+    <button class="nav-btn" onclick="goSection(2)">II. Quan hệ I–U</button>
+    <button class="nav-btn" onclick="goSection(3)">III. Định luật Ohm</button>
+    <button class="nav-btn" onclick="goSection(4)">IV. Công thức R</button>
+    <button class="nav-btn" onclick="goSection(5)">Vận dụng</button>
+    <button class="nav-btn" onclick="goSection(6)">🏆 Luyện tập cuối bài</button>
+  </div>
+  <div class="topbar-group">
+    <button class="nav-btn media-btn" onclick="openResourceModal()">🎬 Tư liệu &amp; Video <span class="badge-count" id="resCountBadge">0</span></button>
+    <button class="nav-btn" id="btnModeToggle" onclick="toggleSlideMode()">🎞️ Chế độ Từng mục</button>
+    <button class="nav-btn" id="btnAllAns" onclick="toggleAllAnswers()">👁️ Mở hết đáp án</button>
+    <button class="nav-btn" onclick="changeFont(-0.08)" title="Giảm cỡ chữ">A-</button>
+    <button class="nav-btn" onclick="changeFont(0.08)" title="Tăng cỡ chữ">A+</button>
+    <button class="nav-btn" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero">
+    <div class="hero-tag">CHƯƠNG III: ĐIỆN • KHTN 9 (KẾT NỐI TRI THỨC VỚI CUỘC SỐNG) • TRANG 53–58</div>
+    <h1>BÀI 11: ĐIỆN TRỞ. ĐỊNH LUẬT OHM</h1>
+    <p class="hero-sub">Tổ Khoa học tự nhiên – Công nghệ • Trường THCS Ninh Hòa • Bài giảng điện tử tích hợp 6 phòng thí nghiệm ảo 60fps &amp; Bộ kiểm tra chuẩn cấu trúc mới</p>
+    <div class="goals-grid">
+      <div class="goal-pill"><strong>⚡ Thí nghiệm &amp; Đồ thị:</strong> Thực hiện thí nghiệm đơn giản nêu được điện trở cản trở dòng điện; khảo sát và vẽ đồ thị sự phụ thuộc của <i>I</i> vào <i>U</i>.</div>
+      <div class="goal-pill"><strong>📐 Định luật Ohm:</strong> Định nghĩa <i>R</i> = <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>I</i></span></span>, đơn vị ôm (Ω); phát biểu và vận dụng công thức <i>I</i> = <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>R</i></span></span>.</div>
+      <div class="goal-pill"><strong>🔌 Công thức điện trở dây dẫn:</strong> Vận dụng công thức <i>R</i> = <i>ρ</i> <span class="frac"><span class="num"><i>l</i></span><span class="den"><i>S</i></span></span> giải thích dây dẫn đồng, nhôm và sự cố chập điện.</div>
     </div>
-  </header>
+  </section>
 
-  <main class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full">
-    <h1 id="lessonTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4">Bài 11. Điện trở. Định luật Ohm</h1>
-
-    <!-- Nhập nhanh tên lớp -->
-    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 mb-5 flex flex-wrap gap-2.5 items-center justify-between">
-      <div class="flex flex-wrap gap-2 flex-1">
-        <input id="stuName" type="text" placeholder="Họ và tên học sinh..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm flex-1 min-w-[180px]">
-        <select id="stuClass" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white">
-          <option value="">-- Lớp --</option>
-          <option value="9/1">9/1</option><option value="9/2">9/2</option>
-          <option value="9/3">9/3</option><option value="9/4">9/4</option>
-          <option value="9/5">9/5</option><option value="9/6">9/6</option>
-          <option value="9/7">9/7</option><option value="9/8">9/8</option>
-        </select>
+  <!-- ===================================================================== -->
+  <!-- MỤC 0: KHỞI ĐỘNG (TRANG 53 SGK) -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section slide-active" data-sec="0" id="sec-0">
+    <div class="sec-header">
+      <h2>🚀 KHỞI ĐỘNG – DÒNG ĐIỆN TRONG MẠCH PHỤ THUỘC VÀO NHỮNG YẾU TỐ NÀO?</h2>
+      <span class="sec-badge">SGK Trang 53</span>
+    </div>
+    <div class="sec-body">
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>❓ Tình huống mở đầu (Nguyên văn SGK trang 53):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“Nếu lần lượt thay điện trở trong sơ đồ mạch điện ở hình bên bằng các điện trở khác nhau thì số chỉ của ampe kế có thay đổi không? Nếu thay đổi nguồn điện khác nhau thì cường độ dòng điện chạy qua điện trở có thay đổi không?”</p>
+        <div class="sgk-answer">
+          <strong>Hướng dẫn trả lời:</strong>
+          <ul>
+            <li>Khi lần lượt thay các điện trở khác nhau vào cùng một mạch điện (giữ nguyên nguồn điện) thì <strong>số chỉ của ampe kế có thay đổi</strong> (điện trở khác nhau cản trở dòng điện mạnh/yếu khác nhau).</li>
+            <li>Khi thay đổi nguồn điện khác nhau (hiệu điện thế thay đổi) mà giữ nguyên điện trở thì <strong>cường độ dòng điện chạy qua điện trở cũng thay đổi</strong> (nguồn có hiệu điện thế càng lớn thì cường độ dòng điện càng lớn).</li>
+          </ul>
+        </div>
       </div>
-      <div class="flex gap-2">
-        <button id="btnTabTheory" onclick="switchTab('theory')" class="px-4 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200">📖 Lý thuyết</button>
-        <button id="btnTabQuiz" onclick="switchTab('quiz')" class="px-4 py-2 rounded-xl font-bold text-sm bg-blue-700 text-white shadow">✍️ Luyện tập & Kiểm tra</button>
+
+      <!-- THÍ NGHIỆM ẢO 0: KHỞI ĐỘNG THAY NGUỒN & THAY ĐIỆN TRỞ -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">⚡ Thí nghiệm ảo 0: Thử thay nguồn điện và thay điện trở để quan sát số chỉ ampe kế</div>
+          <button class="lab-btn active" id="btnL0K" onclick="toggleL0Key()">🔘 Công tắc K: ĐÓNG</button>
+        </div>
+        <div class="lab-controls">
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600;">Chọn nguồn điện (U):</span>
+          <button class="lab-btn" onclick="setL0U(3, this)">3 V</button>
+          <button class="lab-btn active" onclick="setL0U(6, this)">6 V</button>
+          <button class="lab-btn" onclick="setL0U(9, this)">9 V</button>
+          <button class="lab-btn" onclick="setL0U(12, this)">12 V</button>
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600; margin-left:10px;">Thay điện trở (R):</span>
+          <button class="lab-btn active" onclick="setL0R(6, this)">R₁ = 6 Ω</button>
+          <button class="lab-btn" onclick="setL0R(12, this)">R₂ = 12 Ω</button>
+          <button class="lab-btn" onclick="setL0R(24, this)">R₃ = 24 Ω</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasLab0" width="900" height="290"></canvas>
+        </div>
+        <div class="lab-caption" id="capLab0">
+          Nguồn U = 6 V, điện trở R₁ = 6 Ω ⇒ Số chỉ ampe kế I = 1,00 A. Hãy thử đổi nguồn hoặc đổi điện trở!
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Tab 1: Tóm tắt lý thuyết -->
-    <section id="tabTheory" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm leading-relaxed space-y-3">
-      <div id="theoryContent"></div>
-      <div class="pt-4 border-t">
-        <button onclick="switchTab('quiz')" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl font-bold text-sm">
-          Chuyển sang làm bài tập →
-        </button>
+  <!-- ===================================================================== -->
+  <!-- MỤC I: ĐIỆN TRỞ (TRANG 53–54 SGK) -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="1" id="sec-1">
+    <div class="sec-header">
+      <h2>🔌 I. ĐIỆN TRỞ – TÁC DỤNG CẢN TRỞ DÒNG ĐIỆN</h2>
+      <span class="sec-badge">SGK Trang 53–54</span>
+    </div>
+    <div class="sec-body">
+      <div class="board-box">
+        <ul>
+          <li><strong>Tính chất của điện trở:</strong> Mỗi vật dẫn (điện trở) có tác dụng <strong>cản trở dòng điện</strong> khác nhau. Điện trở cản trở dòng điện càng mạnh thì cường độ dòng điện chạy qua mạch càng nhỏ (đèn sáng càng yếu).</li>
+          <li><strong>Kí hiệu điện trở trong sơ đồ mạch điện:</strong> Hình chữ nhật có hai đầu dây nối (kèm chữ <strong><i>R</i></strong>).</li>
+        </ul>
       </div>
-    </section>
 
-    <!-- Tab 2: Luyện tập & Kiểm tra -->
-    <section id="tabQuiz">
-      <div id="resultBanner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl p-5 mb-5 shadow-md">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div class="text-xs uppercase font-bold opacity-90">Kết quả bài làm</div>
-            <div id="scoreDisplay" class="text-3xl font-extrabold mt-0.5">10 / 10 điểm</div>
-            <div id="detailDisplay" class="text-sm mt-1 opacity-95"></div>
-            <div id="syncStatus" class="text-xs mt-1.5 font-semibold bg-black/20 inline-block px-2.5 py-1 rounded-lg"></div>
+      <!-- THÍ NGHIỆM ẢO 1: HÌNH 11.1 & BẢNG 11.1 -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">💡 Thí nghiệm ảo 1 (Hình 11.1): Thay 3 điện trở R₁, R₂, R₃ và quan sát độ sáng bóng đèn</div>
+          <button class="lab-btn active" id="btnL1K" onclick="toggleL1Key()">🔘 Công tắc K: ĐÓNG</button>
+        </div>
+        <div class="lab-controls">
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600;">Lắp điện trở vào mạch (Nguồn 12 V):</span>
+          <button class="lab-btn active" id="btnL1R1" onclick="selectL1Res(1, this)">Lắp điện trở R₁ (cản trở ít)</button>
+          <button class="lab-btn" id="btnL1R2" onclick="selectL1Res(2, this)">Lắp điện trở R₂ (cản trở vừa)</button>
+          <button class="lab-btn" id="btnL1R3" onclick="selectL1Res(3, this)">Lắp điện trở R₃ (cản trở mạnh)</button>
+          <button class="lab-btn gold-btn" style="margin-left:auto;" onclick="recordTable111()">📝 Ghi kết quả vào Bảng 11.1</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasLab1" width="900" height="300"></canvas>
+        </div>
+        <div class="lab-caption" id="capLab1">
+          Đang lắp điện trở R₁: Dòng điện chạy qua mạch mạnh ⇒ bóng đèn phát sáng MẠNH!
+        </div>
+      </div>
+
+      <div class="sub-title">Bảng 11.1: Kết quả quan sát thí nghiệm Hình 11.1</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Vật dẫn lắp vào mạch</th>
+              <th>Mô tả độ sáng của bóng đèn</th>
+              <th>Mức độ cản trở dòng điện</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Điện trở R₁</strong></td><td id="t111_1"><em>(Bấm Ghi kết quả hoặc thử nghiệm ở trên)</em></td><td id="t111_c1">—</td></tr>
+            <tr><td><strong>Điện trở R₂</strong></td><td id="t111_2"><em>(Bấm Ghi kết quả hoặc thử nghiệm ở trên)</em></td><td id="t111_c2">—</td></tr>
+            <tr><td><strong>Điện trở R₃</strong></td><td id="t111_3"><em>(Bấm Ghi kết quả hoặc thử nghiệm ở trên)</em></td><td id="t111_c3">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>❓ Yêu cầu SGK mục I (Trang 54):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“So sánh độ sáng của bóng đèn trong 3 trường hợp (lắp R₁, R₂, R₃), rút ra kết luận về tính chất của điện trở.”</p>
+        <div class="sgk-answer">
+          <ul>
+            <li><strong>So sánh:</strong> Độ sáng của bóng đèn trong 3 trường hợp khác nhau: <strong>Độ sáng khi lắp R₁ &gt; khi lắp R₂ &gt; khi lắp R₃</strong> (Mạnh &gt; Bình thường &gt; Yếu).</li>
+            <li><strong>Kết luận:</strong> Các điện trở khác nhau có tác dụng <strong>cản trở dòng điện khác nhau</strong>. Giá trị điện trở càng lớn thì cản trở dòng điện càng mạnh (đèn sáng càng yếu).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CỦNG CỐ NHANH MỤC I (2 CÂU RIÊNG BIỆT) -->
+      <div class="quiz-box" data-quiz-group="m1">
+        <div class="quiz-head">
+          <h3>✅ Củng cố nhanh Mục I (Biết – Hiểu)</h3>
+          <button class="btn-reveal" onclick="resetQuizGroup('m1')">🔄 Làm lại</button>
+        </div>
+        <div class="q-card" data-ans="2" data-exp="Trong mạch điện có nguồn không đổi, khi thay điện trở nhỏ bằng điện trở lớn hơn thì tác dụng cản trở dòng điện tăng lên, làm cường độ dòng điện giảm và bóng đèn sáng yếu hơn.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 1: Trong thí nghiệm Hình 11.1 (giữ nguyên nguồn điện 12 V và bóng đèn), nếu thay điện trở R₁ bằng điện trở R₃ có tác dụng cản trở dòng điện mạnh hơn thì độ sáng của bóng đèn sẽ thay đổi như thế nào?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. Đèn sáng mạnh hơn trước.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. Đèn sáng không thay đổi.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. Đèn sáng yếu hơn trước.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. Đèn cháy ngay lập tức.</button>
           </div>
-          <button onclick="startQuiz(currentMode)" class="bg-white text-emerald-800 hover:bg-emerald-50 px-4 py-2 rounded-xl font-bold text-sm shadow">
-            🔄 Làm đề mới (Xáo câu)
-          </button>
+          <div class="q-feedback"></div>
+        </div>
+        <div class="q-card" data-ans="0" data-exp="Theo quy ước sơ đồ mạch điện chuẩn SGK, điện trở được kí hiệu bằng một hình chữ nhật nhỏ nối liền hai đoạn dây dẫn.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 2: Trong sơ đồ mạch điện, bộ phận điện trở thường được biểu diễn bằng kí hiệu nào sau đây?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. Một hình chữ nhật có hai đầu dây nối.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. Một hình tròn có chữ A ở bên trong.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. Hai vạch song song dài – ngắn khác nhau.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. Một hình tròn có dấu nhân (×) ở bên trong.</button>
+          </div>
+          <div class="q-feedback"></div>
         </div>
       </div>
-
-      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-bold text-slate-500">Chế độ:</span>
-          <button id="btnModePractice" onclick="startQuiz('practice')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Luyện tập (Xem giải ngay)</button>
-          <button id="btnModeExam" onclick="startQuiz('exam')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">Kiểm tra (Tính giờ)</button>
-        </div>
-        <div id="timerBox" class="hidden text-sm font-extrabold text-rose-600 bg-rose-50 px-3 py-1 rounded-lg border border-rose-200">
-          ⏱️ Còn lại: <span id="timerText">10:00</span>
-        </div>
-      </div>
-
-      <div id="questionList" class="space-y-4"></div>
-
-      <div class="mt-6 text-center">
-        <button id="submitBtn" onclick="submitQuiz(false)" class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-3.5 rounded-2xl font-extrabold text-base shadow-lg transition">
-          📩 NỘP BÀI & CHẤM ĐIỂM
-        </button>
-      </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <!-- ===================================================================== -->
-  <!-- DỮ LIỆU RIÊNG CỦA BÀI HỌC (Thầy chỉnh sửa / thêm câu hỏi tại đây)     -->
+  <!-- MỤC II: SỰ PHỤ THUỘC CỦA CƯỜNG ĐỘ DÒNG ĐIỆN VÀO HIỆU ĐIỆN THẾ -->
   <!-- ===================================================================== -->
-  <script>
-    const LESSON_DATA = {
-  "id": 11,
-  "topic": "Điện - Từ",
-  "title": "Bài 11. Điện trở. Định luật Ohm",
-  "examMinutes": 10,
-  "theoryHTML": "\n      <h3 class=\"font-bold text-lg text-blue-800\">I. Định luật Ohm</h3>\n      <p class=\"text-sm\">Cường độ dòng điện chạy qua dây dẫn tỉ lệ thuận với hiệu điện thế đặt vào hai đầu dây và tỉ lệ nghịch với điện trở của dây: $I = \\frac{U}{R}$</p>\n      <ul class=\"list-disc pl-5 space-y-1 text-sm mt-1\">\n        <li>$I$: Cường độ dòng điện (Ampe - A); $U$: Hiệu điện thế (Vôn - V); $R$: Điện trở (Ôm - $\\Omega$).</li>\n      </ul>\n      <h3 class=\"font-bold text-lg text-blue-800 mt-3\">II. Điện trở của dây dẫn</h3>\n      <p class=\"text-sm\">Phụ thuộc vào chiều dài $l$, tiết diện $S$ và vật liệu làm dây (điện trở suất $\\rho$): $R = \\rho \\frac{l}{S}$.</p>\n    ",
-  "questions": [
-    {
-      "type": "mcq",
-      "question": "Biểu thức nào sau đây diễn tả đúng nội dung Định luật Ohm?",
-      "options": [
-        "I = U / R",
-        "I = U · R",
-        "R = I / U",
-        "U = I / R"
-      ],
-      "answer": 0,
-      "explanation": "Định luật Ohm: I = U / R."
-    },
-    {
-      "type": "mcq",
-      "question": "Nếu tăng chiều dài của một dây dẫn đồng chất, tiết diện đều lên 3 lần thì điện trở của dây dẫn đó sẽ thay đổi như thế nào?",
-      "options": [
-        "Tăng lên 3 lần",
-        "Giảm đi 3 lần",
-        "Không thay đổi",
-        "Tăng lên 9 lần"
-      ],
-      "answer": 0,
-      "explanation": "Theo công thức R = ρ.l/S, điện trở tỉ lệ thuận với chiều dài l của dây dẫn."
-    },
-    {
-      "type": "tf",
-      "question": "Điện trở của một dây dẫn kim loại cố định không phụ thuộc vào hiệu điện thế đặt vào hai đầu dây dẫn đó.",
-      "answer": true,
-      "explanation": "Đúng. Khi U tăng bao nhiêu lần thì I cũng tăng bấy nhiêu lần nên tỉ số R = U/I luôn không đổi."
-    },
-    {
-      "type": "short",
-      "question": "Đặt hiệu điện thế 12 V vào hai đầu một điện trở 24 Ω. Cường độ dòng điện chạy qua điện trở bằng bao nhiêu Ampe?",
-      "answer": "0.5",
-      "unit": "A",
-      "explanation": "I = U / R = 12 / 24 = 0,5 A."
-    }
+  <section class="lesson-section" data-sec="2" id="sec-2">
+    <div class="sec-header">
+      <h2>📈 II. SỰ PHỤ THUỘC CỦA CƯỜNG ĐỘ DÒNG ĐIỆN VÀO HIỆU ĐIỆN THẾ</h2>
+      <span class="sec-badge">SGK Trang 54–55</span>
+    </div>
+    <div class="sec-body">
+      <div class="board-box">
+        <ul>
+          <li>Khi tăng (hoặc giảm) hiệu điện thế <i>U</i> đặt vào hai đầu một vật dẫn bao nhiêu lần thì cường độ dòng điện <i>I</i> chạy qua vật dẫn đó cũng <strong>tăng (hoặc giảm) bấy nhiêu lần</strong> (<i>I</i> tỉ lệ thuận với <i>U</i>).</li>
+          <li><strong>Đồ thị biểu diễn sự phụ thuộc của cường độ dòng điện <i>I</i> vào hiệu điện thế <i>U</i></strong> là một <strong>đường thẳng đi qua gốc tọa độ O(0; 0)</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 2: KHẢO SÁT I THEO U + VẼ ĐỒ THỊ THỜI GIAN THỰC -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">📊 Thí nghiệm ảo 2 (Hình 11.2 &amp; Bảng 11.2): Khảo sát I theo U và vẽ đồ thị I – U trực tiếp</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="lab-btn active" id="btnL2R6" onclick="setL2Res(6, this)">Điện trở mẫu R = 6 Ω (SGK)</button>
+            <button class="lab-btn" id="btnL2R12" onclick="setL2Res(12, this)">Thử điện trở R = 12 Ω</button>
+          </div>
+        </div>
+
+        <div class="lab-controls">
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600;">Điều chỉnh hiệu điện thế U:</span>
+          <button class="lab-btn" onclick="setL2U(0)">0 V</button>
+          <button class="lab-btn active" onclick="setL2U(3)">3 V</button>
+          <button class="lab-btn" onclick="setL2U(6)">6 V</button>
+          <button class="lab-btn" onclick="setL2U(9)">9 V</button>
+          <button class="lab-btn" onclick="setL2U(12)">12 V</button>
+          <button class="lab-btn gold-btn" style="margin-left:auto;" onclick="recordTable112()">📌 Ghi điểm vào Bảng 11.2 &amp; Vẽ đồ thị</button>
+          <button class="lab-btn" onclick="fillAllTable112()">⚡ Đo đủ 5 mức U</button>
+          <button class="lab-btn" onclick="clearTable112()">🗑️ Xóa đồ thị</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvasLab2" width="900" height="360"></canvas>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-item">
+            <label>Biến trở điều chỉnh hiệu điện thế U giữa hai đầu R: <span class="val" id="valL2U">3,0 V</span></label>
+            <input type="range" id="sliderL2U" min="0" max="12" step="0.5" value="3" oninput="renderLab2()">
+          </div>
+          <div class="slider-item">
+            <label>Số chỉ Ampe kế đo được (I) &amp; Thương số U/I: <span class="val" id="valL2I">I = 0,50 A | U/I = 6,0 Ω</span></label>
+            <div style="font-size:0.84em; color:#94a3b8; margin-top:4px;">Bấm “Ghi điểm” ở 5 mức 0 V, 3 V, 6 V, 9 V, 12 V để thấy các điểm thẳng hàng đi qua gốc tọa độ O!</div>
+          </div>
+        </div>
+        <div class="lab-caption" id="capLab2">
+          Ở U = 3,0 V, ampe kế chỉ I = 0,50 A. Hãy đo tiếp 6 V, 9 V, 12 V và đối chiếu Bảng 11.2 bên dưới!
+        </div>
+      </div>
+
+      <div class="sub-title">Bảng 11.2: Kết quả đo cường độ dòng điện theo hiệu điện thế (R = 6 Ω)</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Lần đo</th>
+              <th>Hiệu điện thế U (V)</th>
+              <th>Cường độ dòng điện I (A)</th>
+              <th>Thương số U / I (V/A)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>0</td><td id="t112_i0">0,00</td><td id="t112_r0">—</td></tr>
+            <tr><td>2</td><td>3</td><td id="t112_i3">0,50</td><td id="t112_r3">6,0</td></tr>
+            <tr><td>3</td><td>6</td><td id="t112_i6"><em>?</em></td><td id="t112_r6"><em>?</em></td></tr>
+            <tr><td>4</td><td>9</td><td id="t112_i9"><em>?</em></td><td id="t112_r9"><em>?</em></td></tr>
+            <tr><td>5</td><td>12</td><td id="t112_i12"><em>?</em></td><td id="t112_r12"><em>?</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>❓ Yêu cầu SGK mục II (Trang 54–55):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <div class="sgk-q-text">
+          <p style="margin:4px 0;"><strong>1.</strong> Nhận xét sự thay đổi cường độ dòng điện chạy qua vật dẫn khi thay đổi hiệu điện thế giữa hai đầu vật dẫn. Dự đoán các ô còn trống ở Bảng 11.2.</p>
+          <p style="margin:4px 0;"><strong>2.</strong> Nhận xét đồ thị biểu diễn sự phụ thuộc của I vào U: là đường cong hay đường thẳng? Có đi qua gốc tọa độ không?</p>
+        </div>
+        <div class="sgk-answer">
+          <p><strong>1.</strong> Khi hiệu điện thế <i>U</i> tăng lên bao nhiêu lần thì cường độ dòng điện <i>I</i> cũng tăng lên bấy nhiêu lần (tỉ lệ thuận). Các ô trống ở Bảng 11.2 (với <i>U</i> = 3 V → <i>I</i> = 0,5 A): <strong><i>U</i> = 6 V → <i>I</i> = 1,0 A; <i>U</i> = 9 V → <i>I</i> = 1,5 A; <i>U</i> = 12 V → <i>I</i> = 2,0 A</strong>.</p>
+          <p><strong>2.</strong> Đồ thị biểu diễn sự phụ thuộc của cường độ dòng điện <i>I</i> vào hiệu điện thế <i>U</i> là một <strong>đường thẳng</strong> và <strong>đi qua gốc tọa độ O(0; 0)</strong>.</p>
+        </div>
+      </div>
+
+      <!-- CỦNG CỐ NHANH MỤC II (2 CÂU RIÊNG BIỆT) -->
+      <div class="quiz-box" data-quiz-group="m2">
+        <div class="quiz-head">
+          <h3>✅ Củng cố nhanh Mục II (Biết – Hiểu)</h3>
+          <button class="btn-reveal" onclick="resetQuizGroup('m2')">🔄 Làm lại</button>
+        </div>
+        <div class="q-card" data-ans="1" data-exp="Vì cường độ dòng điện I tỉ lệ thuận với hiệu điện thế U nên đồ thị I theo U là một đường thẳng đi qua gốc tọa độ O(0; 0).">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 1: Đồ thị biểu diễn sự phụ thuộc của cường độ dòng điện I vào hiệu điện thế U đặt vào hai đầu một đoạn dây dẫn có dạng như thế nào?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. Một đường cong parabol đi qua gốc tọa độ.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. Một đường thẳng đi qua gốc tọa độ.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. Một đường thẳng song song với trục hoành.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. Một đường thẳng song song với trục tung.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+        <div class="q-card" data-ans="2" data-exp="Cường độ dòng điện chạy qua một dây dẫn tỉ lệ thuận với hiệu điện thế hai đầu dây dẫn, nên khi tăng U lên 3 lần thì I cũng tăng lên 3 lần.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 2: Nếu tăng hiệu điện thế đặt vào hai đầu một dây dẫn cố định lên 3 lần thì cường độ dòng điện chạy qua dây dẫn đó thay đổi thế nào?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. Giảm đi 3 lần.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. Không thay đổi.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. Tăng lên 3 lần.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. Tăng lên 9 lần.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC III: ĐỊNH LUẬT OHM (TRANG 55–56 SGK) -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="3" id="sec-3">
+    <div class="sec-header">
+      <h2>⚖️ III. ĐỊNH LUẬT OHM</h2>
+      <span class="sec-badge">SGK Trang 55–56</span>
+    </div>
+    <div class="sec-body">
+      <div class="board-box">
+        <ul>
+          <li><strong>Điện trở của đoạn dây dẫn:</strong> Thương số <strong><i>R</i> = <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>I</i></span></span></strong> không đổi đối với mỗi đoạn dây dẫn, đặc trưng cho tác dụng cản trở dòng điện của đoạn dây dẫn đó.</li>
+          <li><strong>Phát biểu Định luật Ohm:</strong> <em>“Cường độ dòng điện chạy qua một đoạn dây dẫn tỉ lệ thuận với hiệu điện thế giữa hai đầu đoạn dây và tỉ lệ nghịch với điện trở của nó.”</em></li>
+        </ul>
+      </div>
+
+      <div class="formula-card">
+        <div>Công thức Định luật Ohm &amp; Hệ quả suy ra:</div>
+        <div class="formula-big">
+          <i>I</i> = <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>R</i></span></span>
+          &nbsp;&nbsp;⇔&nbsp;&nbsp;
+          <i>U</i> = <i>I</i> · <i>R</i>
+          &nbsp;&nbsp;⇔&nbsp;&nbsp;
+          <i>R</i> = <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>I</i></span></span>
+        </div>
+        <div style="font-size:0.92em; color:#78350f;">Trong đó: <strong><i>I</i></strong> là cường độ dòng điện (A); <strong><i>U</i></strong> là hiệu điện thế (V); <strong><i>R</i></strong> là điện trở (ôm, kí hiệu <strong>Ω</strong>).</div>
+        <div class="unit-pills">
+          <span class="unit-pill">1 Ω = 1 V / 1 A</span>
+          <span class="unit-pill">1 mΩ = 0,001 Ω</span>
+          <span class="unit-pill">1 kΩ = 1 000 Ω</span>
+          <span class="unit-pill">1 MΩ = 1 000 000 Ω</span>
+        </div>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 3: MÔ PHỎNG ĐỊNH LUẬT OHM I = U / R TRỰC QUAN -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">🎛️ Thí nghiệm ảo 3: Khám phá trực quan Định luật Ohm (I = U / R)</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="lab-btn" onclick="presetOhm(6, 12)">🏍️ Đèn xe máy (SGK tr.56)</button>
+            <button class="lab-btn" onclick="presetOhm(2, 5)">📌 Bài 2 tr.56 (U = 2V)</button>
+            <button class="lab-btn gold-btn" onclick="presetOhm(4, 5)">📌 Bài 2 tr.56 (U = 4V)</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasLab3" width="900" height="310"></canvas>
+        </div>
+        <div class="slider-grid">
+          <div class="slider-item">
+            <label>Hiệu điện thế U (V): <span class="val" id="valL3U">6,0 V</span></label>
+            <input type="range" id="sliderL3U" min="1" max="24" step="0.5" value="6" oninput="renderLab3()">
+          </div>
+          <div class="slider-item">
+            <label>Điện trở R (Ω): <span class="val" id="valL3R">12,0 Ω</span></label>
+            <input type="range" id="sliderL3R" min="2" max="40" step="0.5" value="12" oninput="renderLab3()">
+          </div>
+        </div>
+        <div class="lab-readout">
+          <div class="readout-card"><div class="lbl">Hiệu điện thế (U)</div><div class="num warn" id="roL3U">6,0 V</div></div>
+          <div class="readout-card"><div class="lbl">Điện trở (R)</div><div class="num" id="roL3R">12,0 Ω</div></div>
+          <div class="readout-card"><div class="lbl">Cường độ dòng điện I = U / R</div><div class="num good" id="roL3I">0,50 A</div></div>
+        </div>
+        <div class="lab-caption" id="capLab3">
+          Tăng U ⇒ I tăng tỉ lệ thuận; tăng R ⇒ I giảm tỉ lệ nghịch! Quan sát kích thước chữ I, U, R và tốc độ dòng điện trong mạch.
+        </div>
+      </div>
+
+      <!-- CÂU HỎI SGK TRANG 55–56 -->
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>❓ Câu hỏi &amp; Bài tập SGK mục III (Trang 55–56):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <div class="sgk-q-text">
+          <p style="margin:4px 0;"><strong>Câu hỏi (tr.55):</strong> Từ số liệu thu được ở Bảng 11.2, xác định thương số U/I đối với mỗi lần đo. Có nhận xét gì về giá trị thương số U/I?</p>
+          <p style="margin:4px 0;"><strong>Bài 1 (tr.56):</strong> Một bóng đèn xe máy lúc thắp sáng có điện trở 12 Ω và cường độ dòng điện đi qua dây tóc bóng đèn là 0,5 A. Tính hiệu điện thế giữa hai đầu dây tóc bóng đèn khi đó.</p>
+          <p style="margin:4px 0;"><strong>Bài 2 (tr.56):</strong> Khi hiệu điện thế giữa hai đầu một đoạn mạch là 2 V thì cường độ dòng điện đi qua là 0,4 A. Hỏi hiệu điện thế sẽ phải bằng bao nhiêu để cường độ dòng điện đi qua đoạn mạch là 0,8 A?</p>
+        </div>
+        <div class="sgk-answer">
+          <p><strong>Câu hỏi tr.55:</strong> Các thương số <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>I</i></span></span> ở lần đo 2, 3, 4, 5 lần lượt là: <span class="frac"><span class="num">3</span><span class="den">0,5</span></span> = 6; <span class="frac"><span class="num">6</span><span class="den">1,0</span></span> = 6; <span class="frac"><span class="num">9</span><span class="den">1,5</span></span> = 6; <span class="frac"><span class="num">12</span><span class="den">2,0</span></span> = 6 (V/A). <strong>Nhận xét:</strong> Thương số <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>I</i></span></span> luôn có giá trị không đổi đối với một vật dẫn (chính bằng điện trở <i>R</i> = 6 Ω).</p>
+          <p><strong>Bài 1 tr.56:</strong> Hiệu điện thế giữa hai đầu dây tóc bóng đèn xe máy là: <i>U</i> = <i>I</i> · <i>R</i> = 0,5 · 12 = <strong>6 V</strong>.</p>
+          <p><strong>Bài 2 tr.56:</strong> <em>Cách 1:</em> Điện trở của đoạn mạch là <i>R</i> = <span class="frac"><span class="num"><i>U</i><sub>1</sub></span><span class="den"><i>I</i><sub>1</sub></span></span> = <span class="frac"><span class="num">2</span><span class="den">0,4</span></span> = 5 Ω. Để <i>I</i><sub>2</sub> = 0,8 A thì hiệu điện thế là <i>U</i><sub>2</sub> = <i>I</i><sub>2</sub> · <i>R</i> = 0,8 · 5 = <strong>4 V</strong>.<br><em>Cách 2:</em> Vì <i>I</i> tỉ lệ thuận với <i>U</i>, khi <i>I</i> tăng gấp đôi (từ 0,4 A lên 0,8 A) thì <i>U</i> cũng tăng gấp đôi: <i>U</i><sub>2</sub> = 2 × 2 = <strong>4 V</strong>.</p>
+        </div>
+      </div>
+
+      <!-- CỦNG CỐ NHANH MỤC III (2 CÂU RIÊNG BIỆT) -->
+      <div class="quiz-box" data-quiz-group="m3">
+        <div class="quiz-head">
+          <h3>✅ Củng cố nhanh Mục III (Biết – Hiểu)</h3>
+          <button class="btn-reveal" onclick="resetQuizGroup('m3')">🔄 Làm lại</button>
+        </div>
+        <div class="q-card" data-ans="0" data-exp="Định luật Ohm: Cường độ dòng điện I tỉ lệ thuận với hiệu điện thế U và tỉ lệ nghịch với điện trở R: I = U / R.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 1: Biểu thức toán học nào sau đây diễn tả đúng nội dung Định luật Ohm?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. I = U / R.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. I = U · R.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. I = R / U.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. U = I / R.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+        <div class="q-card" data-ans="2" data-exp="Vì 1 kΩ = 1 000 Ω nên 2,5 kΩ = 2,5 × 1 000 = 2 500 Ω.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 2: Giá trị điện trở 2,5 kΩ đổi ra đơn vị ôm (Ω) bằng bao nhiêu?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. 25 Ω.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. 250 Ω.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. 2 500 Ω.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. 25 000 Ω.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC IV: ĐIỆN TRỞ DÂY DẪN PHỤ THUỘC KÍCH THƯỚC & BẢN CHẤT (TRANG 56–57) -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="4" id="sec-4">
+    <div class="sec-header">
+      <h2>🧵 IV. ĐIỆN TRỞ DÂY DẪN PHỤ THUỘC KÍCH THƯỚC VÀ BẢN CHẤT</h2>
+      <span class="sec-badge">SGK Trang 56–57</span>
+    </div>
+    <div class="sec-body">
+      <div class="board-box">
+        <ul>
+          <li>Điện trở của một đoạn dây dẫn <strong>tỉ lệ thuận với chiều dài <i>l</i></strong> của đoạn dây, <strong>tỉ lệ nghịch với tiết diện <i>S</i></strong> của dây và <strong>phụ thuộc vào bản chất của chất làm dây dẫn</strong> (đặc trưng bởi điện trở suất <i>ρ</i>).</li>
+          <li><strong>Điện trở suất <i>ρ</i></strong> của một chất càng nhỏ thì chất đó dẫn điện càng tốt (Bạc, Đồng, Nhôm dẫn điện rất tốt; Nicrôm có <i>ρ</i> lớn nên dùng làm dây đốt nóng).</li>
+        </ul>
+      </div>
+
+      <div class="formula-card">
+        <div>Công thức tính điện trở của một đoạn dây dẫn:</div>
+        <div class="formula-big"><i>R</i> = <i>ρ</i> · <span class="frac"><span class="num"><i>l</i></span><span class="den"><i>S</i></span></span></div>
+        <div style="font-size:0.92em; color:#78350f;">Trong đó: <strong><i>ρ</i></strong> là điện trở suất (Ωm); <strong><i>l</i></strong> là chiều dài dây (m); <strong><i>S</i></strong> là tiết diện dây (m²). Lưu ý đổi đơn vị: <strong>1 mm² = 10<sup>−6</sup> m²</strong>.</div>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 4: PHÒNG THÍ NGHIỆM R = ρ · l / S -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">🧪 Thí nghiệm ảo 4: Khảo sát sự phụ thuộc của điện trở vào ρ, l và S (R = ρ · l / S)</div>
+          <button class="lab-btn gold-btn" onclick="presetWireSGK()">📘 Cài số liệu Bài 2 trang 57 SGK (Đồng, 150 m, 2 mm²)</button>
+        </div>
+
+        <div class="lab-controls">
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600;">Chất liệu dây dẫn (ρ):</span>
+          <button class="lab-btn" onclick="setWireMat('ag', this)">Bạc (1,6·10⁻⁸)</button>
+          <button class="lab-btn active" id="btnMatCu" onclick="setWireMat('cu', this)">Đồng (1,7·10⁻⁸)</button>
+          <button class="lab-btn" onclick="setWireMat('al', this)">Nhôm (2,8·10⁻⁸)</button>
+          <button class="lab-btn" onclick="setWireMat('w', this)">Vonfram (5,5·10⁻⁸)</button>
+          <button class="lab-btn" onclick="setWireMat('fe', this)">Sắt (12·10⁻⁸)</button>
+          <button class="lab-btn" onclick="setWireMat('ni', this)">Nicrôm (110·10⁻⁸)</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvasLab4" width="900" height="295"></canvas>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-item">
+            <label>Chiều dài dây dẫn l: <span class="val" id="valL4L">150 m</span></label>
+            <input type="range" id="sliderL4L" min="10" max="200" step="5" value="150" oninput="renderLab4()">
+          </div>
+          <div class="slider-item">
+            <label>Tiết diện ngang S: <span class="val" id="valL4S">2,0 mm² (2,0·10⁻⁶ m²)</span></label>
+            <input type="range" id="sliderL4S" min="0.5" max="5.0" step="0.1" value="2.0" oninput="renderLab4()">
+          </div>
+        </div>
+
+        <div class="lab-readout">
+          <div class="readout-card"><div class="lbl">Điện trở suất (ρ)</div><div class="num warn" id="roL4Rho">1,7 × 10⁻⁸ Ωm</div></div>
+          <div class="readout-card"><div class="lbl">Chiều dài (l)</div><div class="num" id="roL4L">150 m</div></div>
+          <div class="readout-card"><div class="lbl">Tiết diện (S)</div><div class="num" id="roL4S">2,0 × 10⁻⁶ m²</div></div>
+          <div class="readout-card"><div class="lbl">Điện trở R = ρ · l / S</div><div class="num good" id="roL4R">1,275 Ω</div></div>
+        </div>
+        <div class="lab-caption" id="capLab4">
+          Dây Đồng (ρ = 1,7 × 10⁻⁸ Ωm), dài l = 150 m, tiết diện S = 2,0 mm² ⇒ R = 1,275 Ω (Khớp chính xác Bài 2 trang 57 SGK!).
+        </div>
+      </div>
+
+      <div class="sub-title">Bảng 11.3: Điện trở suất của một số vật liệu thường dùng (ở 20 °C)</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Vật liệu</th><th>Bạc (Ag)</th><th>Đồng (Cu)</th><th>Nhôm (Al)</th><th>Vonfram (W)</th><th>Sắt (Fe)</th><th>Nikelin</th><th>Nicrôm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ρ (Ωm)</strong></td>
+              <td>1,6·10<sup>−8</sup></td>
+              <td><strong>1,7·10<sup>−8</sup></strong></td>
+              <td><strong>2,8·10<sup>−8</sup></strong></td>
+              <td>5,5·10<sup>−8</sup></td>
+              <td>12·10<sup>−8</sup></td>
+              <td>40·10<sup>−8</sup></td>
+              <td>110·10<sup>−8</sup></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CÂU HỎI SGK TRANG 57 -->
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>❓ Bài tập SGK mục IV (Trang 57):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <div class="sgk-q-text">
+          <p style="margin:4px 0;"><strong>Câu 1:</strong> Có hai đoạn dây dẫn bằng đồng, dây thứ nhất có chiều dài bằng một nửa dây thứ hai, nhưng lại có tiết diện gấp đôi tiết diện của dây thứ hai. So sánh điện trở của hai dây dẫn đó.</p>
+          <p style="margin:4px 0;"><strong>Câu 2:</strong> Tính điện trở của một đoạn dây dẫn bằng đồng có chiều dài 150 m, tiết diện là 2 mm², biết điện trở suất của đồng là 1,7·10<sup>−8</sup> Ωm.</p>
+        </div>
+        <div class="sgk-answer">
+          <p><strong>Câu 1:</strong> Theo đề bài: cùng chất đồng (<i>ρ</i><sub>1</sub> = <i>ρ</i><sub>2</sub> = <i>ρ</i>); <i>l</i><sub>1</sub> = <span class="frac"><span class="num"><i>l</i><sub>2</sub></span><span class="den">2</span></span> và <i>S</i><sub>1</sub> = 2<i>S</i><sub>2</sub>.<br>
+          Ta có: <i>R</i><sub>1</sub> = <i>ρ</i> <span class="frac"><span class="num"><i>l</i><sub>1</sub></span><span class="den"><i>S</i><sub>1</sub></span></span> = <i>ρ</i> <span class="frac"><span class="num"><i>l</i><sub>2</sub> / 2</span><span class="den">2<i>S</i><sub>2</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">4</span></span> (<i>ρ</i> <span class="frac"><span class="num"><i>l</i><sub>2</sub></span><span class="den"><i>S</i><sub>2</sub></span></span>) = <span class="frac"><span class="num"><i>R</i><sub>2</sub></span><span class="den">4</span></span>.<br>
+          Vậy điện trở dây thứ hai <strong>gấp 4 lần</strong> điện trở dây thứ nhất (<strong><i>R</i><sub>2</sub> = 4<i>R</i><sub>1</sub></strong>).</p>
+          <p><strong>Câu 2:</strong> Đổi đơn vị: <i>S</i> = 2 mm² = 2 × 10<sup>−6</sup> m².<br>
+          Điện trở đoạn dây đồng là: <i>R</i> = <i>ρ</i> <span class="frac"><span class="num"><i>l</i></span><span class="den"><i>S</i></span></span> = 1,7 × 10<sup>−8</sup> × <span class="frac"><span class="num">150</span><span class="den">2 × 10<sup>−6</sup></span></span> = <strong>1,275 Ω</strong>.</p>
+        </div>
+      </div>
+
+      <!-- CỦNG CỐ NHANH MỤC IV (2 CÂU RIÊNG BIỆT) -->
+      <div class="quiz-box" data-quiz-group="m4">
+        <div class="quiz-head">
+          <h3>✅ Củng cố nhanh Mục IV (Biết – Hiểu)</h3>
+          <button class="btn-reveal" onclick="resetQuizGroup('m4')">🔄 Làm lại</button>
+        </div>
+        <div class="q-card" data-ans="1" data-exp="Theo công thức R = ρ · l / S, điện trở của dây dẫn tỉ lệ thuận với chiều dài l và tỉ lệ nghịch với tiết diện S của dây.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 1: Với các đoạn dây dẫn làm từ cùng một loại vật liệu, điện trở của dây phụ thuộc như thế nào vào chiều dài l và tiết diện S?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. Tỉ lệ thuận với cả l và S.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. Tỉ lệ thuận với l và tỉ lệ nghịch với S.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. Tỉ lệ nghịch với l và tỉ lệ thuận với S.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. Tỉ lệ nghịch với cả l và S.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+        <div class="q-card" data-ans="0" data-exp="Dựa vào Bảng 11.3, Bạc có điện trở suất nhỏ nhất (1,6·10⁻⁸ Ωm) nên Bạc là kim loại dẫn điện tốt nhất trong 4 vật liệu này.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 2: Trong 4 vật liệu: Bạc, Đồng, Nhôm và Nicrôm, vật liệu nào dẫn điện tốt nhất (có điện trở suất nhỏ nhất)?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. Bạc.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. Đồng.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. Nhôm.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. Nicrôm.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC V: VẬN DỤNG – EM CÓ THỂ (TRANG 58 SGK) -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="5" id="sec-5">
+    <div class="sec-header apply">
+      <h2>🔥 VẬN DỤNG – EM CÓ THỂ (DÂY ĐỒNG, DÂY NHÔM &amp; HIỆN TƯỢNG CHẬP ĐIỆN)</h2>
+      <span class="sec-badge">SGK Trang 58</span>
+    </div>
+    <div class="sec-body">
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>💡 Em có thể 1 (Trang 58 SGK):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“Giải thích vì sao dây dẫn điện trong gia đình thường làm bằng đồng, còn dây dẫn điện cao áp lại thường làm bằng nhôm.”</p>
+        <div class="sgk-answer">
+          <ul>
+            <li><strong>Dây dẫn trong gia đình làm bằng đồng:</strong> Đồng có điện trở suất rất nhỏ (1,7·10<sup>−8</sup> Ωm, chỉ kém bạc nhưng rẻ hơn bạc rất nhiều) nên dẫn điện cực tốt, ít hao phí điện năng, lại dẻo, bền, dễ uốn lắp đặt trong nhà.</li>
+            <li><strong>Dây dẫn điện cao áp làm bằng nhôm:</strong> Nhôm cũng dẫn điện tốt (2,8·10<sup>−8</sup> Ωm) nhưng <strong>khối lượng riêng nhẹ hơn đồng hơn 3 lần</strong> và giá thành rẻ hơn nhiều, giúp giảm tải trọng rất lớn cho các cột điện cao thế khi kéo dây vượt hàng trăm kilômét.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>🔥 Em có thể 2 (Trang 58 SGK):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“Giải thích nguyên nhân xảy ra các vụ hỏa hoạn do “chập điện” và nêu cách đề phòng hỏa hoạn.”</p>
+        <div class="sgk-answer">
+          <ul>
+            <li><strong>Nguyên nhân chập điện (đoản mạch):</strong> Khi lớp vỏ cách điện bị hỏng, hai dây dẫn điện trực tiếp chạm vào nhau (không qua thiết bị tiêu thụ điện). Lúc này điện trở <i>R</i> của mạch giảm xuống <strong>rất nhỏ</strong> ⇒ theo Định luật Ohm <i>I</i> = <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>R</i></span></span>, cường độ dòng điện <i>I</i> tăng vọt lên <strong>rất lớn</strong> làm dây dẫn nóng đỏ, chảy vỏ nhựa, phát sinh tia lửa điện và bùng cháy.</li>
+            <li><strong>Cách đề phòng:</strong> Lắp đặt cầu chì, aptomat (CB) tự động ngắt mạch khi dòng điện vượt quá mức an toàn; chọn dây dẫn đúng tiết diện, bọc cách điện tốt; thường xuyên kiểm tra thay thế dây cũ hỏng và không câu móc quá tải ổ cắm.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 5: MÔ PHỎNG HIỆN TƯỢNG CHẬP ĐIỆN & APTOMAT TỰ NGẮT -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">⚡ Thí nghiệm ảo 5: Mô phỏng hiện tượng “Chập điện” (Đoản mạch) &amp; Vai trò bảo vệ của Aptomat</div>
+          <button class="lab-btn active" id="btnCB" onclick="toggleCB()">🛡️ Aptomat bảo vệ: BẬT</button>
+        </div>
+        <div class="lab-controls">
+          <button class="lab-btn active" id="btnNorm" onclick="setShortMode('normal')">✅ Mạch hoạt động bình thường (R = 44 Ω)</button>
+          <button class="lab-btn warn-btn" id="btnShort" onclick="setShortMode('short')">🔥 Gây sự cố CHẬP ĐIỆN (R ≈ 0,5 Ω)</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasLab5" width="900" height="295"></canvas>
+        </div>
+        <div class="lab-caption" id="capLab5">
+          Mạch điện gia đình 220 V đang hoạt động bình thường qua thiết bị R = 44 Ω ⇒ I = 5,0 A (an toàn). Hãy thử bấm “Gây sự cố CHẬP ĐIỆN” khi BẬT và khi TẮT Aptomat!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC VI: BỘ CÂU HỎI KIỂM TRA – LUYỆN TẬP CUỐI BÀI (10 TN + 2 Đ/S + 4 TLN) -->
+  <!-- HOÀN TOÀN KHÁC VỚI CÁC CÂU CỦNG CỐ TRONG CÁC MỤC I, II, III, IV -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="6" id="sec-6">
+    <div class="sec-header exam">
+      <h2>🏆 KIỂM TRA – LUYỆN TẬP CUỐI BÀI (10 TN + 2 ĐÚNG/SAI + 4 TRẢ LỜI NGẮN)</h2>
+      <span class="sec-badge">Nội dung mới hoàn toàn</span>
+    </div>
+    <div class="sec-body">
+      <div class="arena-bar">
+        <div>
+          <strong>⚡ ĐẤU TRƯỜNG TỔNG HỢP BÀI 11: ĐIỆN TRỞ – ĐỊNH LUẬT OHM</strong>
+          <div style="font-size:0.85em; color:#e2e8f0;">10 câu trắc nghiệm 1 lựa chọn • 2 câu Đúng/Sai (8 ý) • 4 câu Trả lời ngắn (Tổng 22 ý chấm điểm)</div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <span>⏱️ Thời gian: <strong id="examTimer" style="color:#fde047;">00:00</strong></span>
+          <span>🎯 Đúng: <strong id="examScore" style="color:#4ade80;">0 / 22</strong></span>
+          <button class="lab-btn gold-btn" onclick="resetFinalExam()">🔄 Làm lại toàn bộ</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="examProgress"></div></div>
+      </div>
+
+      <!-- ===== PHẦN I: 10 CÂU TRẮC NGHIỆM 1 PHƯƠNG ÁN ĐÚNG ===== -->
+      <div class="part-banner">PHẦN I. Trắc nghiệm nhiều lựa chọn (10 câu — Chọn 1 phương án đúng nhất)</div>
+
+      <div id="finalMcqWrap">
+        <div class="q-card exam-mcq" data-ans="2" data-exp="Điện trở là đại lượng vật lí đặc trưng cho mức độ cản trở dòng điện nhiều hay ít của một vật dẫn.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 1. Đại lượng vật lí nào sau đây đặc trưng cho mức độ cản trở dòng điện của một vật dẫn?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. Cường độ dòng điện.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. Hiệu điện thế.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. Điện trở.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. Chiều dài dây dẫn.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-mcq" data-ans="1" data-exp="Từ công thức R = U / I, đơn vị ôm (Ω) tương đương với thương số 1 V / 1 A.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 2. Đơn vị đo điện trở trong hệ SI là ôm (Ω). Giá trị 1 Ω tương đương với biểu thức đơn vị nào sau đây?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. 1 V · 1 A.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. 1 V / 1 A.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. 1 A / 1 V.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. 1 V / 1 m.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-mcq" data-ans="0" data-exp="Áp dụng định luật Ohm: I = U / R = 9 / 15 = 0,6 A.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 3. Đặt hiệu điện thế 9 V vào hai đầu một điện trở 15 Ω thì cường độ dòng điện chạy qua điện trở đó bằng bao nhiêu?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. 0,6 A.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. 1,67 A.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. 6 A.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. 135 A.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-mcq" data-ans="3" data-exp="Áp dụng công thức R = U / I = 12 / 0,4 = 30 Ω.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 4. Khi đặt hiệu điện thế 12 V vào hai đầu một đoạn dây dẫn thì cường độ dòng điện chạy qua dây là 0,4 A. Điện trở của đoạn dây dẫn này bằng bao nhiêu?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. 4,8 Ω.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. 15 Ω.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. 24 Ω.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. 30 Ω.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-mcq" data-ans="1" data-exp="Ở cùng một giá trị hiệu điện thế U, đường đồ thị R₁ nằm phía trên dốc hơn nên cường độ dòng điện I₁ > I₂ ⇒ R₁ = U/I₁ < U/I₂ = R₂.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 5. Trên cùng hệ trục tọa độ I (trục tung) theo U (trục hoành), đường biểu diễn của dây dẫn R₁ nằm phía trên (dốc hơn) đường biểu diễn của dây dẫn R₂. Nhận xét nào sau đây là đúng?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. R₁ &gt; R₂.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. R₁ &lt; R₂.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. R₁ = R₂.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. Không thể so sánh được R₁ và R₂.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-mcq" data-ans="1" data-exp="Điện trở tỉ lệ thuận với chiều dài dây dẫn. Cắt đôi sợi dây thì chiều dài giảm 2 lần (tiết diện và vật liệu không đổi) ⇒ điện trở giảm 2 lần: 20 / 2 = 10 Ω.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 6. Một đoạn dây dẫn đồng chất, tiết diện đều có điện trở 20 Ω. Nếu cắt đoạn dây này thành hai đoạn bằng nhau rồi chỉ sử dụng một đoạn thì điện trở của đoạn đó là bao nhiêu?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. 5 Ω.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. 10 Ω.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. 20 Ω.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. 40 Ω.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-mcq" data-ans="2" data-exp="Theo R = ρ · l / S: khi l tăng 2 lần và S cũng tăng 2 lần thì tỉ số l / S không đổi ⇒ điện trở R không thay đổi.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 7. Giữ nguyên chất liệu dây dẫn, nếu tăng đồng thời chiều dài dây lên 2 lần và tăng tiết diện dây lên 2 lần thì điện trở của dây dẫn sẽ:</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. tăng lên 4 lần.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. giảm đi 4 lần.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. không thay đổi.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. tăng lên 2 lần.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-mcq" data-ans="3" data-exp="Hợp kim Nicrôm có điện trở suất rất lớn (110·10⁻⁸ Ωm, gấp khoảng 65 lần đồng) nên chỉ cần đoạn dây ngắn vẫn có điện trở đủ lớn để tỏa nhiều nhiệt khi dòng điện chạy qua.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 8. Dây đốt nóng của bàn là điện, ấm đun nước thường được làm bằng hợp kim Nicrôm thay vì làm bằng đồng chủ yếu vì lí do nào sau đây?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. Nicrôm có điện trở suất nhỏ hơn đồng nên dẫn điện tốt hơn.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. Nicrôm có nhiệt độ nóng chảy thấp hơn đồng.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. Nicrôm nhẹ hơn đồng và có màu đỏ đẹp hơn.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. Nicrôm có điện trở suất rất lớn nên tạo điện trở lớn để tỏa nhiệt mạnh.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-mcq" data-ans="2" data-exp="1 MΩ = 1 000 kΩ ⇒ 0,05 MΩ = 0,05 × 1 000 = 50 kΩ.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 9. Đổi giá trị điện trở 0,05 MΩ sang đơn vị ki-lô-ôm (kΩ) ta được kết quả nào?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. 0,5 kΩ.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. 5 kΩ.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. 50 kΩ.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. 500 kΩ.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-mcq" data-ans="1" data-exp="Đổi S = 1 mm² = 10⁻⁶ m². Áp dụng R = ρ · l / S = 1,7·10⁻⁸ × 100 / 10⁻⁶ = 1,7 Ω.">
+          <div class="q-stem"><span class="q-level vd">Vận dụng</span>Câu 10. Một cuộn dây đồng dài 100 m, có tiết diện 1 mm² (biết điện trở suất của đồng là 1,7·10<sup>−8</sup> Ωm). Điện trở của cuộn dây đồng này là:</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkExamMcq(this,0)">A. 0,17 Ω.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,1)">B. 1,7 Ω.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,2)">C. 17 Ω.</button>
+            <button class="opt-btn" onclick="checkExamMcq(this,3)">D. 170 Ω.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+
+      <!-- ===== PHẦN II: 2 CÂU TRẮC NGHIỆM ĐÚNG / SAI (MỖI CÂU 4 Ý a, b, c, d) ===== -->
+      <div class="part-banner tf">PHẦN II. Trắc nghiệm Đúng / Sai (2 câu — Chọn Đúng hoặc Sai cho từng nhận định a, b, c, d)</div>
+
+      <div class="q-card">
+        <div class="q-stem"><span class="q-level hieu">Đúng / Sai</span>Câu 1. Một nhóm học sinh tiến hành khảo sát Định luật Ohm bằng cách đặt hiệu điện thế U thay đổi từ 0 V đến 12 V vào hai đầu một điện trở cố định có giá trị R = 20 Ω. Xét tính Đúng / Sai của các nhận định sau:</div>
+
+        <div class="tf-row" data-ans="T" data-exp="Đúng! Áp dụng Định luật Ohm: I = U / R = 6 / 20 = 0,3 A.">
+          <div class="tf-text"><strong>a)</strong> Khi hiệu điện thế đặt vào hai đầu điện trở là 6 V thì cường độ dòng điện chạy qua điện trở là 0,3 A.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="checkExamTF(this,'T')">Đúng</button>
+            <button class="tf-btn" onclick="checkExamTF(this,'F')">Sai</button>
+          </div>
+          <div class="tf-exp"></div>
+        </div>
+
+        <div class="tf-row" data-ans="F" data-exp="Sai! Điện trở của một vật dẫn cố định không phụ thuộc vào hiệu điện thế U và cường độ dòng điện I nên vẫn giữ nguyên là 20 Ω.">
+          <div class="tf-text"><strong>b)</strong> Nếu tăng hiệu điện thế lên 12 V thì điện trở của vật dẫn đó cũng tăng gấp đôi thành 40 Ω.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="checkExamTF(this,'T')">Đúng</button>
+            <button class="tf-btn" onclick="checkExamTF(this,'F')">Sai</button>
+          </div>
+          <div class="tf-exp"></div>
+        </div>
+
+        <div class="tf-row" data-ans="T" data-exp="Đúng! Tại 10 V thì I₁ = 10/20 = 0,5 A; tại 5 V thì I₂ = 5/20 = 0,25 A ⇒ cường độ dòng điện giảm đi 0,5 − 0,25 = 0,25 A.">
+          <div class="tf-text"><strong>c)</strong> Khi giảm hiệu điện thế từ 10 V xuống 5 V thì cường độ dòng điện chạy qua điện trở giảm đi 0,25 A.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="checkExamTF(this,'T')">Đúng</button>
+            <button class="tf-btn" onclick="checkExamTF(this,'F')">Sai</button>
+          </div>
+          <div class="tf-exp"></div>
+        </div>
+
+        <div class="tf-row" data-ans="F" data-exp="Sai! Ở cùng hiệu điện thế U = 12 V, vì I tỉ lệ nghịch với R nên khi R giảm một nửa (20 Ω → 10 Ω) thì I tăng gấp đôi (0,6 A → 1,2 A).">
+          <div class="tf-text"><strong>d)</strong> Nếu giữ nguyên hiệu điện thế 12 V và thay điện trở 20 Ω bằng điện trở 10 Ω thì cường độ dòng điện trong mạch giảm đi một nửa.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="checkExamTF(this,'T')">Đúng</button>
+            <button class="tf-btn" onclick="checkExamTF(this,'F')">Sai</button>
+          </div>
+          <div class="tf-exp"></div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-stem"><span class="q-level vd">Đúng / Sai</span>Câu 2. Cho biết ở 20 °C, điện trở suất của đồng là 1,7·10<sup>−8</sup> Ωm và của nhôm là 2,8·10<sup>−8</sup> Ωm. Xét một đoạn dây đồng và một đoạn dây nhôm có cùng chiều dài l = 50 m và cùng tiết diện S = 2 mm². Các nhận định sau đây Đúng hay Sai?</div>
+
+        <div class="tf-row" data-ans="F" data-exp="Sai! Chất có điện trở suất càng nhỏ thì dẫn điện càng tốt; vì 1,7·10⁻⁸ < 2,8·10⁻⁸ nên đồng dẫn điện tốt hơn nhôm.">
+          <div class="tf-text"><strong>a)</strong> Nhôm dẫn điện tốt hơn đồng vì điện trở suất của nhôm lớn hơn điện trở suất của đồng.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="checkExamTF(this,'T')">Đúng</button>
+            <button class="tf-btn" onclick="checkExamTF(this,'F')">Sai</button>
+          </div>
+          <div class="tf-exp"></div>
+        </div>
+
+        <div class="tf-row" data-ans="T" data-exp="Đúng! Với cùng chiều dài l và cùng tiết diện S, điện trở tỉ lệ thuận với điện trở suất ρ ⇒ R_nhôm > R_đồng.">
+          <div class="tf-text"><strong>b)</strong> Điện trở của đoạn dây nhôm lớn hơn điện trở của đoạn dây đồng.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="checkExamTF(this,'T')">Đúng</button>
+            <button class="tf-btn" onclick="checkExamTF(this,'F')">Sai</button>
+          </div>
+          <div class="tf-exp"></div>
+        </div>
+
+        <div class="tf-row" data-ans="T" data-exp="Đúng! Đổi S = 2 mm² = 2·10⁻⁶ m². Ta có R_nhôm = 2,8·10⁻⁸ × 50 / (2·10⁻⁶) = 0,7 Ω.">
+          <div class="tf-text"><strong>c)</strong> Điện trở của đoạn dây nhôm nêu trên có giá trị đúng bằng 0,7 Ω.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="checkExamTF(this,'T')">Đúng</button>
+            <button class="tf-btn" onclick="checkExamTF(this,'F')">Sai</button>
+          </div>
+          <div class="tf-exp"></div>
+        </div>
+
+        <div class="tf-row" data-ans="F" data-exp="Sai! Vì ρ_nhôm > ρ_đồng nên muốn dây nhôm dài 50 m có cùng điện trở với dây đồng thì phải chọn tiết diện dây nhôm LỚN HƠN 2 mm² (cụ thể ≈ 3,29 mm²).">
+          <div class="tf-text"><strong>d)</strong> Muốn chế tạo một dây nhôm dài 50 m có cùng điện trở với đoạn dây đồng trên thì phải chọn dây nhôm có tiết diện nhỏ hơn 2 mm².</div>
+          <div class="tf-btns">
+            <button class="tf-btn" onclick="checkExamTF(this,'T')">Đúng</button>
+            <button class="tf-btn" onclick="checkExamTF(this,'F')">Sai</button>
+          </div>
+          <div class="tf-exp"></div>
+        </div>
+      </div>
+
+      <!-- ===== PHẦN III: 4 CÂU TRẢ LỜI NGẮN ===== -->
+      <div class="part-banner sa">PHẦN III. Câu hỏi Trả lời ngắn (4 câu — Nhập giá trị số kết quả và bấm Kiểm tra)</div>
+
+      <div id="finalSaWrap">
+        <div class="q-card exam-sa" data-ans="0.75" data-exp="Áp dụng Định luật Ohm: I = U / R = 18 / 24 = 0,75 A.">
+          <div class="q-stem"><span class="q-level hieu">Trả lời ngắn</span>Câu 1. Đặt hiệu điện thế U = 18 V vào hai đầu một điện trở R = 24 Ω. Cường độ dòng điện chạy qua điện trở bằng bao nhiêu ampe (A)?</div>
+          <div class="sa-row">
+            <input type="text" class="sa-input" placeholder="VD: 0,75" onkeydown="if(event.key==='Enter') checkExamSA(this.nextElementSibling)">
+            <button class="btn-reveal" onclick="checkExamSA(this)">Kiểm tra</button>
+            <span style="color:#64748b; font-size:0.88em;">(Đơn vị: A)</span>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-sa" data-ans="22.5" data-exp="Điện trở của dây dẫn: R = U₁ / I₁ = 15 / 1,2 = 12,5 Ω. Khi cường độ tăng thêm 0,6 A thì I₂ = 1,2 + 0,6 = 1,8 A ⇒ U₂ = I₂ · R = 1,8 × 12,5 = 22,5 V.">
+          <div class="q-stem"><span class="q-level vd">Trả lời ngắn</span>Câu 2. Dòng điện chạy qua một dây dẫn có cường độ I = 1,2 A khi đặt vào hai đầu dây hiệu điện thế U = 15 V. Muốn cường độ dòng điện chạy qua dây dẫn tăng thêm 0,6 A nữa thì cần đặt vào hai đầu dây hiệu điện thế bằng bao nhiêu vôn (V)?</div>
+          <div class="sa-row">
+            <input type="text" class="sa-input" placeholder="Nhập số..." onkeydown="if(event.key==='Enter') checkExamSA(this.nextElementSibling)">
+            <button class="btn-reveal" onclick="checkExamSA(this)">Kiểm tra</button>
+            <span style="color:#64748b; font-size:0.88em;">(Đơn vị: V)</span>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-sa" data-ans="22" data-exp="Đổi S = 0,2 mm² = 0,2·10⁻⁶ m². Điện trở của dây Nicrôm: R = ρ · l / S = (1,1·10⁻⁶ × 4) / (0,2·10⁻⁶) = 4,4 / 0,2 = 22 Ω.">
+          <div class="q-stem"><span class="q-level vd">Trả lời ngắn</span>Câu 3. Một dây hợp kim Nicrôm làm dây nung bếp điện có điện trở suất ρ = 1,1·10<sup>−6</sup> Ωm, tiết diện S = 0,2 mm² và chiều dài l = 4 m. Tính điện trở của đoạn dây này theo đơn vị ôm (Ω).</div>
+          <div class="sa-row">
+            <input type="text" class="sa-input" placeholder="Nhập số..." onkeydown="if(event.key==='Enter') checkExamSA(this.nextElementSibling)">
+            <button class="btn-reveal" onclick="checkExamSA(this)">Kiểm tra</button>
+            <span style="color:#64748b; font-size:0.88em;">(Đơn vị: Ω)</span>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card exam-sa" data-ans="60" data-exp="Đổi S = 1,4 mm² = 1,4·10⁻⁶ m². Từ R = ρ · l / S ⇒ l = (R · S) / ρ = (1,2 × 1,4·10⁻⁶) / (2,8·10⁻⁸) = 1,68·10⁻⁶ / (2,8·10⁻⁸) = 60 m.">
+          <div class="q-stem"><span class="q-level vd">Trả lời ngắn</span>Câu 4. Một đoạn dây dẫn bằng nhôm (điện trở suất ρ = 2,8·10<sup>−8</sup> Ωm) có tiết diện S = 1,4 mm² và điện trở đo được là R = 1,2 Ω. Chiều dài của đoạn dây nhôm này bằng bao nhiêu mét (m)?</div>
+          <div class="sa-row">
+            <input type="text" class="sa-input" placeholder="Nhập số..." onkeydown="if(event.key==='Enter') checkExamSA(this.nextElementSibling)">
+            <button class="btn-reveal" onclick="checkExamSA(this)">Kiểm tra</button>
+            <span style="color:#64748b; font-size:0.88em;">(Đơn vị: m)</span>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THANH CHUYỂN SLIDE (CHỈ HIỆN KHI BẬT CHẾ ĐỘ TỪNG MỤC) -->
+  <div class="slide-nav-footer">
+    <button class="btn-reveal" onclick="stepSlide(-1)">⬅️ Mục trước</button>
+    <strong id="slideIndicator" style="color:#0f4c81;">Mục 1 / 7: Khởi động</strong>
+    <button class="btn-reveal" onclick="stepSlide(1)">Mục tiếp theo ➡️</button>
+  </div>
+
+  <footer class="site-footer">
+    Bài giảng điện tử tương tác KHTN 9 (Kết nối tri thức với cuộc sống) • Bài 11: Điện trở. Định luật Ohm • Tổ KHTN – Công nghệ, Trường THCS Ninh Hòa
+  </footer>
+</main>
+
+<!-- ===== MODAL KHO TƯ LIỆU & VIDEO BÀI GIẢNG ===== -->
+<div class="modal-backdrop" id="resourceModal" onclick="if(event.target===this) closeResourceModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h3 style="margin:0; color:#0f4c81;">🎬 Kho Tư Liệu &amp; Video Bài Giảng — Bài 11</h3>
+        <div style="font-size:0.84em; color:#64748b;">Tự động lưu trên trình duyệt • Có nút đóng gói thành file HTML mới mang đi mọi máy tính</div>
+      </div>
+      <button class="modal-close" onclick="closeResourceModal()">✕</button>
+    </div>
+
+    <div class="yt-player-wrap" id="ytPlayerWrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+        <strong id="ytPlayerTitle">Đang phát video...</strong>
+        <div style="display:flex; gap:8px;">
+          <a id="ytExternalLink" href="#" target="_blank" rel="noopener" class="nav-btn" style="padding:4px 10px;">↗️ Mở trực tiếp trên YouTube</a>
+          <button class="lab-btn" onclick="closeYtPlayer()">Đóng trình phát</button>
+        </div>
+      </div>
+      <iframe id="ytIframe" class="yt-frame" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+
+    <div class="sub-title" style="margin-top:4px;">1. Thêm Video YouTube mới vào bài giảng (<span id="vidCount">0</span> video)</div>
+    <div class="res-form">
+      <input type="text" id="vidTitle" placeholder="Tên gợi nhớ (VD: Thí nghiệm Định luật Ohm)">
+      <input type="text" id="vidUrl" placeholder="Dán đường link YouTube (https://youtu.be/...)">
+      <button class="btn-reveal" style="background:#dc2626;" onclick="addVideoItem()">+ Lưu video</button>
+    </div>
+    <div class="res-list" id="videoList"></div>
+
+    <div class="sub-title">2. Thêm Link Trang Web bất kỳ (PhET, Azota, Google Forms...) (<span id="webCount">0</span> trang web)</div>
+    <div class="res-form">
+      <input type="text" id="webTitle" placeholder="Tên gợi nhớ (VD: PhET Định luật Ohm)">
+      <input type="text" id="webUrl" placeholder="Dán địa chỉ URL trang web (https://...)">
+      <button class="btn-reveal" style="background:#0284c7;" onclick="addWebItem()">+ Lưu web</button>
+    </div>
+    <div class="res-list" id="webList"></div>
+
+    <div style="margin-top:16px; padding-top:14px; border-top:2px dashed #cbd5e1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="font-size:0.86em; color:#475569;">
+        💡 Sau khi thêm link video/web riêng của thầy, bấm nút bên phải để tải về file <code>.html</code> đã <strong>nhúng cứng 100% link</strong> mang sang máy khác dạy không bị mất!
+      </div>
+      <button class="btn-reveal" style="background:linear-gradient(90deg,#0d9488,#0284c7); padding:9px 16px;" onclick="exportPackagedHtml()">
+        💾 Lưu thành file HTML mới (Mang đi mọi máy)
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   1. DỮ LIỆU TƯ LIỆU MẶC ĐỊNH (NHÚNG CỨNG TRONG FILE HTML)
+   ========================================================================= */
+const DEFAULT_RESOURCES = /*__EMBEDDED_RESOURCES_START__*/{
+  "videos": [
+    { "title": "Thí nghiệm khảo sát Định luật Ohm (KHTN 9 KNTT)", "url": "https://www.youtube.com/results?search_query=th%C3%AD+nghi%E1%BB%87m+%C4%91%E1%BB%8Bnh+lu%E1%BA%ADt+ohm+%C4%91i%E1%BB%87n+tr%E1%BB%9F+khtn+9" },
+    { "title": "Giải thích hiện tượng chập điện và vai trò aptomat", "url": "https://www.youtube.com/results?search_query=hi%E1%BB%87n+t%C6%B0%E1%BB%A3ng+ch%E1%BA%ADp+%C4%91i%E1%BB%87n+%C4%91o%E1%BA%A3n+m%E1%BA%A1ch+v%E1%BA%ADt+l%C3%AD+9" },
+    { "title": "Kênh bài giảng KHTN – Công nghệ (@khtncn)", "url": "https://www.youtube.com/@khtncn" }
+  ],
+  "webs": [
+    { "title": "PhET Interactive Simulations – Định luật Ohm (Ohm's Law)", "url": "https://phet.colorado.edu/vi/simulations/ohms-law" },
+    { "title": "PhET Interactive Simulations – Điện trở của một sợi dây", "url": "https://phet.colorado.edu/vi/simulations/resistance-in-a-wire" },
+    { "title": "PhET Interactive Simulations – Bộ lắp ráp mạch điện DC", "url": "https://phet.colorado.edu/vi/simulations/circuit-construction-kit-dc-virtual-lab" },
+    { "title": "Azota – Hệ thống luyện tập & kiểm tra trực tuyến", "url": "https://azota.vn" }
   ]
-};
-  </script>
+}/*__EMBEDDED_RESOURCES_END__*/;
 
-  <script src="engine.js"></script>
+const STORAGE_KEY = 'bai11_khtn9_resources_v1';
+let resources = loadResources();
+function loadResources() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const p = JSON.parse(saved);
+      if (p && Array.isArray(p.videos) && Array.isArray(p.webs)) return p;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_RESOURCES));
+}
+function saveResources() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(resources)); } catch (e) {}
+  renderResources();
+}
+
+/* =========================================================================
+   2. ĐIỀU HƯỚNG TRÌNH CHIẾU, CỠ CHỮ, ĐÁP ÁN & ÂM THANH
+   ========================================================================= */
+let currentSlide = 0;
+let isSlideMode = false;
+let fontScale = 1;
+let allAnsOpen = false;
+const slideNames = ['Khởi động', 'I. Điện trở', 'II. Quan hệ I – U', 'III. Định luật Ohm', 'IV. Công thức R = ρ·l/S', 'Vận dụng (Em có thể)', 'Kiểm tra – Luyện tập cuối bài'];
+
+function goSection(idx) {
+  currentSlide = idx;
+  document.querySelectorAll('.topbar .nav-btn[onclick^="goSection"]').forEach((b, i) => b.classList.toggle('active', i === idx));
+  if (isSlideMode) {
+    document.querySelectorAll('.lesson-section').forEach((s, i) => s.classList.toggle('slide-active', i === idx));
+    document.getElementById('slideIndicator').textContent = `Mục ${idx + 1} / 7: ${slideNames[idx]}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    const el = document.getElementById('sec-' + idx);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 82, behavior: 'smooth' });
+  }
+}
+function toggleSlideMode() {
+  isSlideMode = !isSlideMode;
+  document.body.classList.toggle('slide-mode', isSlideMode);
+  document.getElementById('btnModeToggle').textContent = isSlideMode ? '📜 Xem toàn bài' : '🎞️ Chế độ Từng mục';
+  if (isSlideMode) goSection(currentSlide);
+}
+function stepSlide(delta) { goSection(Math.max(0, Math.min(6, currentSlide + delta))); }
+function changeFont(delta) {
+  fontScale = Math.max(0.85, Math.min(1.45, +(fontScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+}
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+function toggleAnswer(btn) {
+  const box = btn.closest('.sgk-qa').querySelector('.sgk-answer');
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? 'Ẩn đáp án' : 'Xem đáp án';
+}
+function toggleAllAnswers() {
+  allAnsOpen = !allAnsOpen;
+  document.querySelectorAll('.sgk-qa').forEach(qa => {
+    const ans = qa.querySelector('.sgk-answer');
+    const btn = qa.querySelector('.btn-reveal');
+    if (ans) ans.classList.toggle('open', allAnsOpen);
+    if (btn) btn.textContent = allAnsOpen ? 'Ẩn đáp án' : 'Xem đáp án';
+  });
+  document.getElementById('btnAllAns').textContent = allAnsOpen ? '🙈 Ẩn hết đáp án' : '👁️ Mở hết đáp án';
+}
+
+let audioCtx = null;
+function playTone(ok) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (ok) {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.09);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.29);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(175, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.29);
+    }
+  } catch (e) {}
+}
+
+/* =========================================================================
+   3. CANVAS HELPERS (ĐỒ HỌA MẠCH ĐIỆN NỀN TỐI PHÁT SÁNG)
+   ========================================================================= */
+function drawDarkGrid(ctx, w, h) {
+  ctx.fillStyle = '#060b16';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.07)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= w; x += 30) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 0; y <= h; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+}
+
+function drawCircuitLoop(ctx, x1, y1, x2, y2, wireColor = '#38bdf8', width = 3.5) {
+  ctx.save();
+  ctx.strokeStyle = wireColor;
+  ctx.lineWidth = width;
+  ctx.lineJoin = 'round';
+  ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+  ctx.restore();
+}
+
+function drawCurrentDots(ctx, pts, phase, speed, color = '#fde047', count = 24) {
+  if (speed <= 0.001) return;
+  let total = 0;
+  const segs = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    segs.push({ a, b, len, start: total });
+    total += len;
+  }
+  ctx.save();
+  ctx.fillStyle = color;
+  for (let k = 0; k < count; k++) {
+    let d = ((k / count) * total + phase * speed) % total;
+    if (d < 0) d += total;
+    for (const s of segs) {
+      if (d >= s.start && d <= s.start + s.len) {
+        const f = (d - s.start) / s.len;
+        const px = s.a[0] + (s.b[0] - s.a[0]) * f;
+        const py = s.a[1] + (s.b[1] - s.a[1]) * f;
+        ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
+        break;
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function drawBattery(ctx, x, y, uVal) {
+  ctx.save();
+  ctx.fillStyle = '#060b16'; ctx.fillRect(x - 24, y - 22, 48, 44);
+  // Cực dương (+) dài bên trái, cực âm (-) ngắn bên phải
+  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(x - 10, y - 22); ctx.lineTo(x - 10, y + 22); ctx.stroke();
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5.5;
+  ctx.beginPath(); ctx.moveTo(x + 10, y - 12); ctx.lineTo(x + 10, y + 12); ctx.stroke();
+  ctx.fillStyle = '#ef4444'; ctx.font = '800 15px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('+', x - 20, y - 10);
+  ctx.fillStyle = '#94a3b8'; ctx.fillText('−', x + 22, y - 10);
+  ctx.fillStyle = '#fde047'; ctx.font = '700 13px Segoe UI';
+  ctx.fillText(`U = ${uVal} V`, x, y - 30);
+  ctx.restore();
+}
+
+function drawSwitch(ctx, x, y, closed) {
+  ctx.save();
+  ctx.fillStyle = '#060b16'; ctx.fillRect(x - 24, y - 22, 48, 30);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.beginPath(); ctx.arc(x - 18, y, 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + 18, y, 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = closed ? '#4ade80' : '#f87171'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(x - 18, y);
+  if (closed) ctx.lineTo(x + 18, y);
+  else ctx.lineTo(x + 14, y - 20);
+  ctx.stroke();
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('K', x, y + 22);
+  ctx.restore();
+}
+
+function drawResistor(ctx, x, y, label, valText, color = '#0ea5e9') {
+  ctx.save();
+  ctx.fillStyle = '#1e293b'; ctx.strokeStyle = color; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect(x - 42, y - 18, 84, 36, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f8fafc'; ctx.font = '800 14px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(label, x, y + 5);
+  if (valText) {
+    ctx.fillStyle = '#fde047'; ctx.font = '700 13px Segoe UI';
+    ctx.fillText(valText, x, y + 36);
+  }
+  ctx.restore();
+}
+
+function drawMeter(ctx, x, y, sym, reading, accent = '#4ade80') {
+  ctx.save();
+  ctx.fillStyle = '#0f172a'; ctx.strokeStyle = accent; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(x, y, 25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = accent; ctx.font = '800 18px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(sym, x, y + 6);
+  if (reading !== null) {
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(x - 46, y + 30, 92, 24, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = accent; ctx.font = '700 13px Consolas';
+    ctx.fillText(reading, x, y + 46);
+  }
+  ctx.restore();
+}
+
+function drawBulb(ctx, x, y, brightness) {
+  ctx.save();
+  if (brightness > 0.02) {
+    const rGlow = 26 + brightness * 56;
+    const g = ctx.createRadialGradient(x, y, 4, x, y, rGlow);
+    g.addColorStop(0, `rgba(254, 240, 138, ${Math.min(0.95, 0.25 + brightness * 0.75)})`);
+    g.addColorStop(0.5, `rgba(250, 204, 21, ${brightness * 0.45})`);
+    g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, rGlow, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = brightness > 0.05 ? `rgba(254, 249, 195, ${0.25 + brightness * 0.7})` : '#1e293b';
+  ctx.strokeStyle = brightness > 0.05 ? '#fde047' : '#94a3b8';
+  ctx.lineWidth = 2.8;
+  ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  // Dây tóc hình chữ X
+  ctx.strokeStyle = brightness > 0.05 ? '#b45309' : '#64748b'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(x - 11, y - 11); ctx.lineTo(x + 11, y + 11);
+  ctx.moveTo(x + 11, y - 11); ctx.lineTo(x - 11, y + 11); ctx.stroke();
+  ctx.restore();
+}
+
+/* =========================================================================
+   4. THÍ NGHIỆM ẢO 0: KHỞI ĐỘNG
+   ========================================================================= */
+let l0U = 6, l0R = 6, l0Closed = true;
+function toggleL0Key() {
+  l0Closed = !l0Closed;
+  const b = document.getElementById('btnL0K');
+  b.classList.toggle('active', l0Closed);
+  b.textContent = l0Closed ? '🔘 Công tắc K: ĐÓNG' : '🔘 Công tắc K: MỞ';
+}
+function setL0U(u, btn) {
+  l0U = u;
+  btn.parentElement.querySelectorAll('.lab-btn[onclick^="setL0U"]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setL0R(r, btn) {
+  l0R = r;
+  btn.parentElement.querySelectorAll('.lab-btn[onclick^="setL0R"]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function renderLab0(t) {
+  const c = document.getElementById('canvasLab0'); if (!c) return;
+  const ctx = c.getContext('2d');
+  drawDarkGrid(ctx, c.width, c.height);
+  const I = l0Closed ? l0U / l0R : 0;
+  drawCircuitLoop(ctx, 180, 75, 720, 220, l0Closed ? '#38bdf8' : '#475569', 3.5);
+  drawCurrentDots(ctx, [[180,75],[720,75],[720,220],[180,220]], t * 0.08, I * 0.9, '#fde047', 24);
+  drawBattery(ctx, 350, 75, l0U);
+  drawSwitch(ctx, 560, 75, l0Closed);
+  drawResistor(ctx, 340, 220, 'R', `${l0R} Ω`, '#38bdf8');
+  drawMeter(ctx, 570, 220, 'A', `${I.toFixed(2)} A`, '#4ade80');
+  document.getElementById('capLab0').textContent = l0Closed
+    ? `Nguồn U = ${l0U} V, điện trở R = ${l0R} Ω ⇒ Số chỉ ampe kế I = ${I.toFixed(2)} A. Khi đổi U hoặc đổi R thì số chỉ ampe kế đều thay đổi!`
+    : 'Công tắc K đang MỞ: Mạch hở nên không có dòng điện chạy qua (ampe kế chỉ 0,00 A).';
+}
+
+/* =========================================================================
+   5. THÍ NGHIỆM ẢO 1: HÌNH 11.1 & BẢNG 11.1
+   ========================================================================= */
+let l1Choice = 1, l1Closed = true;
+const l1Map = {
+  1: { name: 'R₁', r: 4, bright: 1.0, desc: 'Sáng mạnh', resDesc: 'Cản trở dòng điện ít nhất' },
+  2: { name: 'R₂', r: 12, bright: 0.48, desc: 'Sáng bình thường', resDesc: 'Cản trở dòng điện trung bình' },
+  3: { name: 'R₃', r: 30, bright: 0.14, desc: 'Sáng yếu', resDesc: 'Cản trở dòng điện mạnh nhất' }
+};
+function toggleL1Key() {
+  l1Closed = !l1Closed;
+  const b = document.getElementById('btnL1K');
+  b.classList.toggle('active', l1Closed);
+  b.textContent = l1Closed ? '🔘 Công tắc K: ĐÓNG' : '🔘 Công tắc K: MỞ';
+}
+function selectL1Res(id, btn) {
+  l1Choice = id;
+  ['btnL1R1','btnL1R2','btnL1R3'].forEach(x => document.getElementById(x).classList.remove('active'));
+  btn.classList.add('active');
+}
+function recordTable111() {
+  const m = l1Map[l1Choice];
+  document.getElementById('t111_' + l1Choice).innerHTML = `<strong>${m.desc}</strong>`;
+  document.getElementById('t111_c' + l1Choice).textContent = m.resDesc;
+  playTone(true);
+}
+function renderLab1(t) {
+  const c = document.getElementById('canvasLab1'); if (!c) return;
+  const ctx = c.getContext('2d');
+  drawDarkGrid(ctx, c.width, c.height);
+  const m = l1Map[l1Choice];
+  const speed = l1Closed ? 12 / (m.r + 4) : 0;
+  drawCircuitLoop(ctx, 170, 75, 730, 225, l1Closed ? '#38bdf8' : '#475569', 3.5);
+  drawCurrentDots(ctx, [[170,75],[730,75],[730,225],[170,225]], t * 0.08, speed * 0.75, '#fde047', 24);
+  drawBattery(ctx, 350, 75, 12);
+  drawSwitch(ctx, 560, 75, l1Closed);
+  drawResistor(ctx, 335, 225, m.name, l1Choice === 1 ? 'Cản trở ít' : (l1Choice === 2 ? 'Cản trở vừa' : 'Cản trở mạnh'), l1Choice === 1 ? '#4ade80' : (l1Choice === 2 ? '#fbbf24' : '#f87171'));
+  drawBulb(ctx, 575, 225, l1Closed ? m.bright : 0);
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(l1Closed ? `Đèn: ${m.desc}` : 'Đèn tắt (K mở)', 575, 266);
+  document.getElementById('capLab1').textContent = l1Closed
+    ? `Đang lắp điện trở ${m.name} vào nguồn 12 V ⇒ Bóng đèn ${m.desc.toUpperCase()} (${m.resDesc}).`
+    : 'Công tắc K đang mở: Đèn tắt.';
+}
+
+/* =========================================================================
+   6. THÍ NGHIỆM ẢO 2: KHẢO SÁT I THEO U + ĐỒ THỊ THỜI GIAN THỰC
+   ========================================================================= */
+let l2R = 6;
+let l2Points = [ { u: 0, i: 0 }, { u: 3, i: 0.5 } ];
+function setL2Res(r, btn) {
+  l2R = r;
+  ['btnL2R6','btnL2R12'].forEach(id => document.getElementById(id).classList.remove('active'));
+  btn.classList.add('active');
+  l2Points = [{ u: 0, i: 0 }];
+  renderLab2();
+}
+function setL2U(u) {
+  document.getElementById('sliderL2U').value = u;
+  renderLab2();
+}
+function recordTable112() {
+  const u = parseFloat(document.getElementById('sliderL2U').value);
+  const i = u / l2R;
+  if (!l2Points.some(p => Math.abs(p.u - u) < 0.05)) l2Points.push({ u, i });
+  l2Points.sort((a, b) => a.u - b.u);
+  if (l2R === 6 && [0,3,6,9,12].includes(u)) {
+    document.getElementById('t112_i' + u).innerHTML = `<strong>${i.toFixed(2).replace('.', ',')}</strong>`;
+    document.getElementById('t112_r' + u).textContent = u === 0 ? '—' : (u / i).toFixed(1).replace('.', ',');
+  }
+  playTone(true);
+  renderLab2();
+}
+function fillAllTable112() {
+  l2Points = [0, 3, 6, 9, 12].map(u => ({ u, i: u / l2R }));
+  if (l2R === 6) {
+    [0, 3, 6, 9, 12].forEach(u => {
+      const i = u / 6;
+      document.getElementById('t112_i' + u).innerHTML = `<strong>${i.toFixed(2).replace('.', ',')}</strong>`;
+      document.getElementById('t112_r' + u).textContent = u === 0 ? '—' : '6,0';
+    });
+  }
+  playTone(true);
+  renderLab2();
+}
+function clearTable112() {
+  l2Points = [{ u: 0, i: 0 }];
+  [6, 9, 12].forEach(u => {
+    document.getElementById('t112_i' + u).innerHTML = '<em>?</em>';
+    document.getElementById('t112_r' + u).innerHTML = '<em>?</em>';
+  });
+  renderLab2();
+}
+
+function renderLab2(t = 0) {
+  const c = document.getElementById('canvasLab2'); if (!c) return;
+  const ctx = c.getContext('2d');
+  drawDarkGrid(ctx, c.width, c.height);
+
+  const u = parseFloat(document.getElementById('sliderL2U').value);
+  const i = u / l2R;
+  document.getElementById('valL2U').textContent = `${u.toFixed(1).replace('.', ',')} V`;
+  document.getElementById('valL2I').textContent = `I = ${i.toFixed(2).replace('.', ',')} A | U/I = ${u > 0 ? l2R.toFixed(1).replace('.', ',') + ' Ω' : '—'}`;
+  document.getElementById('capLab2').textContent = `R = ${l2R} Ω, U = ${u.toFixed(1).replace('.', ',')} V ⇒ Ampe kế chỉ I = ${i.toFixed(2).replace('.', ',')} A. Đồ thị I theo U là đường thẳng đi qua gốc tọa độ O(0; 0)!`;
+
+  // Vách chia: Trái 0..450 (Sơ đồ mạch Hình 11.2) | Phải 460..890 (Đồ thị I - U)
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(455, 10); ctx.lineTo(455, 350); ctx.stroke();
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('MẠCH THÍ NGHIỆM (HÌNH 11.2)', 225, 26);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillText(`ĐỒ THỊ I THEO U (R = ${l2R} Ω)`, 675, 26);
+
+  // Mạch bên trái
+  drawCircuitLoop(ctx, 60, 75, 400, 235, '#38bdf8', 3);
+  drawCurrentDots(ctx, [[60,75],[400,75],[400,235],[60,235]], t * 0.08, i * 0.85, '#fde047', 18);
+  drawBattery(ctx, 185, 75, u.toFixed(1));
+  drawSwitch(ctx, 320, 75, true);
+  drawResistor(ctx, 175, 235, 'R', `${l2R} Ω`, '#38bdf8');
+  drawMeter(ctx, 330, 235, 'A', `${i.toFixed(2)} A`, '#4ade80');
+
+  // Vôn kế mắc song song hai đầu điện trở R
+  ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(118, 235); ctx.lineTo(118, 305); ctx.lineTo(232, 305); ctx.lineTo(232, 235); ctx.stroke();
+  drawMeter(ctx, 175, 305, 'V', null, '#fbbf24');
+  ctx.fillStyle = '#fbbf24'; ctx.font = '700 12.5px Consolas';
+  ctx.fillText(`${u.toFixed(1)} V`, 175, 344);
+
+  // ===== ĐỒ THỊ I THEO U (BÊN PHẢI) =====
+  const gx = 525, gy = 305, gw = 330, gh = 245;
+  // Lưới đồ thị
+  ctx.strokeStyle = 'rgba(148,163,184,0.18)'; ctx.lineWidth = 1;
+  for (let uv = 0; uv <= 12; uv += 3) {
+    const xx = gx + (uv / 12) * gw;
+    ctx.beginPath(); ctx.moveTo(xx, gy); ctx.lineTo(xx, gy - gh); ctx.stroke();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '600 12px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText(uv, xx, gy + 18);
+  }
+  for (let iv = 0; iv <= 2.01; iv += 0.5) {
+    const yy = gy - (iv / 2.0) * gh;
+    ctx.beginPath(); ctx.moveTo(gx, yy); ctx.lineTo(gx + gw, yy); ctx.stroke();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '600 12px Consolas'; ctx.textAlign = 'right';
+    ctx.fillText(iv.toFixed(1), gx - 8, yy + 4);
+  }
+  // Trục tọa độ U, I
+  ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(gx, gy + 6); ctx.lineTo(gx, gy - gh - 12); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(gx - 6, gy); ctx.lineTo(gx + gw + 14, gy); ctx.stroke();
+  ctx.fillStyle = '#4ade80'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('I (A)', gx + 8, gy - gh - 6);
+  ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'center';
+  ctx.fillText('U (V)', gx + gw + 10, gy + 34);
+
+  // Vẽ đường thẳng nối các điểm đã đo
+  if (l2Points.length >= 2) {
+    const last = l2Points[l2Points.length - 1];
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(gx, gy);
+    ctx.lineTo(gx + (last.u / 12) * gw, gy - (last.i / 2.0) * gh);
+    ctx.stroke();
+  }
+  // Các điểm đã chấm
+  l2Points.forEach(p => {
+    const px = gx + (p.u / 12) * gw;
+    const py = gy - (p.i / 2.0) * gh;
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.stroke();
+  });
+  // Điểm hiện tại đang kéo (vòng nhấp nháy xanh lá)
+  const curX = gx + (u / 12) * gw;
+  const curY = gy - (i / 2.0) * gh;
+  ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.moveTo(curX, gy); ctx.lineTo(curX, curY); ctx.lineTo(gx, curY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
+}
+
+/* =========================================================================
+   7. THÍ NGHIỆM ẢO 3: MÔ PHỎNG ĐỊNH LUẬT OHM (PHET STYLE)
+   ========================================================================= */
+function presetOhm(u, r) {
+  document.getElementById('sliderL3U').value = u;
+  document.getElementById('sliderL3R').value = r;
+  renderLab3();
+}
+function renderLab3(t = 0) {
+  const c = document.getElementById('canvasLab3'); if (!c) return;
+  const ctx = c.getContext('2d');
+  drawDarkGrid(ctx, c.width, c.height);
+
+  const u = parseFloat(document.getElementById('sliderL3U').value);
+  const r = parseFloat(document.getElementById('sliderL3R').value);
+  const i = u / r;
+
+  document.getElementById('valL3U').textContent = `${u.toFixed(1).replace('.', ',')} V`;
+  document.getElementById('valL3R').textContent = `${r.toFixed(1).replace('.', ',')} Ω`;
+  document.getElementById('roL3U').textContent = `${u.toFixed(1).replace('.', ',')} V`;
+  document.getElementById('roL3R').textContent = `${r.toFixed(1).replace('.', ',')} Ω`;
+  document.getElementById('roL3I').textContent = `${i.toFixed(2).replace('.', ',')} A`;
+
+  // Phần trái: Công thức trực quan co giãn cỡ chữ theo độ lớn U, I, R
+  const uSize = Math.min(82, 26 + u * 2.1);
+  const rSize = Math.min(82, 24 + r * 1.35);
+  const iSize = Math.min(82, Math.max(24, 24 + i * 24));
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#4ade80'; ctx.font = `900 ${iSize}px Segoe UI`;
+  ctx.fillText('I', 110, 155);
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '800 42px Segoe UI';
+  ctx.fillText('=', 175, 155);
+  // Phân số U / R
+  ctx.fillStyle = '#fbbf24'; ctx.font = `900 ${uSize}px Segoe UI`;
+  ctx.fillText('U', 270, 102);
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(215, 155); ctx.lineTo(325, 155); ctx.stroke();
+  ctx.fillStyle = '#38bdf8'; ctx.font = `900 ${rSize}px Segoe UI`;
+  ctx.fillText('R', 270, 212);
+
+  // Phần phải: Mạch điện phản hồi trực tiếp theo U, R, I
+  drawCircuitLoop(ctx, 410, 70, 840, 225, '#38bdf8', 3.5);
+  drawCurrentDots(ctx, [[410,70],[840,70],[840,225],[410,225]], t * 0.09, Math.min(4.5, i * 0.9), '#fde047', 22);
+  drawBattery(ctx, 560, 70, u.toFixed(1));
+  drawBulb(ctx, 730, 70, Math.min(1, i / 1.5));
+  drawResistor(ctx, 545, 225, 'R', `${r.toFixed(1)} Ω`, '#38bdf8');
+  drawMeter(ctx, 725, 225, 'A', `${i.toFixed(2)} A`, '#4ade80');
+}
+
+/* =========================================================================
+   8. THÍ NGHIỆM ẢO 4: MÔ PHỎNG CÔNG THỨC R = ρ · l / S
+   ========================================================================= */
+const WIRE_MATS = {
+  ag: { name: 'Bạc', rho: 1.6e-8, txt: '1,6 × 10⁻⁸ Ωm', col: '#e2e8f0', dots: 8 },
+  cu: { name: 'Đồng', rho: 1.7e-8, txt: '1,7 × 10⁻⁸ Ωm', col: '#ea580c', dots: 11 },
+  al: { name: 'Nhôm', rho: 2.8e-8, txt: '2,8 × 10⁻⁸ Ωm', col: '#94a3b8', dots: 18 },
+  w:  { name: 'Vonfram', rho: 5.5e-8, txt: '5,5 × 10⁻⁸ Ωm', col: '#64748b', dots: 30 },
+  fe: { name: 'Sắt', rho: 12e-8, txt: '12 × 10⁻⁸ Ωm', col: '#475569', dots: 50 },
+  ni: { name: 'Nicrôm', rho: 110e-8, txt: '110 × 10⁻⁸ Ωm', col: '#a855f7', dots: 120 }
+};
+let curMat = 'cu';
+function setWireMat(code, btn) {
+  curMat = code;
+  btn.parentElement.querySelectorAll('.lab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLab4();
+}
+function presetWireSGK() {
+  curMat = 'cu';
+  document.querySelectorAll('#sec-4 .lab-controls .lab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btnMatCu').classList.add('active');
+  document.getElementById('sliderL4L').value = 150;
+  document.getElementById('sliderL4S').value = 2.0;
+  renderLab4();
+}
+function renderLab4() {
+  const c = document.getElementById('canvasLab4'); if (!c) return;
+  const ctx = c.getContext('2d');
+  drawDarkGrid(ctx, c.width, c.height);
+
+  const m = WIRE_MATS[curMat];
+  const l = parseFloat(document.getElementById('sliderL4L').value);
+  const sMm = parseFloat(document.getElementById('sliderL4S').value);
+  const sM2 = sMm * 1e-6;
+  const R = m.rho * l / sM2;
+
+  document.getElementById('valL4L').textContent = `${l} m`;
+  document.getElementById('valL4S').textContent = `${sMm.toFixed(1).replace('.', ',')} mm² (${sMm.toFixed(1).replace('.', ',')}·10⁻⁶ m²)`;
+  document.getElementById('roL4Rho').textContent = m.txt;
+  document.getElementById('roL4L').textContent = `${l} m`;
+  document.getElementById('roL4S').textContent = `${sMm.toFixed(1).replace('.', ',')} × 10⁻⁶ m²`;
+  document.getElementById('roL4R').textContent = `${R.toFixed(3).replace('.', ',')} Ω`;
+  document.getElementById('capLab4').textContent = `Dây ${m.name} (ρ = ${m.txt}), dài l = ${l} m, tiết diện S = ${sMm.toFixed(1).replace('.', ',')} mm² ⇒ R = ${R.toFixed(3).replace('.', ',')} Ω.`;
+
+  // Vẽ hình trụ dây dẫn 3D co giãn theo l và S
+  const wireLenPx = 180 + (l / 200) * 540;
+  const wireRadPx = 18 + Math.sqrt(sMm) * 26;
+  const x0 = (900 - wireLenPx) / 2;
+  const x1 = x0 + wireLenPx;
+  const cy = 148;
+
+  // Thân hình trụ dây dẫn
+  const grad = ctx.createLinearGradient(0, cy - wireRadPx, 0, cy + wireRadPx);
+  grad.addColorStop(0, '#ffffff');
+  grad.addColorStop(0.22, m.col);
+  grad.addColorStop(0.85, '#1e293b');
+  grad.addColorStop(1, m.col);
+  ctx.fillStyle = grad;
+  ctx.fillRect(x0, cy - wireRadPx, wireLenPx, wireRadPx * 2);
+
+  // Mặt cắt tròn bên phải (biểu thị tiết diện S)
+  ctx.fillStyle = m.col; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.ellipse(x1, cy, 14, wireRadPx, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  // Mặt cắt bên trái
+  ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.ellipse(x0, cy, 14, wireRadPx, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  // Hạt cản trở dòng điện bên trong thân dây (nhiều hơn khi ρ lớn)
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+  for (let k = 0; k < m.dots; k++) {
+    const rx = ((k * 73) % 97) / 97;
+    const ry = ((k * 41) % 89) / 89;
+    const px = x0 + 18 + rx * (wireLenPx - 36);
+    const py = cy - wireRadPx * 0.78 + ry * (wireRadPx * 1.56);
+    ctx.beginPath(); ctx.arc(px, py, 2.7, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Nhãn kích thước l và S
+  ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
+  const ly = cy + wireRadPx + 26;
+  ctx.beginPath(); ctx.moveTo(x0, ly); ctx.lineTo(x1, ly); ctx.stroke();
+  ctx.fillStyle = '#4ade80'; ctx.font = '700 14px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(`Chiều dài l = ${l} m`, 450, ly + 18);
+
+  ctx.fillStyle = '#fde047'; ctx.textAlign = 'left';
+  ctx.fillText(`S = ${sMm.toFixed(1).replace('.', ',')} mm²`, Math.min(770, x1 + 22), cy + 5);
+  ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'center'; ctx.font = '800 16px Segoe UI';
+  ctx.fillText(`Chất liệu: ${m.name}   |   R = ${R.toFixed(3).replace('.', ',')} Ω`, 450, 28);
+}
+
+/* =========================================================================
+   9. THÍ NGHIỆM ẢO 5: HIỆN TƯỢNG CHẬP ĐIỆN & APTOMAT
+   ========================================================================= */
+let l5Mode = 'normal', l5CbOn = true;
+function toggleCB() {
+  l5CbOn = !l5CbOn;
+  const b = document.getElementById('btnCB');
+  b.classList.toggle('active', l5CbOn);
+  b.textContent = l5CbOn ? '🛡️ Aptomat bảo vệ: BẬT' : '⚠️ Aptomat bảo vệ: TẮT (Không bảo vệ)';
+}
+function setShortMode(m) {
+  l5Mode = m;
+  document.getElementById('btnNorm').classList.toggle('active', m === 'normal');
+  document.getElementById('btnShort').classList.toggle('active', m === 'short');
+}
+function renderLab5(t) {
+  const c = document.getElementById('canvasLab5'); if (!c) return;
+  const ctx = c.getContext('2d');
+  drawDarkGrid(ctx, c.width, c.height);
+
+  const isShort = l5Mode === 'short';
+  const tripped = isShort && l5CbOn;
+  const burning = isShort && !l5CbOn;
+
+  const wireCol = burning ? '#ef4444' : (tripped ? '#64748b' : '#38bdf8');
+  drawCircuitLoop(ctx, 160, 70, 740, 225, wireCol, burning ? 5 : 3.5);
+
+  // Dây chập tắt ngang qua giữa mạch nếu đang chập
+  if (isShort) {
+    ctx.strokeStyle = burning ? '#f97316' : '#fbbf24'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(490, 70); ctx.lineTo(490, 225); ctx.stroke();
+    ctx.fillStyle = '#f87171'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('Điểm chập điện (R ≈ 0,5 Ω)', 490, 152);
+  }
+
+  if (!tripped) {
+    const pts = isShort ? [[160,70],[490,70],[490,225],[160,225]] : [[160,70],[740,70],[740,225],[160,225]];
+    drawCurrentDots(ctx, pts, t * 0.1, burning ? 6.5 : 1.0, burning ? '#ef4444' : '#fde047', 24);
+  }
+
+  drawBattery(ctx, 290, 70, 220);
+  // Aptomat trên dây nóng
+  ctx.fillStyle = tripped ? '#dc2626' : (l5CbOn ? '#0d9488' : '#475569');
+  ctx.beginPath(); ctx.roundRect(380, 50, 76, 40, 8); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '700 12px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(tripped ? 'CB: NGẮT!' : (l5CbOn ? 'CB: BẬT' : 'CB: TẮT'), 418, 74);
+
+  drawBulb(ctx, 740, 148, !isShort ? 0.85 : 0);
+  drawMeter(ctx, 310, 225, 'A', tripped ? '0,0 A' : (burning ? '440 A 🔥' : '5,0 A'), burning ? '#ef4444' : '#4ade80');
+
+  // Tia lửa cháy khi chập điện không có CB
+  if (burning) {
+    for (let k = 0; k < 14; k++) {
+      const ang = (k * 0.6 + t * 0.015) % (Math.PI * 2);
+      const dist = 12 + ((k * 17 + t * 0.08) % 36);
+      ctx.fillStyle = k % 2 === 0 ? '#fde047' : '#ef4444';
+      ctx.beginPath(); ctx.arc(490 + Math.cos(ang)*dist, 148 + Math.sin(ang)*dist, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  const cap = document.getElementById('capLab5');
+  if (!isShort) {
+    cap.textContent = 'Mạch bình thường (U = 220 V, thiết bị R = 44 Ω): I = 220 / 44 = 5,0 A → hoạt động ổn định, an toàn.';
+  } else if (tripped) {
+    cap.textContent = '🛡️ AN TOÀN! Khi vừa xảy ra chập điện (I tăng vọt), Aptomat đã TỰ ĐỘNG NGẮT MẠCH (I = 0 A) ngăn chặn kịp thời hỏa hoạn!';
+  } else {
+    cap.textContent = '🔥 NGUY HIỂM HỎA HOẠN! Khi chập điện (R ≈ 0,5 Ω) mà không có Aptomat: I = 220 / 0,5 = 440 A làm dây đỏ rực, bốc cháy dữ dội!';
+  }
+}
+
+/* =========================================================================
+   10. TRẮC NGHIỆM CỦNG CỐ TỪNG MỤC & BỘ KIỂM TRA CUỐI BÀI (10 TN + 2 Đ/S + 4 TLN)
+   ========================================================================= */
+function checkOpt(btn, idx) {
+  const card = btn.closest('.q-card');
+  if (card.dataset.answered === '1') return;
+  card.dataset.answered = '1';
+  const ans = parseInt(card.dataset.ans);
+  card.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.disabled = true;
+    if (i === ans) b.classList.add('correct');
+    else if (i === idx && idx !== ans) b.classList.add('wrong');
+  });
+  const fb = card.querySelector('.q-feedback');
+  const ok = idx === ans;
+  fb.className = 'q-feedback show ' + (ok ? 'ok' : 'err');
+  fb.innerHTML = (ok ? '🎉 <strong>Chính xác!</strong> ' : '❌ <strong>Chưa đúng!</strong> ') + card.dataset.exp;
+  playTone(ok);
+}
+function resetQuizGroup(groupName) {
+  document.querySelectorAll(`.quiz-box[data-quiz-group="${groupName}"] .q-card`).forEach(card => {
+    delete card.dataset.answered;
+    card.querySelectorAll('.opt-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+    const fb = card.querySelector('.q-feedback'); fb.className = 'q-feedback'; fb.textContent = '';
+  });
+}
+
+// Bộ kiểm tra cuối bài: 10 MCQ + 8 ý Đúng/Sai + 4 Trả lời ngắn = 22 điểm
+const TOTAL_EXAM_ITEMS = 22;
+let examDone = 0, examScore = 0, examSec = 0, examTimerId = null;
+
+function startExamTimer() {
+  if (examTimerId) return;
+  examTimerId = setInterval(() => {
+    examSec++;
+    const m = String(Math.floor(examSec / 60)).padStart(2, '0');
+    const s = String(examSec % 60).padStart(2, '0');
+    document.getElementById('examTimer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+function updateExamBar(ok) {
+  examDone++;
+  if (ok) examScore++;
+  document.getElementById('examScore').textContent = `${examScore} / ${TOTAL_EXAM_ITEMS}`;
+  document.getElementById('examProgress').style.width = `${(examDone / TOTAL_EXAM_ITEMS) * 100}%`;
+  playTone(ok);
+  if (examDone === TOTAL_EXAM_ITEMS && examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+}
+
+function checkExamMcq(btn, idx) {
+  const card = btn.closest('.q-card');
+  if (card.dataset.answered === '1') return;
+  startExamTimer();
+  card.dataset.answered = '1';
+  const ans = parseInt(card.dataset.ans);
+  const ok = idx === ans;
+  card.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.disabled = true;
+    if (i === ans) b.classList.add('correct');
+    else if (i === idx && !ok) b.classList.add('wrong');
+  });
+  const fb = card.querySelector('.q-feedback');
+  fb.className = 'q-feedback show ' + (ok ? 'ok' : 'err');
+  fb.innerHTML = (ok ? '🎉 <strong>Chính xác!</strong> ' : '❌ <strong>Chưa đúng!</strong> ') + card.dataset.exp;
+  updateExamBar(ok);
+}
+
+function checkExamTF(btn, choice) {
+  const row = btn.closest('.tf-row');
+  if (row.dataset.answered === '1') return;
+  startExamTimer();
+  row.dataset.answered = '1';
+  const ans = row.dataset.ans;
+  const ok = choice === ans;
+  row.querySelectorAll('.tf-btn').forEach(b => {
+    b.disabled = true;
+    const isThisT = b.textContent.trim() === 'Đúng';
+    if ((isThisT && ans === 'T') || (!isThisT && ans === 'F')) b.classList.add('correct');
+    else if (b === btn && !ok) b.classList.add('wrong');
+  });
+  const exp = row.querySelector('.tf-exp');
+  exp.className = 'tf-exp show ' + (ok ? 'ok' : 'err');
+  exp.innerHTML = (ok ? '✅ ' : '❌ ') + row.dataset.exp;
+  updateExamBar(ok);
+}
+
+function checkExamSA(btn) {
+  const card = btn.closest('.q-card');
+  if (card.dataset.answered === '1') return;
+  const inp = card.querySelector('.sa-input');
+  const raw = inp.value.trim().replace(',', '.');
+  if (!raw) { alert('Em hãy nhập kết quả số vào ô trước khi bấm Kiểm tra nhé!'); return; }
+  startExamTimer();
+  card.dataset.answered = '1';
+  const userNum = parseFloat(raw);
+  const target = parseFloat(card.dataset.ans);
+  const ok = !isNaN(userNum) && Math.abs(userNum - target) < 0.015;
+  inp.disabled = true;
+  btn.disabled = true;
+  inp.classList.add(ok ? 'correct' : 'wrong');
+  const fb = card.querySelector('.q-feedback');
+  fb.className = 'q-feedback show ' + (ok ? 'ok' : 'err');
+  const displayAns = String(target).replace('.', ',');
+  fb.innerHTML = (ok ? `🎉 <strong>Chính xác (${displayAns})!</strong> ` : `❌ <strong>Chưa đúng! Đáp số chuẩn là ${displayAns}.</strong> `) + card.dataset.exp;
+  updateExamBar(ok);
+}
+
+function resetFinalExam() {
+  if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+  examDone = 0; examScore = 0; examSec = 0;
+  document.getElementById('examTimer').textContent = '00:00';
+  document.getElementById('examScore').textContent = `0 / ${TOTAL_EXAM_ITEMS}`;
+  document.getElementById('examProgress').style.width = '0%';
+  document.querySelectorAll('.exam-mcq').forEach(card => {
+    delete card.dataset.answered;
+    card.querySelectorAll('.opt-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+    const fb = card.querySelector('.q-feedback'); fb.className = 'q-feedback'; fb.textContent = '';
+  });
+  document.querySelectorAll('.tf-row').forEach(row => {
+    delete row.dataset.answered;
+    row.querySelectorAll('.tf-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+    const exp = row.querySelector('.tf-exp'); exp.className = 'tf-exp'; exp.textContent = '';
+  });
+  document.querySelectorAll('.exam-sa').forEach(card => {
+    delete card.dataset.answered;
+    const inp = card.querySelector('.sa-input');
+    inp.disabled = false; inp.value = ''; inp.classList.remove('correct', 'wrong');
+    card.querySelector('.btn-reveal').disabled = false;
+    const fb = card.querySelector('.q-feedback'); fb.className = 'q-feedback'; fb.textContent = '';
+  });
+}
+
+/* =========================================================================
+   11. KHO TƯ LIỆU & VIDEO + ĐÓNG GÓI MANG ĐI MỌI MÁY
+   ========================================================================= */
+function openResourceModal() { renderResources(); document.getElementById('resourceModal').classList.add('open'); }
+function closeResourceModal() { closeYtPlayer(); document.getElementById('resourceModal').classList.remove('open'); }
+function extractYouTubeId(url) {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function playYouTube(idx) {
+  const item = resources.videos[idx]; if (!item) return;
+  const ytId = extractYouTubeId(item.url);
+  if (!ytId) { window.open(item.url, '_blank', 'noopener'); return; }
+  document.getElementById('ytPlayerTitle').textContent = '▶️ ' + item.title;
+  document.getElementById('ytExternalLink').href = item.url;
+  document.getElementById('ytIframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+  document.getElementById('ytPlayerWrap').classList.add('active');
+}
+function closeYtPlayer() { document.getElementById('ytIframe').src = ''; document.getElementById('ytPlayerWrap').classList.remove('active'); }
+function addVideoItem() {
+  const title = document.getElementById('vidTitle').value.trim();
+  const url = document.getElementById('vidUrl').value.trim();
+  if (!title || !url) { alert('Vui lòng nhập đầy đủ Tên gợi nhớ và Link YouTube!'); return; }
+  resources.videos.push({ title, url });
+  document.getElementById('vidTitle').value = ''; document.getElementById('vidUrl').value = '';
+  saveResources();
+}
+function addWebItem() {
+  const title = document.getElementById('webTitle').value.trim();
+  let url = document.getElementById('webUrl').value.trim();
+  if (!title || !url) { alert('Vui lòng nhập đầy đủ Tên trang web và địa chỉ URL!'); return; }
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  resources.webs.push({ title, url });
+  document.getElementById('webTitle').value = ''; document.getElementById('webUrl').value = '';
+  saveResources();
+}
+function deleteResource(type, idx) { resources[type].splice(idx, 1); saveResources(); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function renderResources() {
+  document.getElementById('resCountBadge').textContent = resources.videos.length + resources.webs.length;
+  document.getElementById('vidCount').textContent = resources.videos.length;
+  document.getElementById('webCount').textContent = resources.webs.length;
+  document.getElementById('videoList').innerHTML = resources.videos.length ? resources.videos.map((v, i) => `
+    <div class="res-item">
+      <div><strong>🎬 ${escapeHtml(v.title)}</strong><div style="font-size:0.8em;color:#64748b;word-break:break-all;">${escapeHtml(v.url)}</div></div>
+      <div class="res-actions">
+        <button class="btn-reveal" style="background:#dc2626;" onclick="playYouTube(${i})">▶️ Phát ngay</button>
+        <a class="btn-reveal" style="background:#475569;text-decoration:none;" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">↗️ Tab mới</a>
+        <button class="btn-reveal" style="background:#94a3b8;" onclick="deleteResource('videos', ${i})">🗑️</button>
+      </div>
+    </div>`).join('') : '<div style="color:#64748b;font-size:0.9em;">Chưa có video nào.</div>';
+  document.getElementById('webList').innerHTML = resources.webs.length ? resources.webs.map((w, i) => `
+    <div class="res-item">
+      <div><strong>🌐 ${escapeHtml(w.title)}</strong><div style="font-size:0.8em;color:#64748b;word-break:break-all;">${escapeHtml(w.url)}</div></div>
+      <div class="res-actions">
+        <a class="btn-reveal" style="background:#0284c7;text-decoration:none;" href="${escapeHtml(w.url)}" target="_blank" rel="noopener">🚀 Mở web</a>
+        <button class="btn-reveal" style="background:#94a3b8;" onclick="deleteResource('webs', ${i})">🗑️</button>
+      </div>
+    </div>`).join('') : '<div style="color:#64748b;font-size:0.9em;">Chưa có trang web nào.</div>';
+}
+function exportPackagedHtml() {
+  closeYtPlayer();
+  const modal = document.getElementById('resourceModal');
+  modal.classList.remove('open');
+  let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const markerRegex = /\/\*__EMBEDDED_RESOURCES_START__\*\/[\s\S]*?\/\*__EMBEDDED_RESOURCES_END__\*\//;
+  const embedded = '/*__EMBEDDED_RESOURCES_START__*/' + JSON.stringify(resources, null, 2) + '/*__EMBEDDED_RESOURCES_END__*/';
+  fullHtml = fullHtml.replace(markerRegex, embedded);
+  const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Bai11_DienTro_DinhLuatOhm_DongGoi.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  modal.classList.add('open');
+}
+
+/* =========================================================================
+   12. VÒNG LẶP HOẠT HÌNH 60FPS
+   ========================================================================= */
+function animate(t) {
+  renderLab0(t);
+  renderLab1(t);
+  renderLab2(t);
+  renderLab3(t);
+  renderLab5(t);
+  requestAnimationFrame(animate);
+}
+window.addEventListener('DOMContentLoaded', () => {
+  renderResources();
+  renderLab4();
+  requestAnimationFrame(animate);
+});
+</script>
 </body>
 </html>

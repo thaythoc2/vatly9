@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 10: Kính lúp. Bài tập thấu kính — KHTN 9 (KNTT)</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-light: #1e6fb8;
+    --accent: #0ea5e9;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --lab-bg: #0b1220;
+    --font-scale: 1;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.65;
+    padding-top: 76px;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.6px solid currentColor; padding: 0 4px 1px; }
+  .frac .den { padding: 1px 4px 0; }
+
+  /* ===== TOP PRESENTATION BAR ===== */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, #0b2c4d, #0f4c81, #135d96);
+    color: #fff;
+    padding: 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(11, 44, 77, 0.28);
+  }
+  .topbar-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+  .nav-btn.active { background: #38bdf8; color: #082f49; border-color: #7dd3fc; }
+  .nav-btn.home-btn { background: #f59e0b; color: #1e293b; border-color: #fcd34d; }
+  .nav-btn.home-btn:hover { background: #fbbf24; }
+  .nav-btn.media-btn { background: #10b981; color: #fff; border-color: #34d399; }
+  .nav-btn.media-btn:hover { background: #059669; }
+  .badge-count {
+    background: rgba(0,0,0,0.28);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-size: 12px;
+  }
+
+  /* ===== CONTAINER & HERO ===== */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 60px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0b2c4d 0%, #0f4c81 55%, #0284c7 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 28px rgba(15, 76, 129, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.28), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.85em;
+    line-height: 1.25;
+  }
+  .hero-sub {
+    margin: 0 0 14px;
+    color: #e0f2fe;
+    font-size: 0.98em;
+  }
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .goal-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.9em;
+  }
+  .goal-pill strong { color: #fde047; }
+
+  /* ===== SECTIONS (SLIDE MODE SUPPORT) ===== */
+  .lesson-section {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+    margin-bottom: 24px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+  }
+  body.slide-mode .lesson-section { display: none; }
+  body.slide-mode .lesson-section.slide-active { display: block; animation: fadeIn 0.28s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .sec-header {
+    background: linear-gradient(90deg, #0f4c81, #0284c7);
+    color: #fff;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sec-header.t2 {
+    background: linear-gradient(90deg, #0f766e, #0284c7);
+  }
+  .sec-header h2 {
+    margin: 0;
+    font-size: 1.22em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .sec-body { padding: 20px 24px; }
+
+  .sub-title {
+    color: var(--primary);
+    font-size: 1.12em;
+    font-weight: 700;
+    margin: 18px 0 10px;
+    padding-left: 12px;
+    border-left: 4px solid var(--teal);
+  }
+  .sub-title:first-child { margin-top: 0; }
+
+  /* ===== KNOWLEDGE & FORMULA BOXES ===== */
+  .board-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .board-box ul { margin: 6px 0 0; padding-left: 20px; }
+  .board-box li { margin-bottom: 6px; }
+
+  .formula-card {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: center;
+    margin: 14px 0;
+  }
+  .formula-big {
+    font-size: 1.38em;
+    font-weight: 800;
+    color: #9a3412;
+    letter-spacing: 0.4px;
+    margin: 6px 0;
+  }
+
+  .nls-atm-box {
+    background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+    border: 1px solid #5eead4;
+    border-left: 5px solid #0d9488;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.94em;
+  }
+  .atm-warn {
+    background: linear-gradient(135deg, #fef2f2, #fff1f2);
+    border: 1px solid #fca5a5;
+    border-left: 5px solid #dc2626;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.94em;
+  }
+  .hskt-box {
+    background: linear-gradient(135deg, #eff6ff, #eef2ff);
+    border: 1px solid #93c5fd;
+    border-left: 5px solid #2563eb;
+    border-radius: 10px;
+    padding: 11px 15px;
+    margin: 12px 0;
+    font-size: 0.94em;
+  }
+
+  /* ===== VIRTUAL LAB PANEL (DARK LAB THEME) ===== */
+  .lab-panel {
+    background: var(--lab-bg);
+    color: #f8fafc;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.32);
+    border: 1px solid #1e293b;
+  }
+  .lab-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .lab-title {
+    font-weight: 700;
+    font-size: 1.04em;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .lab-btn {
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 7px 13px;
+    border-radius: 99px;
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lab-btn:hover { background: #334155; border-color: #64748b; }
+  .lab-btn.active {
+    background: linear-gradient(90deg, #0d9488, #0284c7);
+    color: #fff;
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+  }
+  .lab-btn.warn-btn.active, .lab-btn.warn-btn:hover {
+    background: linear-gradient(90deg, #dc2626, #ea580c);
+    color: #fff;
+    border-color: #fca5a5;
+  }
+  .lab-btn.gold-btn {
+    background: linear-gradient(90deg, #d97706, #eab308);
+    color: #0f172a;
+    border-color: #fde047;
+  }
+  .lab-btn.gold-btn:hover { filter: brightness(1.08); }
+
+  .canvas-wrap {
+    width: 100%;
+    background: #060b16;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow: hidden;
+    position: relative;
+  }
+  .canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .canvas-wrap.interactive canvas { cursor: crosshair; }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+    background: #111c33;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .slider-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88em;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .slider-item label span.val { color: #fde047; font-weight: 700; }
+  .slider-item input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+  .lab-readout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .readout-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .readout-card .lbl { font-size: 0.78em; color: #94a3b8; }
+  .readout-card .num { font-size: 1.12em; font-weight: 800; color: #38bdf8; margin-top: 2px; }
+  .readout-card .num.good { color: #4ade80; }
+  .readout-card .num.warn { color: #fbbf24; }
+  .readout-card .num.hot { color: #f87171; }
+
+  .lab-caption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.92em;
+    font-weight: 600;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.08);
+    border: 1px solid rgba(250, 204, 21, 0.22);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+
+  /* Quick G <-> f calculator */
+  .calc-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: #f0f9ff;
+    border: 1px solid #7dd3fc;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  .calc-strip input {
+    width: 92px;
+    padding: 6px 8px;
+    border: 1.5px solid #0284c7;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95em;
+    text-align: center;
+  }
+
+  /* ===== SGK Q&A TOGGLE CARDS ===== */
+  .sgk-qa {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .sgk-q-title {
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sgk-q-text {
+    font-style: italic;
+    color: #1e293b;
+    margin: 4px 0 10px;
+  }
+  .btn-reveal {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-reveal:hover { background: var(--primary-light); }
+  .sgk-answer {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+    color: #0f172a;
+  }
+  .sgk-answer.open { display: block; animation: fadeIn 0.22s ease; }
+
+  /* ===== TABLES ===== */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93em;
+    background: #fff;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #cbd5e1;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  table.data-table th {
+    background: #0f4c81;
+    color: #fff;
+    font-weight: 700;
+  }
+  table.data-table tr:nth-child(even) td { background: #f8fafc; }
+
+  /* ===== QUIZ & ARENA ===== */
+  .quiz-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 18px;
+  }
+  .quiz-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quiz-head h3 { margin: 0; color: #0369a1; font-size: 1.08em; }
+  .q-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .q-stem { font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+  .q-level {
+    display: inline-block;
+    font-size: 0.76em;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-right: 6px;
+    font-weight: 700;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .q-level.hieu { background: #fef3c7; color: #b45309; }
+  .q-level.vd { background: #fce7f3; color: #be185d; }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 0.94em;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: #0284c7; background: #e0f2fe; }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-feedback {
+    display: none;
+    margin-top: 9px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.9em;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+  .q-feedback.err { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+
+  .arena-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(90deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e, #38bdf8);
+    transition: width 0.3s ease;
+  }
+
+  /* Snapshot preview */
+  .snap-preview {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .snap-preview.show { display: block; }
+  .snap-preview img {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    margin-bottom: 8px;
+  }
+
+  /* HSKT visual cards */
+  .hskt-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .hskt-choice {
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .hskt-choice:hover { border-color: #2563eb; background: #eff6ff; }
+  .hskt-choice.correct { border-color: #16a34a; background: #dcfce7; }
+  .hskt-choice.wrong { border-color: #dc2626; background: #fee2e2; }
+
+  /* ===== SLIDE NAVIGATION FOOTER ===== */
+  .slide-nav-footer {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-top: 16px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  body.slide-mode .slide-nav-footer { display: flex; }
+
+  /* ===== MODAL: TƯ LIỆU & VIDEO ===== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 820px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    padding: 20px 24px;
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-close:hover { background: #fee2e2; color: #dc2626; }
+  .res-form {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr auto;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .res-form input {
+    padding: 8px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.92em;
+  }
+  .res-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .res-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    flex-wrap: wrap;
+  }
+  .res-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .yt-player-wrap {
+    display: none;
+    margin-bottom: 16px;
+    background: #0f172a;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 10px;
+    color: #fff;
+  }
+  .yt-player-wrap.active { display: block; }
+  .yt-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 8px;
+    background: #000;
+  }
+
+  .site-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88em;
+    padding: 18px 10px 30px;
+  }
+
+  @media (max-width: 720px) {
+    body { padding-top: 118px; }
+    .res-form { grid-template-columns: 1fr; }
+    .sec-body { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== THANH CÔNG CỤ TRÌNH CHIẾU LỚP HỌC ===== -->
+<header class="topbar">
+  <div class="topbar-group">
+    <a class="nav-btn home-btn" href="index.html" title="Quay về Trang chủ Mục lục SGK">🏠 Trang chủ</a>
+    <button class="nav-btn active" onclick="goSection(0)">Khởi động</button>
+    <button class="nav-btn" onclick="goSection(1)">I. Cấu tạo &amp; G</button>
+    <button class="nav-btn" onclick="goSection(2)">II. Cách dùng</button>
+    <button class="nav-btn" onclick="goSection(3)">III. Sơ đồ tỉ lệ</button>
+    <button class="nav-btn" onclick="goSection(4)">Luyện tập</button>
+    <button class="nav-btn" onclick="goSection(5)">Vận dụng</button>
+  </div>
+  <div class="topbar-group">
+    <button class="nav-btn media-btn" onclick="openResourceModal()">🎬 Tư liệu &amp; Video <span class="badge-count" id="resCountBadge">0</span></button>
+    <button class="nav-btn" id="btnModeToggle" onclick="toggleSlideMode()">🎞️ Chế độ Từng mục</button>
+    <button class="nav-btn" id="btnAllAns" onclick="toggleAllAnswers()">👁️ Mở hết đáp án</button>
+    <button class="nav-btn" onclick="changeFont(-0.08)" title="Giảm cỡ chữ">A-</button>
+    <button class="nav-btn" onclick="changeFont(0.08)" title="Tăng cỡ chữ">A+</button>
+    <button class="nav-btn" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero">
+    <div class="hero-tag">CHƯƠNG II: ÁNH SÁNG • KHTN 9 (KẾT NỐI TRI THỨC) • TRANG 50–52 • TIẾT PPCT: 62, 65 (L23, L24)</div>
+    <h1>BÀI 10: KÍNH LÚP. BÀI TẬP THẤU KÍNH</h1>
+    <p class="hero-sub">Tổ Khoa học tự nhiên – Công nghệ • Trường THCS Ninh Hòa • Bài giảng 02 tiết tích hợp Thí nghiệm ảo, Năng lực số &amp; An toàn mạng</p>
+    <div class="goals-grid">
+      <div class="goal-pill"><strong>🔍 Tiết 1 (L23) – Kính lúp:</strong> Cấu tạo, số bội giác <i>G</i> = <span class="frac"><span class="num">25</span><span class="den"><i>f</i></span></span>, điều kiện <i>d</i> &lt; <i>f</i>, ngắm chừng ở cực cận – vô cực và thực hành soi vật nhỏ.</div>
+      <div class="goal-pill"><strong>📐 Tiết 2 (L24) – Bài tập thấu kính:</strong> Quy trình 3 bước vẽ sơ đồ theo tỉ lệ xích trên giấy ô li giải bài toán ảnh thật (<i>d</i> &gt; <i>f</i>) và ảnh ảo (<i>d</i> &lt; <i>f</i>).</div>
+      <div class="goal-pill"><strong>💻 NLS &amp; ATM:</strong> <code>[3.1.TC2a]</code> Chụp ảnh phóng đại chú thích kĩ thuật; <code>[5.3.TC2a]</code> Kiểm chứng bài tập bằng mô phỏng; <code>ATM4</code> &amp; <code>ATM6</code>.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC 0: KHỞI ĐỘNG TIẾT 1 (THỢ SỬA ĐỒNG HỒ – TRANG 50 SGK) -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section slide-active" data-sec="0" id="sec-0">
+    <div class="sec-header">
+      <h2>🚀 TIẾT 1 – KHỞI ĐỘNG: BÍ MẬT CHIẾC KÍNH CỦA THỢ SỬA ĐỒNG HỒ</h2>
+      <span class="sec-badge">SGK Trang 50 • 5 phút</span>
+    </div>
+    <div class="sec-body">
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>❓ Tình huống mở đầu (Nguyên văn SGK trang 50):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“Tại sao người thợ sửa đồng hồ lại phải sử dụng kính lúp khi làm việc?”</p>
+        <div class="sgk-answer">
+          <strong>Hướng dẫn trả lời:</strong>
+          <ul>
+            <li>Các chi tiết bên trong đồng hồ (bánh răng, ốc vít, dây cót, lò xo...) có kích thước <strong>rất nhỏ</strong> nên góc trông vật của mắt thường rất nhỏ, khó quan sát rõ.</li>
+            <li>Khi sử dụng <strong>kính lúp</strong> (một thấu kính hội tụ tiêu cự ngắn đặt gần vật với <i>d</i> &lt; <i>f</i>), kính tạo ra <strong>ảnh ảo cùng chiều và lớn hơn vật nhiều lần</strong>, giúp mắt nhìn rõ từng chi tiết siêu nhỏ để thao tác sửa chữa chính xác.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 0: SOI BỘ MÁY ĐỒNG HỒ CƠ BẰNG KÍNH LÚP KÉO THẢ -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">⚙️ Trải nghiệm ảo 0: Di chuyển kính lúp để soi bộ máy đồng hồ cơ siêu nhỏ!</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="lab-btn" id="btnW3" onclick="setWatchMag(2.0, '3×', this)">Kính 3×</button>
+            <button class="lab-btn active" id="btnW5" onclick="setWatchMag(2.8, '5×', this)">Kính 5×</button>
+            <button class="lab-btn gold-btn" id="btnW10" onclick="setWatchMag(4.2, '10×', this)">Kính 10×</button>
+          </div>
+        </div>
+        <div class="canvas-wrap interactive">
+          <canvas id="canvasWatch" width="900" height="320"></canvas>
+        </div>
+        <div class="lab-caption" id="capWatch">
+          Rê chuột (hoặc chạm kéo trên màn hình cảm ứng) vào bộ máy đồng hồ phía trên để dùng kính lúp 5× soi cận cảnh các bánh răng và ốc vít siêu nhỏ!
+        </div>
+      </div>
+
+      <div class="hskt-box">
+        <strong>💙 Góc hòa nhập HSKT (Lớp 9E3):</strong> Em hãy cầm thử chiếc kính lúp thật trên bàn (cầm chắc phần tay cầm) hoặc chạm kéo vòng tròn kính lúp trên màn hình để thấy các bánh răng và dòng chữ nhỏ phóng to rõ nét hơn.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC I: CẤU TẠO, SỐ BỘI GIÁC G VÀ ỨNG DỤNG CỦA KÍNH LÚP -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="1" id="sec-1">
+    <div class="sec-header">
+      <h2>🔍 I. CẤU TẠO VÀ SỐ BỘI GIÁC CỦA KÍNH LÚP</h2>
+      <span class="sec-badge">SGK Trang 50 • 13 phút</span>
+    </div>
+    <div class="sec-body">
+      <div class="sub-title">1. Cấu tạo và công dụng của kính lúp</div>
+      <div class="board-box">
+        <ul>
+          <li><strong>Cấu tạo:</strong> Kính lúp là một <strong>thấu kính hội tụ có tiêu cự ngắn</strong> (cỡ vài cm), thường được gắn khung bảo vệ có tay cầm hoặc thiết kế dạng đeo trực tiếp vào mắt.</li>
+          <li><strong>Công dụng:</strong> Dùng để quan sát các vật nhỏ bằng cách tạo ra ảnh ảo lớn hơn vật, làm tăng góc trông ảnh (<i>β</i> &gt; <i>α</i>).</li>
+          <li><strong>Ứng dụng trong đời sống:</strong> Thợ sửa đồng hồ/điện thoại, người lớn tuổi đọc chữ nhỏ, soi gân lá/côn trùng trong sinh học, kiểm định đá quý/tem thư/dấu vân tay...</li>
+        </ul>
+      </div>
+
+      <div class="sub-title">2. Số bội giác <i>G</i> của kính lúp (Kí hiệu 2×, 3×, 5×, 10×...)</div>
+      <div class="formula-card">
+        <div>Công thức quy ước liên hệ giữa số bội giác <strong><i>G</i></strong> và tiêu cự <strong><i>f</i></strong> của kính lúp:</div>
+        <div class="formula-big"><i>G</i> = <span class="frac"><span class="num">25</span><span class="den"><i>f</i></span></span> &nbsp;&nbsp;⇒&nbsp;&nbsp; <i>f</i> = <span class="frac"><span class="num">25</span><span class="den"><i>G</i></span></span></div>
+        <div style="font-size:0.92em; color:#78350f;">Trong đó: <strong><i>f</i></strong> là tiêu cự của kính lúp, <strong>bắt buộc đo bằng đơn vị xăng-ti-mét (cm)</strong>; 25 cm là khoảng cực cận quy ước của mắt bình thường.</div>
+      </div>
+
+      <!-- MÁY TÍNH ĐỔI NHANH G <-> f -->
+      <div class="calc-strip">
+        <strong>🧮 Công cụ tính nhanh <i>G</i> ↔ <i>f</i>:</strong>
+        <span>Nhập số bội giác <i>G</i> =</span>
+        <input type="number" id="inpG" value="5" min="1" max="50" step="0.5" oninput="calcFromG()">
+        <span>× &nbsp;⇔&nbsp; Tiêu cự <i>f</i> =</span>
+        <input type="number" id="inpF" value="5" min="0.5" max="25" step="0.1" oninput="calcFromF()">
+        <span>cm</span>
+        <span id="calcNote" style="color:#0369a1; font-weight:700; margin-left:6px;">(Kính 5× có f = 25 / 5 = 5,0 cm)</span>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 1: SO SÁNH CẤU TẠO & GÓC TRÔNG VẬT α vs GÓC TRÔNG ẢNH β -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">📐 Thí nghiệm ảo 1 (Hình 10.2 &amp; 10.3): So sánh góc trông vật α và góc trông ảnh β theo số bội giác G</div>
+        </div>
+        <div class="lab-controls">
+          <button class="lab-btn" onclick="selectGlass1(2, this)">Kính 2× (f = 12,5 cm)</button>
+          <button class="lab-btn" onclick="selectGlass1(3, this)">Kính 3× (f ≈ 8,3 cm)</button>
+          <button class="lab-btn active" onclick="selectGlass1(5, this)">Kính 5× (f = 5,0 cm)</button>
+          <button class="lab-btn" onclick="selectGlass1(10, this)">Kính 10× (f = 2,5 cm)</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasLab1" width="900" height="330"></canvas>
+        </div>
+        <div class="lab-readout">
+          <div class="readout-card"><div class="lbl">Số bội giác ghi trên vành</div><div class="num warn" id="roL1G">5×</div></div>
+          <div class="readout-card"><div class="lbl">Tiêu cự kính lúp f = 25 / G</div><div class="num" id="roL1F">5,0 cm</div></div>
+          <div class="readout-card"><div class="lbl">Độ cong mặt kính (rìa mỏng)</div><div class="num good" id="roL1Curve">Cong trung bình</div></div>
+          <div class="readout-card"><div class="lbl">So sánh góc trông ảnh β / α</div><div class="num good" id="roL1Ratio">Lớn gấp 5 lần</div></div>
+        </div>
+        <div class="lab-caption" id="capLab1">
+          Kính lúp có số bội giác G càng lớn thì tiêu cự f càng ngắn (mặt kính càng lồi), làm tăng góc trông ảnh β mạnh hơn nên quan sát được vật càng nhỏ!
+        </div>
+      </div>
+
+      <!-- PHIẾU HỌC TẬP SỐ 1 – PHẦN 1 -->
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>📝 Phiếu học tập số 1 – Phần 1 (Mục I – SGK trang 50):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <div class="sgk-q-text">
+          <p style="margin:4px 0;"><strong>1.</strong> Kính lúp là loại thấu kính gì? Tiêu cự có đặc điểm gì?</p>
+          <p style="margin:4px 0;"><strong>2.</strong> Kí hiệu 2×, 5×, 10× trên khung kính là đại lượng gì? Viết công thức liên hệ giữa số bội giác G và tiêu cự f.</p>
+          <p style="margin:4px 0;"><strong>3.</strong> Tính tiêu cự f của kính lúp có ghi 5× và 10×; kính nào giúp quan sát vật nhỏ hơn?</p>
+          <p style="margin:4px 0;"><strong>4.</strong> Nêu ít nhất 3 ứng dụng của kính lúp trong cuộc sống.</p>
+        </div>
+        <div class="sgk-answer">
+          <p><strong>1.</strong> Kính lúp là một <strong>thấu kính hội tụ có tiêu cự ngắn</strong> (cỡ vài cm).</p>
+          <p><strong>2.</strong> Các kí hiệu 2×, 5×, 10× là <strong>số bội giác <i>G</i></strong> của kính lúp. Công thức quy ước: <strong><i>G</i> = <span class="frac"><span class="num">25</span><span class="den"><i>f</i></span></span></strong> (với <i>f</i> đo bằng cm).</p>
+          <p><strong>3.</strong> Kính 5× có tiêu cự <i>f</i><sub>1</sub> = <span class="frac"><span class="num">25</span><span class="den">5</span></span> = <strong>5 cm</strong>; kính 10× có tiêu cự <i>f</i><sub>2</sub> = <span class="frac"><span class="num">25</span><span class="den">10</span></span> = <strong>2,5 cm</strong>. Kính <strong>10×</strong> (tiêu cự ngắn hơn, <i>G</i> lớn hơn) giúp quan sát vật nhỏ hơn.</p>
+          <p><strong>4.</strong> Ứng dụng: sửa chữa đồng hồ/linh kiện điện tử; đọc sách báo chữ nhỏ; soi gân lá/côn trùng; giám định đá quý, tem thư, dấu vân tay.</p>
+        </div>
+      </div>
+
+      <!-- CỦNG CỐ NHANH MỤC I -->
+      <div class="quiz-box" data-quiz-group="m1">
+        <div class="quiz-head">
+          <h3>✅ Câu hỏi củng cố nhanh Mục I (Biết – Hiểu)</h3>
+          <button class="btn-reveal" onclick="resetQuizGroup('m1')">🔄 Làm lại</button>
+        </div>
+        <div class="q-card" data-ans="2" data-exp="Áp dụng công thức G = 25 / f (với f tính bằng cm): G = 25 / 12,5 = 2 ⇒ Trên vành kính ghi 2×.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 1 (Luyện tập Tiết 1): Một kính lúp có tiêu cự f = 12,5 cm thì số bội giác ghi trên vành kính là bao nhiêu?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. 12,5×.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. 5×.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. 2×.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. 25×.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+        <div class="q-card" data-ans="3" data-exp="Kính có số bội giác G càng lớn thì tiêu cự f = 25 / G càng ngắn (f_20× = 1,25 cm < f_10× = 2,5 cm < f_5× = 5 cm < f_2× = 12,5 cm).">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 2: Trong 4 kính lúp ghi 2×, 5×, 10× và 20×, chiếc kính nào có tiêu cự ngắn nhất?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkOpt(this,0)">A. Kính ghi 2×.</button>
+            <button class="opt-btn" onclick="checkOpt(this,1)">B. Kính ghi 5×.</button>
+            <button class="opt-btn" onclick="checkOpt(this,2)">C. Kính ghi 10×.</button>
+            <button class="opt-btn" onclick="checkOpt(this,3)">D. Kính ghi 20×.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC II: CÁCH QUAN SÁT VẬT NHỎ QUA KÍNH LÚP & THỰC HÀNH SỐ [3.1.TC2a] -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="2" id="sec-2">
+    <div class="sec-header">
+      <h2>👁️ II. CÁCH QUAN SÁT VẬT NHỎ QUA KÍNH LÚP &amp; THỰC HÀNH SỐ</h2>
+      <span class="sec-badge">SGK Trang 51 • [3.1.TC2a] • ATM4, ATM6</span>
+    </div>
+    <div class="sec-body">
+      <div class="board-box">
+        <ul>
+          <li><strong>Điều kiện đặt vật:</strong> Phải đặt vật nhỏ <strong>trong khoảng tiêu cự (<i>d</i> &lt; <i>f</i>)</strong> để kính lúp tạo ra <strong>ảnh ảo, cùng chiều, lớn hơn vật</strong> nằm trong khoảng nhìn rõ của mắt (từ điểm cực cận <i>C</i><sub>c</sub> ≈ 25 cm đến điểm cực viễn <i>C</i><sub>v</sub> ở vô cực).</li>
+          <li><strong>Thao tác chuẩn khi sử dụng kính lúp:</strong> Đặt kính lúp <strong>sát vật</strong>, sau đó <strong>từ từ dịch chuyển kính ra xa vật</strong> cho đến khi nhìn thấy ảnh phóng to rõ nét nhất.</li>
+          <li><strong>Hai cách ngắm chừng quan trọng:</strong>
+            <ul>
+              <li><em>Ngắm chừng ở cực cận:</em> Điều chỉnh để ảnh ảo hiện đúng tại điểm cực cận (<i>OA'</i> = 25 cm, Hình 10.4).</li>
+              <li><em>Ngắm chừng ở vô cực:</em> Đặt vật đúng tại tiêu điểm chính (<i>d</i> = <i>f</i>, Hình 10.5) ⇒ chùm tia ló song song, ảnh ở rất xa, mắt nhìn lâu không bị mỏi. (Số bội giác <i>G</i> = 25/<i>f</i> ghi trên kính chính là số bội giác khi ngắm chừng ở vô cực!).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- SIÊU THÍ NGHIỆM ẢO 2: THỰC HÀNH SOI KÍNH LÚP, NGẮM CHỪNG & CHỤP ẢNH MINH CHỨNG [3.1.TC2a] -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">🔬 Thí nghiệm ảo 2 (Hình 10.4 &amp; 10.5): Thực hành điều chỉnh kính lúp &amp; Chụp ảnh mẫu vật [3.1.TC2a]</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="lab-btn active" id="btnL2G5" onclick="setLab2Lens(5, this)">Kính 5× (f = 5 cm)</button>
+            <button class="lab-btn" id="btnL2G3" onclick="setLab2Lens(3, this)">Kính 3× (f = 8,3 cm)</button>
+            <button class="lab-btn" id="btnL2G10" onclick="setLab2Lens(10, this)">Kính 10× (f = 2,5 cm)</button>
+          </div>
+        </div>
+
+        <div class="lab-controls">
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600;">Chọn vị trí nhanh:</span>
+          <button class="lab-btn" onclick="setLab2Preset('near')">📍 Sát vật</button>
+          <button class="lab-btn gold-btn" onclick="setLab2Preset('cc')">👁️ Ngắm chừng Cực cận (OA' = 25 cm)</button>
+          <button class="lab-btn active" onclick="setLab2Preset('inf')">♾️ Ngắm chừng Vô cực (d = f)</button>
+          <button class="lab-btn warn-btn" onclick="setLab2Preset('far')">⚠️ Đặt sai (d &gt; f)</button>
+          <button class="lab-btn warn-btn" id="btnSunWarn" onclick="toggleLab2Sun()">☀️ Thử hướng nắng (ATM4)</button>
+        </div>
+
+        <div class="lab-controls">
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600;">Mẫu vật soi qua kính:</span>
+          <button class="lab-btn active" onclick="setSample('text', this)">📖 Dòng chữ nhỏ</button>
+          <button class="lab-btn" onclick="setSample('leaf', this)">🍃 Gân lá cây</button>
+          <button class="lab-btn" onclick="setSample('chip', this)">🔌 Vi mạch điện tử</button>
+          <button class="lab-btn" onclick="setSample('coin', this)">🪙 Hoa văn tiền xu</button>
+          <button class="lab-btn gold-btn" style="margin-left:auto;" onclick="captureLoupeCard()">📸 Chụp ảnh minh chứng kèm chú thích [3.1.TC2a]</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvasLab2" width="900" height="390"></canvas>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-item">
+            <label>Khoảng cách từ vật nhỏ đến kính lúp (d): <span class="val" id="valL2D">4,17 cm</span></label>
+            <input type="range" id="sliderL2D" min="0.8" max="12.0" step="0.05" value="4.17" oninput="renderLab2()">
+          </div>
+          <div class="slider-item">
+            <label>Tên nhóm (in lên thẻ ảnh minh chứng ATM6): <span class="val" id="valGroupLbl">Nhóm 1 – Lớp 9D1</span></label>
+            <input type="text" id="inpGroupName" value="Nhóm 1 – Lớp 9D1" oninput="document.getElementById('valGroupLbl').textContent=this.value" style="width:100%; padding:5px 8px; border-radius:6px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-weight:600;">
+          </div>
+        </div>
+
+        <div class="lab-readout">
+          <div class="readout-card"><div class="lbl">Thông số kính lúp</div><div class="num warn" id="roL2Info">G = 5× | f = 5,0 cm</div></div>
+          <div class="readout-card"><div class="lbl">Vị trí vật (d so với f)</div><div class="num" id="roL2D">d = 4,17 cm (&lt; f)</div></div>
+          <div class="readout-card"><div class="lbl">Vị trí &amp; tính chất ảnh</div><div class="num good" id="roL2Img">Ảnh ảo, d' = 25,0 cm</div></div>
+          <div class="readout-card"><div class="lbl">Trạng thái quan sát mắt</div><div class="num good" id="roL2Eye">Rõ nét (Cực cận)</div></div>
+        </div>
+        <div class="lab-caption" id="capLab2">
+          Đặt vật tại d = 4,17 cm (&lt; f = 5,0 cm): Kính lúp tạo ảnh ảo cùng chiều, lớn gấp 6 lần, nằm đúng tại điểm cực cận 25 cm (ngắm chừng ở cực cận)!
+        </div>
+
+        <!-- Khung xem trước thẻ ảnh minh chứng số [3.1.TC2a] -->
+        <div class="snap-preview" id="snapPreview">
+          <div style="color:#38bdf8; font-weight:700; margin-bottom:8px;">📸 Thẻ báo cáo ảnh số phóng đại mẫu vật qua kính lúp [3.1.TC2a] (Đúng chuẩn ATM4 &amp; ATM6)</div>
+          <img id="snapImg" alt="Ảnh phóng đại qua kính lúp có chú thích">
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <a id="snapDownload" class="nav-btn media-btn" download="MinhChung_Bai10_KinhLup.png">⬇️ Tải thẻ ảnh về nộp lên lớp</a>
+            <button class="lab-btn" onclick="document.getElementById('snapPreview').classList.remove('show')">✖ Đóng xem trước</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>❓ Câu hỏi SGK mục II (Trang 51):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <div class="sgk-q-text">
+          <p style="margin:4px 0;"><strong>1.</strong> Để quan sát được ảnh của một vật nhỏ qua kính lúp, ta phải đặt vật trong khoảng nào trước kính?</p>
+          <p style="margin:4px 0;"><strong>2.</strong> Hãy vẽ ảnh của vật nhỏ AB qua kính lúp khi ngắm chừng ở cực cận (minh họa Hình 10.4).</p>
+        </div>
+        <div class="sgk-answer">
+          <p><strong>1.</strong> Phải đặt vật trong khoảng từ quang tâm <i>O</i> đến tiêu điểm chính <i>F</i> (<strong><i>d</i> &lt; <i>f</i></strong>) để ảnh thu được là <strong>ảnh ảo, cùng chiều, lớn hơn vật</strong> nằm trong khoảng nhìn rõ của mắt (từ 25 cm đến vô cực).</p>
+          <p><strong>2.</strong> Cách vẽ (xem trực tiếp hình mô phỏng ở chế độ <em>Ngắm chừng Cực cận</em> phía trên): Đặt vật <i>AB</i> trong khoảng <i>OF</i>. Từ <i>B</i> vẽ tia song song trục chính → tia ló qua <i>F'</i> (đường kéo dài nét đứt về phía trước); vẽ tia qua quang tâm <i>O</i> truyền thẳng (đường kéo dài nét đứt). Giao điểm hai đường kéo dài là <i>B'</i>; hạ <i>B'A'</i> ⊥ Δ (<strong>mũi tên nét đứt</strong>) thu được ảnh ảo <i>A'B'</i> cùng chiều, lớn hơn vật tại <i>OA'</i> = 25 cm.</p>
+        </div>
+      </div>
+
+      <div class="atm-warn">
+        <strong>🛡️ An toàn quang học &amp; An toàn mạng khi dùng kính lúp kết hợp điện thoại (ATM4 [B] &amp; ATM6 [B]):</strong>
+        <ul style="margin:6px 0 0; padding-left:20px;">
+          <li><strong>ATM4 [B]:</strong> Đặt mẫu vật dưới ánh sáng dịu; <strong>tuyệt đối không hướng kính lúp về phía Mặt Trời hay đèn chiếu mạnh</strong> rồi nhìn bằng mắt hoặc đặt sát ống kính camera điện thoại (nguy cơ bỏng võng mạc và cháy cảm biến). Không tải app kính lúp không rõ nguồn gốc chứa mã độc.</li>
+          <li><strong>ATM6 [B]:</strong> Ảnh chụp minh chứng phải do chính nhóm tự chụp (không lấy ảnh trên mạng hay của nhóm khác), ghi rõ tên thành viên phụ trách và chỉ chụp mẫu vật – <strong>không chụp lộ gương mặt/thông tin cá nhân</strong> của bạn.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC III: TIẾT 2 – QUY TRÌNH VẼ SƠ ĐỒ TỈ LỆ & KIỂM CHỨNG MÔ PHỎNG [5.3.TC2a] -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="3" id="sec-3">
+    <div class="sec-header t2">
+      <h2>📏 TIẾT 2 – III. VẼ SƠ ĐỒ TỈ LỆ GIẢI BÀI TẬP THẤU KÍNH</h2>
+      <span class="sec-badge">SGK Trang 51–52 • [5.3.TC2a] • ATM4</span>
+    </div>
+    <div class="sec-body">
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>💡 Khởi động Tiết 2 (Đặt vấn đề chọn tỉ lệ xích):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“Một ngọn nến cao 10 cm đặt cách thấu kính hội tụ 30 cm, tiêu cự f = 20 cm. Nếu vẽ đúng kích thước thật lên vở ô li (rộng khoảng 17 cm) thì có vẽ vừa trang vở không? Ta phải làm thế nào để vẽ chính xác lên trang vở và xác định được vị trí, chiều cao ảnh?”</p>
+        <div class="sgk-answer">
+          Không thể vẽ đúng kích thước thật vì kích thước 30 cm (và ảnh ở tận 60 cm) vượt xa chiều rộng trang vở! Ta cần <strong>chọn tỉ lệ xích thích hợp</strong> (ví dụ: 1 cm trên giấy ô li ứng với 10 cm ngoài thực tế) để thu nhỏ sơ đồ chính xác lên trang vở, sau đó đo trên hình rồi nhân lại với tỉ lệ xích.
+        </div>
+      </div>
+
+      <div class="sub-title">Quy trình 3 bước vẽ sơ đồ theo tỉ lệ xích (SGK trang 51–52)</div>
+      <div class="board-box">
+        <ul>
+          <li><strong>Bước 1 – Chọn tỉ lệ xích thích hợp:</strong> Có thể chọn chung một tỉ lệ cho cả hai phương, hoặc chọn <strong>2 tỉ lệ riêng rõ ràng</strong> cho phương trục chính (ngang) và phương vuông góc trục chính (đứng) khi vật quá nhỏ so với tiêu cự (ví dụ vật cao 2 mm, <i>f</i> = 5 cm).</li>
+          <li><strong>Bước 2 – Vẽ sơ đồ tạo ảnh đúng tỉ lệ:</strong> Đặt thấu kính hội tụ, xác định đúng hai tiêu điểm <i>F</i>, <i>F'</i> đối xứng qua <i>O</i> và vật <i>AB</i> theo số ô li đã quy đổi. Dùng 2 tia sáng đặc biệt (tia qua <i>O</i> truyền thẳng; tia song song trục chính cho tia ló qua <i>F'</i>) để dựng ảnh <i>A'B'</i> (nét liền nếu ảnh thật, nét đứt nếu ảnh ảo).</li>
+          <li><strong>Bước 3 – Đo trực tiếp &amp; Quy đổi kết quả:</strong> Dùng thước kẻ đo độ dài <i>OA'</i> và <i>A'B'</i> trên hình vẽ, nhân với tỉ lệ xích tương ứng để suy ra vị trí <i>d'</i> và chiều cao thực tế <i>h'</i> (có thể kiểm chứng bằng <strong>tam giác đồng dạng</strong> hoặc <strong>phần mềm mô phỏng quang học [5.3.TC2a]</strong>).</li>
+        </ul>
+      </div>
+
+      <!-- SIÊU PHÒNG VẼ SƠ ĐỒ TỈ LỆ TRÊN GIẤY Ô LI (CHỨA ĐỦ BÀI VÍ DỤ + BÀI 1 + BÀI 2 KHBD) -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">📐 Thí nghiệm ảo 3: Phòng vẽ Sơ đồ tỉ lệ trên Giấy Ô Li &amp; Kiểm chứng Mô phỏng [5.3.TC2a]</div>
+        </div>
+
+        <div class="lab-controls">
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600;">Chọn bài toán chuẩn KHBD:</span>
+          <button class="lab-btn active" id="btnP0" onclick="loadProblem(0, this)">📘 Bài Ví dụ (f=12, d=18, h=2 cm)</button>
+          <button class="lab-btn" id="btnP1" onclick="loadProblem(1, this)">📝 Phiếu HT2 – Bài 1 (f=10, d=15, h=2 cm)</button>
+          <button class="lab-btn gold-btn" id="btnP2" onclick="loadProblem(2, this)">🔍 Phiếu HT2 – Bài 2 (Kính 5×: f=5, d=3 cm, h=2 mm)</button>
+          <button class="lab-btn" id="btnP3" onclick="loadProblem(3, this)">🎛️ Tùy chỉnh tự do</button>
+        </div>
+
+        <div class="lab-controls">
+          <span style="font-size:0.86em; color:#94a3b8; font-weight:600;">Trình diễn từng bước vẽ:</span>
+          <button class="lab-btn" id="btnS1" onclick="setDrawStep(1)">Bước 1: Trục, F, F' &amp; Vật AB</button>
+          <button class="lab-btn" id="btnS2" onclick="setDrawStep(2)">Bước 2: Tia 1 (// Δ → F')</button>
+          <button class="lab-btn" id="btnS3" onclick="setDrawStep(3)">Bước 3: Tia 2 (Qua O)</button>
+          <button class="lab-btn active" id="btnS4" onclick="setDrawStep(4)">Bước 4: Dựng ảnh A'B' &amp; Đo kết quả</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvasGridPaper" width="900" height="420"></canvas>
+        </div>
+
+        <div class="slider-grid" id="customSliders">
+          <div class="slider-item">
+            <label>Tiêu cự thấu kính f: <span class="val" id="valP3F">12 cm</span></label>
+            <input type="range" id="slP3F" min="4" max="20" step="1" value="12" oninput="onCustomChange()">
+          </div>
+          <div class="slider-item">
+            <label>Khoảng cách vật d: <span class="val" id="valP3D">18 cm</span></label>
+            <input type="range" id="slP3D" min="2" max="36" step="1" value="18" oninput="onCustomChange()">
+          </div>
+          <div class="slider-item">
+            <label>Chiều cao vật h: <span class="val" id="valP3H">2,0 cm</span></label>
+            <input type="range" id="slP3H" min="1" max="5" step="0.5" value="2" oninput="onCustomChange()">
+          </div>
+        </div>
+
+        <div class="lab-readout">
+          <div class="readout-card"><div class="lbl">Tỉ lệ xích giấy ô li (1 ô = 1 cm)</div><div class="num warn" id="roPScale">Ngang 1:6 | Đứng 1:1</div></div>
+          <div class="readout-card"><div class="lbl">Đo trên giấy ô li</div><div class="num" id="roPGrid">OA' = 6,0 ô | A'B' = 4,0 ô</div></div>
+          <div class="readout-card"><div class="lbl">Vị trí ảnh thực tế (d')</div><div class="num good" id="roPDp">36,0 cm (Ảnh thật)</div></div>
+          <div class="readout-card"><div class="lbl">Chiều cao ảnh thực tế (h')</div><div class="num good" id="roPHp">4,0 cm (Ngược chiều)</div></div>
+        </div>
+        <div class="lab-caption" id="capGridPaper">
+          Bài Ví dụ (f = 12 cm, d = 18 cm, h = 2 cm): Trên giấy ô li đo được OA' = 6 ô (× 6 = 36 cm) và A'B' = 4 ô (× 1 = 4 cm). Khớp 100% kiểm chứng tam giác đồng dạng!
+        </div>
+      </div>
+
+      <!-- LỜI GIẢI CHI TIẾT BÀI TOÁN VÍ DỤ -->
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>📘 Bài toán Ví dụ mẫu (Mục III – Kiểm chứng hình học &amp; mô phỏng):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“Đặt vật sáng AB cao h = 2 cm vuông góc với trục chính của thấu kính hội tụ có tiêu cự f = 12 cm, cách thấu kính d = 18 cm. Hãy vẽ sơ đồ tỉ lệ để xác định vị trí và chiều cao ảnh A'B'.”</p>
+        <div class="sgk-answer">
+          <ul>
+            <li><strong>Bước 1 (Chọn tỉ lệ xích):</strong> Theo trục chính: 1 cm trên vở ứng với 6 cm thực tế (vẽ <i>OF</i> = <i>OF'</i> = 2 cm, <i>OA</i> = 3 cm). Theo phương vuông góc trục chính: 1 cm trên vở ứng với 1 cm thực tế (vẽ <i>AB</i> = 2 cm).</li>
+            <li><strong>Bước 2 (Vẽ hình):</strong> Dựng ảnh <i>A'B'</i> bằng tia <i>BI</i> ∥ Δ (lớ ra qua <i>F'</i>) và tia <i>BO</i> truyền thẳng (xem phòng vẽ giấy ô li phía trên).</li>
+            <li><strong>Bước 3 (Đo &amp; kiểm chứng tam giác đồng dạng):</strong>
+              <ul>
+                <li>Đo trực tiếp trên vở ô li: <i>OA'</i> = 6 cm ⇒ <strong><i>d'</i> = 6 × 6 = 36 cm</strong>; <i>A'B'</i> = 4 cm ⇒ <strong><i>h'</i> = 4 × 1 = 4 cm</strong>.</li>
+                <li><em>Kiểm chứng bằng hình học:</em> Xét Δ<i>OAB</i> ∼ Δ<i>OA'B'</i> và Δ<i>F'OI</i> ∼ Δ<i>F'A'B'</i> (với <i>OI</i> = <i>AB</i>):
+                  <span class="frac"><span class="num"><i>OA'</i></span><span class="den"><i>OA</i></span></span> = <span class="frac"><span class="num"><i>A'B'</i></span><span class="den"><i>AB</i></span></span> = <span class="frac"><span class="num"><i>OA'</i> − <i>OF'</i></span><span class="den"><i>OF'</i></span></span>
+                  ⇒ <span class="frac"><span class="num"><i>d'</i></span><span class="den">18</span></span> = <span class="frac"><span class="num"><i>d'</i> − 12</span><span class="den">12</span></span>
+                  ⇒ 12<i>d'</i> = 18<i>d'</i> − 216 ⇒ <strong><i>d'</i> = 36 cm</strong> và <strong><i>h'</i> = 2 × <span class="frac"><span class="num">36</span><span class="den">18</span></span> = 4 cm</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC IV: LUYỆN TẬP – PHIẾU HỌC TẬP SỐ 2, ĐẤU TRƯỜNG 6 CÂU & HSKT -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="4" id="sec-4">
+    <div class="sec-header t2">
+      <h2>🏆 HOẠT ĐỘNG 3: LUYỆN TẬP – BÀI TẬP THẤU KÍNH &amp; ĐẤU TRƯỜNG 6 CÂU</h2>
+      <span class="sec-badge">Chuẩn KHBD • 18 phút</span>
+    </div>
+    <div class="sec-body">
+      <div class="sub-title">Phần A – Giải bài tập tự luận (Phiếu học tập số 2)</div>
+
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>📝 Bài 1 (Ảnh thật – d &gt; f):</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-reveal" style="background:#0d9488;" onclick="jumpToGridProblem(1)">📐 Xem trên Giấy ô li</button>
+            <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+          </div>
+        </div>
+        <p class="sgk-q-text">“Vật sáng AB cao 2 cm đặt vuông góc với trục chính của thấu kính hội tụ có tiêu cự f = 10 cm, cách thấu kính d = 15 cm. Hãy vẽ sơ đồ theo tỉ lệ xích thích hợp để xác định tính chất, vị trí và chiều cao của ảnh A'B'.”</p>
+        <div class="sgk-answer">
+          <ul>
+            <li><strong>Tỉ lệ xích gợi ý:</strong> Trục chính 1 cm : 5 cm (vẽ <i>OF</i> = <i>OF'</i> = 2 cm, <i>OA</i> = 3 cm); phương thẳng đứng 1 cm : 1 cm (vẽ <i>AB</i> = 2 cm).</li>
+            <li><strong>Kết quả đo &amp; tính kiểm chứng:</strong>
+              <ul>
+                <li>Từ Δ<i>OAB</i> ∼ Δ<i>OA'B'</i> và Δ<i>F'OI</i> ∼ Δ<i>F'A'B'</i>: <span class="frac"><span class="num"><i>d'</i></span><span class="den">15</span></span> = <span class="frac"><span class="num"><i>d'</i> − 10</span><span class="den">10</span></span> ⇒ 10<i>d'</i> = 15<i>d'</i> − 150 ⇒ <strong><i>d'</i> = 30 cm</strong> (trên hình đo được <i>OA'</i> = 6 cm).</li>
+                <li>Chiều cao ảnh: <i>h'</i> = <i>h</i> · <span class="frac"><span class="num"><i>d'</i></span><span class="den"><i>d</i></span></span> = 2 · <span class="frac"><span class="num">30</span><span class="den">15</span></span> = <strong>4 cm</strong> (trên hình đo được <i>A'B'</i> = 4 cm).</li>
+              </ul>
+            </li>
+            <li><strong>Kết luận:</strong> Ảnh <i>A'B'</i> là <strong>ảnh thật, ngược chiều, lớn hơn vật</strong>, cách thấu kính <strong>30 cm</strong> và cao <strong>4 cm</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>📝 Bài 2 (Kính lúp – Ảnh ảo d &lt; f):</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-reveal" style="background:#d97706;" onclick="jumpToGridProblem(2)">📐 Xem trên Giấy ô li</button>
+            <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+          </div>
+        </div>
+        <p class="sgk-q-text">“Dùng một kính lúp có ghi 5× để quan sát một vật nhỏ AB cao 2 mm đặt cách kính d = 3 cm. a) Tính tiêu cự f của kính lúp. b) Vẽ sơ đồ tỉ lệ để xác định vị trí và chiều cao ảnh A'B'.”</p>
+        <div class="sgk-answer">
+          <ul>
+            <li><strong>a) Tiêu cự của kính lúp:</strong> <i>f</i> = <span class="frac"><span class="num">25</span><span class="den"><i>G</i></span></span> = <span class="frac"><span class="num">25</span><span class="den">5</span></span> = <strong>5 cm</strong>.</li>
+            <li><strong>b) Sơ đồ tỉ lệ &amp; kết quả:</strong> Vì <i>d</i> = 3 cm &lt; <i>f</i> = 5 cm nên ảnh là <strong>ảnh ảo</strong> (vẽ mũi tên nét đứt). Chọn tỉ lệ trục chính 1 cm : 1 cm (<i>OF</i> = 5 cm, <i>OA</i> = 3 cm); phương thẳng đứng 1 cm : 1 mm (<i>AB</i> = 2 cm).
+              <ul>
+                <li>Từ Δ<i>OAB</i> ∼ Δ<i>OA'B'</i> và Δ<i>F'OI</i> ∼ Δ<i>F'A'B'</i>: <span class="frac"><span class="num"><i>d'</i></span><span class="den">3</span></span> = <span class="frac"><span class="num"><i>d'</i> + 5</span><span class="den">5</span></span> ⇒ 5<i>d'</i> = 3<i>d'</i> + 15 ⇒ 2<i>d'</i> = 15 ⇒ <strong><i>d'</i> = 7,5 cm</strong> (nằm cùng phía vật).</li>
+                <li>Chiều cao ảnh: <i>h'</i> = 2 · <span class="frac"><span class="num">7,5</span><span class="den">3</span></span> = <strong>5 mm</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>Kết luận:</strong> Ảnh <i>A'B'</i> là <strong>ảnh ảo, cùng chiều, lớn hơn vật</strong>, cách kính lúp <strong>7,5 cm</strong> và cao <strong>5 mm</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-title">Phần B – Đấu trường 6 câu hỏi trắc nghiệm củng cố toàn Bài 10</div>
+      <div class="arena-bar">
+        <div>
+          <strong>⚡ ĐẤU TRƯỜNG BÀI 10: KÍNH LÚP &amp; BÀI TẬP THẤU KÍNH</strong>
+          <div style="font-size:0.85em; color:#cbd5e1;">Hoàn thành 6 câu hỏi trọng tâm (Biết – Hiểu – Vận dụng – ATM4 &amp; ATM6)</div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <span>⏱️ Thời gian: <strong id="arenaTimer" style="color:#fde047;">00:00</strong></span>
+          <span>🎯 Điểm: <strong id="arenaScore" style="color:#4ade80;">0 / 6</strong></span>
+          <button class="lab-btn gold-btn" onclick="resetArena()">🔄 Làm lại Đấu trường</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="arenaProgress"></div></div>
+      </div>
+
+      <div id="arenaContainer">
+        <div class="q-card arena-q" data-ans="1" data-exp="Kính lúp là một thấu kính hội tụ có tiêu cự ngắn (cỡ vài cm), dùng để quan sát các vật nhỏ.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 1. Kính lúp là một dụng cụ quang học có cấu tạo gồm:</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. một thấu kính phân kì có tiêu cự ngắn.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. một thấu kính hội tụ có tiêu cự ngắn (cỡ vài cm).</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. một gương phẳng có khung tay cầm.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. một thấu kính hội tụ có tiêu cự rất dài (hàng mét).</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="2" data-exp="Áp dụng công thức G = 25 / f (với f tính bằng cm): f = 25 / G = 25 / 10 = 2,5 cm.">
+          <div class="q-stem"><span class="q-level hieu">Hiểu</span>Câu 2. Trên vành một chiếc kính lúp có ghi 10×. Tiêu cự của kính lúp này là:</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. 25 cm.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. 10 cm.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. 2,5 cm.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. 5 cm.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="0" data-exp="Để quan sát ảnh ảo phóng to cùng chiều qua kính lúp, vật phải đặt trong khoảng tiêu cự (từ quang tâm O đến tiêu điểm chính F, tức d < f).">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 3. Khi quan sát một vật nhỏ qua kính lúp, ta phải đặt vật ở vị trí nào so với kính?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. Trong khoảng từ quang tâm O đến tiêu điểm chính F (d &lt; f).</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. Ngoài khoảng tiêu cự (d &gt; f).</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. Tại vị trí d = 2f.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. Càng xa kính lúp càng tốt.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="2" data-exp="Khi đặt vật trong khoảng tiêu cự (d < f) của thấu kính hội tụ (kính lúp), ảnh thu được luôn là ảnh ảo, cùng chiều và lớn hơn vật.">
+          <div class="q-stem"><span class="q-level">Biết</span>Câu 4. Ảnh của một vật nhỏ tạo bởi kính lúp khi đặt vật trong khoảng tiêu cự có đặc điểm là:</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. ảnh thật, ngược chiều, lớn hơn vật.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. ảnh ảo, cùng chiều, nhỏ hơn vật.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. ảnh ảo, cùng chiều, lớn hơn vật.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. ảnh thật, cùng chiều, lớn hơn vật.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="2" data-exp="Theo Bài 1 Phiếu HT số 2: d'/15 = (d' - 10)/10 ⇒ 10d' = 15d' - 150 ⇒ d' = 30 cm.">
+          <div class="q-stem"><span class="q-level vd">Vận dụng</span>Câu 5. Một vật sáng đặt cách thấu kính hội tụ có tiêu cự f = 10 cm một khoảng d = 15 cm. Ảnh thu được có vị trí cách thấu kính là:</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. 15 cm.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. 20 cm.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. 30 cm.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. 10 cm.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="q-card arena-q" data-ans="2" data-exp="Đúng nguyên tắc ATM4 (ánh sáng dịu bảo vệ mắt/camera, dùng PhET chính thống) và ATM6 (tự chụp ảnh trung thực, không sao chép nhóm khác).">
+          <div class="q-stem"><span class="q-level hieu">NLS – ATM</span>Câu 6. Việc làm nào sau đây tuân thủ đúng quy tắc an toàn quang học và an toàn mạng (ATM4, ATM6) khi dùng kính lúp kết hợp điện thoại thông minh?</div>
+          <div class="options-grid">
+            <button class="opt-btn" onclick="checkArena(this,0)">A. Dùng kính lúp hội tụ ánh sáng Mặt Trời chiếu thẳng vào ống kính camera điện thoại để chụp ảnh sáng hơn.</button>
+            <button class="opt-btn" onclick="checkArena(this,1)">B. Tải ứng dụng mô phỏng kính lúp từ một đường link quảng cáo không rõ nguồn gốc.</button>
+            <button class="opt-btn" onclick="checkArena(this,2)">C. Đặt mẫu vật dưới ánh sáng dịu, tự chụp ảnh phóng đại qua kính lúp và kiểm chứng bài tập trên trang PhET chính thống.</button>
+            <button class="opt-btn" onclick="checkArena(this,3)">D. Lấy ảnh chụp của nhóm khác sửa tên thành nhóm mình rồi nộp lên lớp.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+
+      <!-- GÓC HÒA NHẬP HSKT LỚP 9E3 (2 CÂU HÌNH ẢNH TỐI GIẢN) -->
+      <div class="hskt-box" style="margin-top:18px;">
+        <strong>💙 Phiếu hình ảnh tối giản dành riêng cho học sinh hòa nhập (Lớp 9E3):</strong>
+        <p style="margin:6px 0;"><strong>Câu 1:</strong> Em hãy bấm chọn vào hình <strong>Chiếc kính lúp</strong>:</p>
+        <div class="hskt-cards">
+          <div class="hskt-choice" onclick="checkHskt(this, true, 'hsktFb1')">
+            <svg width="86" height="80" viewBox="0 0 86 80">
+              <circle cx="34" cy="30" r="21" fill="#bae6fd" stroke="#0f4c81" stroke-width="4"/>
+              <line x1="50" y1="46" x2="72" y2="68" stroke="#92400e" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <div><strong>Hình A</strong> (Kính lúp có tay cầm)</div>
+          </div>
+          <div class="hskt-choice" onclick="checkHskt(this, false, 'hsktFb1')">
+            <svg width="86" height="80" viewBox="0 0 86 80">
+              <rect x="18" y="18" width="50" height="44" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+              <line x1="26" y1="28" x2="60" y2="28" stroke="#64748b" stroke-width="2"/>
+              <line x1="26" y1="40" x2="60" y2="40" stroke="#64748b" stroke-width="2"/>
+            </svg>
+            <div><strong>Hình B</strong> (Quyển sổ ghi chép)</div>
+          </div>
+        </div>
+        <div id="hsktFb1" style="margin-top:8px; font-weight:700;"></div>
+
+        <p style="margin:12px 0 6px;"><strong>Câu 2:</strong> Em hãy bấm chọn vào hình <strong>Dòng chữ phóng to cùng chiều khi soi kính lúp</strong>:</p>
+        <div class="hskt-cards">
+          <div class="hskt-choice" onclick="checkHskt(this, true, 'hsktFb2')">
+            <svg width="110" height="72" viewBox="0 0 110 72">
+              <circle cx="55" cy="36" r="30" fill="#fef9c3" stroke="#0284c7" stroke-width="3"/>
+              <text x="55" y="45" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f4c81">ABC</text>
+            </svg>
+            <div><strong>Hình A</strong> (Chữ to lên, cùng chiều)</div>
+          </div>
+          <div class="hskt-choice" onclick="checkHskt(this, false, 'hsktFb2')">
+            <svg width="110" height="72" viewBox="0 0 110 72">
+              <circle cx="55" cy="36" r="30" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+              <text x="55" y="40" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569" transform="rotate(180 55 36)">ABC</text>
+            </svg>
+            <div><strong>Hình B</strong> (Chữ nhỏ đi, lộn ngược)</div>
+          </div>
+        </div>
+        <div id="hsktFb2" style="margin-top:8px; font-weight:700;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MỤC V: VẬN DỤNG & TƯ VẤN CHỌN KÍNH LÚP THỰC TIỄN -->
+  <!-- ===================================================================== -->
+  <section class="lesson-section" data-sec="5" id="sec-5">
+    <div class="sec-header">
+      <h2>🌟 HOẠT ĐỘNG 4: VẬN DỤNG THỰC TIỄN &amp; NHIỆM VỤ VỀ NHÀ</h2>
+      <span class="sec-badge">7 phút &amp; Chuẩn bị Ôn tập HKI</span>
+    </div>
+    <div class="sec-body">
+      <div class="sgk-qa">
+        <div class="sgk-q-title">
+          <span>💬 Tình huống tư vấn thực tiễn (Hoạt động 4 KHBD):</span>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Xem đáp án</button>
+        </div>
+        <p class="sgk-q-text">“Ông nội cần một kính lúp để đọc báo chữ nhỏ, còn chú thợ sửa đồng hồ cần kính lúp để soi bánh răng siêu nhỏ. Nếu cửa hàng có hai loại kính lúp ghi 3× và 10×, em sẽ tư vấn chọn loại nào cho mỗi người? Vì sao?”</p>
+        <div class="sgk-answer">
+          <ul>
+            <li><strong>Ông nội đọc báo → Chọn kính 3×</strong> (tiêu cự <i>f</i> = 25 / 3 ≈ <strong>8,3 cm</strong>): Có tiêu cự vừa phải nên <strong>khoảng đặt kính thoải mái</strong> (không phải dí sát trang báo) và <strong>trường nhìn rộng</strong> (đọc liền được nhiều chữ cùng lúc).</li>
+            <li><strong>Chú thợ sửa đồng hồ → Chọn kính 10×</strong> (tiêu cự <i>f</i> = 25 / 10 = <strong>2,5 cm</strong>): Số bội giác lớn giúp <strong>phóng đại cực mạnh</strong> để nhìn rõ từng bánh răng, ốc vít siêu nhỏ (dù phải đặt sát vật và trường nhìn hẹp hơn).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- THÍ NGHIỆM ẢO 4: SO SÁNH TRƯỜNG NHÌN KÍNH 3× ĐỌC BÁO vs KÍNH 10× SỬA ĐỒNG HỒ -->
+      <div class="lab-panel">
+        <div class="lab-head">
+          <div class="lab-title">⚖️ Trực quan so sánh: Kính lúp 3× (f ≈ 8,3 cm) vs Kính lúp 10× (f = 2,5 cm) trong thực tế</div>
+        </div>
+        <div class="lab-controls">
+          <button class="lab-btn active" id="btnCompGood" onclick="setCompMode('good')">✅ Chọn ĐÚNG nhu cầu (Ông nội 3× | Thợ đồng hồ 10×)</button>
+          <button class="lab-btn warn-btn" id="btnCompSwap" onclick="setCompMode('swap')">🔄 Thử đổi ngược (Ông nội 10× | Thợ đồng hồ 3×)</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasCompare" width="900" height="300"></canvas>
+        </div>
+        <div class="lab-caption" id="capCompare">
+          Chọn đúng kính giúp ông nội đọc báo thoải mái cả dòng chữ (3×, trường nhìn rộng) và chú thợ nhìn sắc nét từng răng bánh răng nhỏ (10×, phóng đại mạnh)!
+        </div>
+      </div>
+
+      <div class="nls-atm-box">
+        <strong>📌 Nhiệm vụ về nhà &amp; Chuẩn bị Tiết Ôn tập cuối học kì I (Tiết L25):</strong>
+        <ul style="margin:6px 0 0; padding-left:20px;">
+          <li><strong>Hoàn thiện sản phẩm số <code>[3.1.TC2a]</code>:</strong> Nộp thẻ ảnh phóng đại mẫu vật qua kính lúp (ghi rõ <i>G</i>, <i>f</i>, <i>d</i> &lt; <i>f</i> và phân công nhóm trung thực đúng chuẩn <code>ATM4</code>, <code>ATM6</code>) lên không gian học tập chung của lớp.</li>
+          <li><strong>Học sinh hòa nhập (Lớp 9E3):</strong> Cùng người thân dùng kính lúp (hoặc chế độ phóng to chữ trên điện thoại) đọc 01 dòng chữ nhỏ trên nhãn hộp thực phẩm/thuốc tại nhà.</li>
+          <li><strong>Ôn tập cuối Học kì I:</strong> Hệ thống hóa kiến thức trọng tâm <strong>Chương I (Năng lượng cơ học)</strong>, <strong>Chương II (Ánh sáng)</strong> để chuẩn bị cho Tiết L25.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- THANH CHUYỂN SLIDE (CHỈ HIỆN KHI BẬT CHẾ ĐỘ TỪNG MỤC) -->
+  <div class="slide-nav-footer">
+    <button class="btn-reveal" onclick="stepSlide(-1)">⬅️ Mục trước</button>
+    <strong id="slideIndicator" style="color:#0f4c81;">Mục 1 / 6: Khởi động</strong>
+    <button class="btn-reveal" onclick="stepSlide(1)">Mục tiếp theo ➡️</button>
+  </div>
+
+  <footer class="site-footer">
+    Bài giảng điện tử tương tác KHTN 9 (Kết nối tri thức với cuộc sống) • Bài 10: Kính lúp. Bài tập thấu kính • Tổ KHTN – Công nghệ, Trường THCS Ninh Hòa
+  </footer>
+</main>
+
+<!-- ===== MODAL KHO TƯ LIỆU & VIDEO BÀI GIẢNG ===== -->
+<div class="modal-backdrop" id="resourceModal" onclick="if(event.target===this) closeResourceModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h3 style="margin:0; color:#0f4c81;">🎬 Kho Tư Liệu &amp; Video Bài Giảng — Bài 10</h3>
+        <div style="font-size:0.84em; color:#64748b;">Tự động lưu trên trình duyệt • Có nút đóng gói thành file HTML mới mang đi mọi máy tính</div>
+      </div>
+      <button class="modal-close" onclick="closeResourceModal()">✕</button>
+    </div>
+
+    <!-- Trình phát YouTube tích hợp -->
+    <div class="yt-player-wrap" id="ytPlayerWrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+        <strong id="ytPlayerTitle">Đang phát video...</strong>
+        <div style="display:flex; gap:8px;">
+          <a id="ytExternalLink" href="#" target="_blank" rel="noopener" class="nav-btn" style="padding:4px 10px;">↗️ Mở trực tiếp trên YouTube</a>
+          <button class="lab-btn" onclick="closeYtPlayer()">Đóng trình phát</button>
+        </div>
+      </div>
+      <iframe id="ytIframe" class="yt-frame" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+
+    <!-- Khu vực 1: Video YouTube -->
+    <div class="sub-title" style="margin-top:4px;">1. Thêm Video YouTube mới vào bài giảng (<span id="vidCount">0</span> video)</div>
+    <div class="res-form">
+      <input type="text" id="vidTitle" placeholder="Tên gợi nhớ (VD: Kính lúp & Cách vẽ sơ đồ tỉ lệ)">
+      <input type="text" id="vidUrl" placeholder="Dán đường link YouTube (https://youtu.be/...)">
+      <button class="btn-reveal" style="background:#dc2626;" onclick="addVideoItem()">+ Lưu video</button>
+    </div>
+    <div class="res-list" id="videoList"></div>
+
+    <!-- Khu vực 2: Link Trang web bất kỳ -->
+    <div class="sub-title">2. Thêm Link Trang Web bất kỳ (PhET, Phòng thí nghiệm ảo, Azota...) (<span id="webCount">0</span> trang web)</div>
+    <div class="res-form">
+      <input type="text" id="webTitle" placeholder="Tên gợi nhớ (VD: Mô phỏng PhET Quang hình học)">
+      <input type="text" id="webUrl" placeholder="Dán địa chỉ URL trang web (https://...)">
+      <button class="btn-reveal" style="background:#0284c7;" onclick="addWebItem()">+ Lưu web</button>
+    </div>
+    <div class="res-list" id="webList"></div>
+
+    <!-- Nút đóng gói mang đi mọi máy -->
+    <div style="margin-top:16px; padding-top:14px; border-top:2px dashed #cbd5e1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="font-size:0.86em; color:#475569;">
+        💡 Sau khi thêm link video/web riêng của thầy, bấm nút bên phải để tải về file <code>.html</code> đã <strong>nhúng cứng 100% link</strong> mang sang máy khác dạy không bị mất!
+      </div>
+      <button class="btn-reveal" style="background:linear-gradient(90deg,#0d9488,#0284c7); padding:9px 16px;" onclick="exportPackagedHtml()">
+        💾 Lưu thành file HTML mới (Mang đi mọi máy)
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   1. DỮ LIỆU TƯ LIỆU MẶC ĐỊNH (NHÚNG CỨNG TRONG FILE HTML)
+   ========================================================================= */
+const DEFAULT_RESOURCES = /*__EMBEDDED_RESOURCES_START__*/{
+  "videos": [
+    { "title": "Bài 10: Kính lúp và cách quan sát vật nhỏ (KHTN 9 KNTT)", "url": "https://www.youtube.com/results?search_query=k%C3%ADnh+l%C3%BAp+b%C3%A0i+t%E1%BA%ADp+th%E1%BA%A5u+k%C3%ADnh+khtn+9+kntt" },
+    { "title": "Hướng dẫn vẽ sơ đồ tỉ lệ giải bài tập thấu kính hội tụ", "url": "https://www.youtube.com/results?search_query=v%E1%BA%BD+s%C6%A1+%C4%91%E1%BB%93+t%E1%BB%89+l%E1%BB%87+th%E1%BA%A5u+k%C3%ADnh+h%E1%BB%99i+t%E1%BB%A5+khtn+9" },
+    { "title": "Kênh bài giảng KHTN – Công nghệ (@khtncn)", "url": "https://www.youtube.com/@khtncn" }
+  ],
+  "webs": [
+    { "title": "PhET Interactive Simulations – Quang hình học (Geometric Optics)", "url": "https://phet.colorado.edu/vi/simulations/geometric-optics" },
+    { "title": "Phòng thí nghiệm quang học ảo – Thầy Thọ C2", "url": "https://thaythoc2.github.io/vatly9" },
+    { "title": "Canva – Tạo thẻ báo cáo ảnh phóng đại qua kính lúp [3.1.TC2a]", "url": "https://www.canva.com" },
+    { "title": "Azota – Luyện tập & kiểm tra trực tuyến", "url": "https://azota.vn" }
+  ]
+}/*__EMBEDDED_RESOURCES_END__*/;
+
+const STORAGE_KEY = 'bai10_khtn9_resources_v1';
+let resources = loadResources();
+
+function loadResources() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.videos) && Array.isArray(parsed.webs)) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_RESOURCES));
+}
+function saveResources() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(resources)); } catch (e) {}
+  renderResources();
+}
+
+/* =========================================================================
+   2. ĐIỀU HƯỚNG TRÌNH CHIẾU, CỠ CHỮ, ĐÁP ÁN & ÂM THANH
+   ========================================================================= */
+let currentSlide = 0;
+let isSlideMode = false;
+let fontScale = 1;
+let allAnsOpen = false;
+const slideNames = ['Khởi động', 'I. Cấu tạo & Số bội giác G', 'II. Cách dùng kính lúp', 'III. Sơ đồ tỉ lệ (Tiết 2)', 'Luyện tập & Đấu trường 6 câu', 'Vận dụng thực tiễn'];
+
+function goSection(idx) {
+  currentSlide = idx;
+  document.querySelectorAll('.topbar .nav-btn[onclick^="goSection"]').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  if (isSlideMode) {
+    document.querySelectorAll('.lesson-section').forEach((s, i) => {
+      s.classList.toggle('slide-active', i === idx);
+    });
+    document.getElementById('slideIndicator').textContent = `Mục ${idx + 1} / 6: ${slideNames[idx]}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    const el = document.getElementById('sec-' + idx);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+}
+
+function toggleSlideMode() {
+  isSlideMode = !isSlideMode;
+  document.body.classList.toggle('slide-mode', isSlideMode);
+  document.getElementById('btnModeToggle').textContent = isSlideMode ? '📜 Xem toàn bài' : '🎞️ Chế độ Từng mục';
+  if (isSlideMode) goSection(currentSlide);
+}
+
+function stepSlide(delta) {
+  goSection(Math.max(0, Math.min(5, currentSlide + delta)));
+}
+
+function changeFont(delta) {
+  fontScale = Math.max(0.85, Math.min(1.45, +(fontScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function toggleAnswer(btn) {
+  const box = btn.closest('.sgk-qa').querySelector('.sgk-answer');
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? 'Ẩn đáp án' : 'Xem đáp án';
+}
+
+function toggleAllAnswers() {
+  allAnsOpen = !allAnsOpen;
+  document.querySelectorAll('.sgk-qa').forEach(qa => {
+    const ans = qa.querySelector('.sgk-answer');
+    const btn = qa.querySelector('.btn-reveal:last-of-type');
+    if (ans) ans.classList.toggle('open', allAnsOpen);
+    if (btn && (btn.textContent === 'Xem đáp án' || btn.textContent === 'Ẩn đáp án')) {
+      btn.textContent = allAnsOpen ? 'Ẩn đáp án' : 'Xem đáp án';
+    }
+  });
+  document.getElementById('btnAllAns').textContent = allAnsOpen ? '🙈 Ẩn hết đáp án' : '👁️ Mở hết đáp án';
+}
+
+let audioCtx = null;
+function playTone(ok) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (ok) {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.09);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.29);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(175, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.29);
+    }
+  } catch (e) {}
+}
+
+/* =========================================================================
+   3. CANVAS HELPER FUNCTIONS (TIA LASER PHÁT SÁNG 3 LỚP – CÙNG MÀU TRƯỚC & SAU TK)
+   ========================================================================= */
+function drawDarkGrid(ctx, w, h) {
+  ctx.fillStyle = '#060b16';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= w; x += 30) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 0; y <= h; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+}
+
+function drawGlowRay(ctx, x1, y1, x2, y2, color, width = 2.4, dashed = false) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  if (dashed) {
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.restore();
+    return;
+  }
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = 0.22;
+  ctx.lineWidth = width + 6.5;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.globalAlpha = 0.88;
+  ctx.lineWidth = width + 1.2;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.strokeStyle = '#ffffff';
+  ctx.globalAlpha = 0.72;
+  ctx.lineWidth = Math.max(1, width * 0.4);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.restore();
+}
+
+function drawMidArrow(ctx, x1, y1, x2, y2, color = '#fde047', t = 0.52) {
+  const mx = x1 + (x2 - x1) * t;
+  const my = y1 + (y2 - y1) * t;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.translate(mx, my);
+  ctx.rotate(ang);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(7, 0); ctx.lineTo(-5, -4.5); ctx.lineTo(-3, 0); ctx.lineTo(-5, 4.5);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function drawGlassLens(ctx, cx, cy, halfH, halfW = 16) {
+  ctx.save();
+  const grad = ctx.createLinearGradient(cx - halfW, cy, cx + halfW, cy);
+  grad.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+  grad.addColorStop(0.5, 'rgba(186, 230, 253, 0.55)');
+  grad.addColorStop(1, 'rgba(56, 189, 248, 0.22)');
+  ctx.fillStyle = grad;
+  ctx.strokeStyle = '#7dd3fc';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - halfH);
+  ctx.quadraticCurveTo(cx + halfW * 1.45, cy, cx, cy + halfH);
+  ctx.quadraticCurveTo(cx - halfW * 1.45, cy, cx, cy - halfH);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+function drawSymbolLens(ctx, cx, cy, halfH, color = '#0284c7') {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3.2;
+  ctx.beginPath(); ctx.moveTo(cx, cy - halfH); ctx.lineTo(cx, cy + halfH); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx - 9, cy - halfH + 12); ctx.lineTo(cx, cy - halfH); ctx.lineTo(cx + 9, cy - halfH + 12);
+  ctx.moveTo(cx - 9, cy + halfH - 12); ctx.lineTo(cx, cy + halfH); ctx.lineTo(cx + 9, cy + halfH - 12);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawEyeIcon(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(-22, 0); ctx.quadraticCurveTo(0, -16, 22, 0);
+  ctx.quadraticCurveTo(0, 16, -22, 0); ctx.stroke();
+  ctx.fillStyle = '#38bdf8';
+  ctx.beginPath(); ctx.arc(-4, 0, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.arc(-5, 0, 3.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 12px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('Mắt', 2, 26);
+  ctx.restore();
+}
+
+/* =========================================================================
+   4. THÍ NGHIỆM ẢO 0: SOI ĐỒNG HỒ CƠ BẰNG KÍNH LÚP KÉO THẢ
+   ========================================================================= */
+let watchLoupe = { x: 450, y: 155, mag: 2.8, label: '5×', radius: 74 };
+
+function setWatchMag(mag, label, btn) {
+  watchLoupe.mag = mag;
+  watchLoupe.label = label;
+  ['btnW3','btnW5','btnW10'].forEach(id => document.getElementById(id).classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('capWatch').textContent = `Đang dùng kính lúp ${label}: Rê chuột hoặc kéo tay qua bộ máy đồng hồ để quan sát độ phóng đại của các bánh răng và ốc vít!`;
+}
+
+function drawGear(ctx, x, y, r, teeth, angle, fill, stroke) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  for (let i = 0; i < teeth * 2; i++) {
+    const a = (i * Math.PI) / teeth;
+    const rr = i % 2 === 0 ? r + 3.5 : r - 1.5;
+    if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.35, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawWatchMechanism(ctx, t) {
+  // Mặt bàn thợ sửa đồng hồ
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 900, 320);
+
+  // Vỏ đồng hồ cơ ở giữa
+  ctx.save();
+  ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(450, 160, 118, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(450, 160, 108, 0, Math.PI * 2); ctx.stroke();
+
+  const a = t * 0.0007;
+  drawGear(ctx, 412, 148, 28, 16, a, '#d97706', '#fde047');
+  drawGear(ctx, 466, 134, 20, 12, -a * 1.33, '#eab308', '#fef08a');
+  drawGear(ctx, 456, 186, 24, 14, -a * 1.14, '#b45309', '#fbbf24');
+  drawGear(ctx, 502, 166, 16, 10, a * 1.6, '#64748b', '#e2e8f0');
+  drawGear(ctx, 396, 194, 15, 10, -a * 1.6, '#94a3b8', '#f8fafc');
+
+  // Các ốc vít nhỏ & dòng chữ siêu nhỏ trên cầu máy
+  [[380,122],[515,120],[488,215],[415,222]].forEach(([sx, sy]) => {
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(sx, sy, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(sx - 3, sy); ctx.lineTo(sx + 3, sy); ctx.stroke();
+  });
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '700 6.5px Arial'; ctx.textAlign = 'center';
+  ctx.fillText('SWISS 21 JEWELS • KHTN 9 • 0.5mm', 450, 96);
+  ctx.fillText('BÁNH RĂNG SIÊU NHỎ', 450, 246);
+
+  // Dụng cụ tuốc-nơ-vít & nhíp hai bên bàn
+  ctx.fillStyle = '#334155'; ctx.fillRect(90, 95, 165, 12);
+  ctx.fillStyle = '#ef4444'; ctx.fillRect(60, 91, 55, 20);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '600 12px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('Nhíp & Tua-vít siêu nhỏ', 62, 132);
+  ctx.fillText('Bàn sửa đồng hồ cơ', 670, 275);
+  ctx.restore();
+}
+
+function renderWatch(t) {
+  const c = document.getElementById('canvasWatch');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  drawWatchMechanism(ctx, t);
+
+  // Vẽ vùng phóng đại bên trong mặt kính lúp
+  const lx = watchLoupe.x, ly = watchLoupe.y, r = watchLoupe.radius, m = watchLoupe.mag;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.clip();
+  ctx.translate(lx, ly);
+  ctx.scale(m, m);
+  ctx.translate(-lx, -ly);
+  drawWatchMechanism(ctx, t);
+  ctx.restore();
+
+  // Ánh bóng mặt kính & khung viền + tay cầm
+  ctx.save();
+  const gl = ctx.createRadialGradient(lx - r*0.3, ly - r*0.3, 6, lx, ly, r);
+  gl.addColorStop(0, 'rgba(255,255,255,0.22)');
+  gl.addColorStop(0.7, 'rgba(56,189,248,0.06)');
+  gl.addColorStop(1, 'rgba(56,189,248,0.28)');
+  ctx.fillStyle = gl;
+  ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.fill();
+
+  // Tay cầm kính lúp
+  ctx.strokeStyle = '#92400e'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(lx + r*0.72, ly + r*0.72); ctx.lineTo(lx + r*1.45, ly + r*1.45); ctx.stroke();
+  ctx.strokeStyle = '#d97706'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(lx + r*0.72, ly + r*0.72); ctx.lineTo(lx + r*1.45, ly + r*1.45); ctx.stroke();
+
+  // Khung vành kính
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.stroke();
+  // Nhãn số bội giác trên vành
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.roundRect(lx - 24, ly - r - 14, 48, 22, 10); ctx.fill();
+  ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.fillStyle = '#fde047'; ctx.font = '800 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(watchLoupe.label, lx, ly - r + 2);
+  ctx.restore();
+}
+
+function bindWatchPointer() {
+  const c = document.getElementById('canvasWatch');
+  const move = (clientX, clientY) => {
+    const rect = c.getBoundingClientRect();
+    watchLoupe.x = Math.max(85, Math.min(815, (clientX - rect.left) * (c.width / rect.width)));
+    watchLoupe.y = Math.max(85, Math.min(235, (clientY - rect.top) * (c.height / rect.height)));
+  };
+  c.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+  c.addEventListener('touchmove', e => {
+    if (e.touches[0]) { e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY); }
+  }, { passive: false });
+}
+
+/* =========================================================================
+   5. MỤC I: MÁY TÍNH G <-> f & THÍ NGHIỆM ẢO 1 (GÓC TRÔNG α vs β)
+   ========================================================================= */
+function calcFromG() {
+  const g = parseFloat(document.getElementById('inpG').value);
+  if (!g || g <= 0) return;
+  const f = 25 / g;
+  document.getElementById('inpF').value = f.toFixed(2);
+  document.getElementById('calcNote').textContent = `(Kính ${g}× có f = 25 / ${g} = ${f.toFixed(2)} cm)`;
+}
+function calcFromF() {
+  const f = parseFloat(document.getElementById('inpF').value);
+  if (!f || f <= 0) return;
+  const g = 25 / f;
+  document.getElementById('inpG').value = g.toFixed(2);
+  document.getElementById('calcNote').textContent = `(Tiêu cự f = ${f} cm ⇒ G = 25 / ${f} = ${g.toFixed(2)}×)`;
+}
+
+let lab1G = 5;
+function selectGlass1(g, btn) {
+  lab1G = g;
+  btn.parentElement.querySelectorAll('.lab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLab1();
+}
+
+function renderLab1() {
+  const f = 25 / lab1G;
+  document.getElementById('roL1G').textContent = `${lab1G}×`;
+  document.getElementById('roL1F').textContent = `${f.toFixed(1)} cm`;
+  document.getElementById('roL1Curve').textContent = lab1G >= 10 ? 'Rất lồi (f rất ngắn)' : (lab1G >= 5 ? 'Lồi vừa' : 'Lồi nhẹ (f dài hơn)');
+  document.getElementById('roL1Ratio').textContent = `Lớn gấp ${lab1G} lần`;
+  document.getElementById('capLab1').textContent = `Với kính lúp ${lab1G}× (f = ${f.toFixed(1)} cm): góc trông ảnh β lớn gấp ${lab1G} lần góc trông vật trực tiếp α tại điểm cực cận 25 cm!`;
+
+  const c = document.getElementById('canvasLab1');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  drawDarkGrid(ctx, W, H);
+
+  // Chia đôi màn hình: Trái (Nhìn trực tiếp không kính) | Phải (Nhìn qua kính lúp G)
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(430, 14); ctx.lineTo(430, H - 14); ctx.stroke();
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = '700 13.5px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('1. NHÌN TRỰC TIẾP TẠI CỰC CẬN (25 cm)', 215, 28);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillText(`2. NHÌN QUA KÍNH LÚP ${lab1G}× (f = ${f.toFixed(1)} cm)`, 665, 28);
+
+  const cy = 205;
+  // --- BÊN TRÁI: KHÔNG KÍNH ---
+  ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.setLineDash([5,5]);
+  ctx.beginPath(); ctx.moveTo(30, cy); ctx.lineTo(400, cy); ctx.stroke(); ctx.setLineDash([]);
+  const eye1X = 355, obj1X = 115, objH = 26;
+  drawEyeIcon(ctx, eye1X, cy);
+  ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(obj1X, cy); ctx.lineTo(obj1X, cy - objH); ctx.stroke();
+  ctx.fillStyle = '#22c55e'; ctx.font = '700 13px Segoe UI';
+  ctx.fillText('AB', obj1X - 18, cy - objH);
+
+  drawGlowRay(ctx, obj1X, cy - objH, eye1X - 18, cy, '#ef4444', 2.0);
+  // Góc trông α
+  ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(eye1X - 18, cy, 55, Math.PI, Math.PI + Math.atan2(objH, eye1X - 18 - obj1X)); ctx.stroke();
+  ctx.fillStyle = '#fde047'; ctx.font = '700 14px Segoe UI';
+  ctx.fillText('α nhỏ', eye1X - 96, cy - 12);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 12px Segoe UI';
+  ctx.fillText('Khoảng cực cận OCc = 25 cm', 230, 270);
+
+  // --- BÊN PHẢI: QUA KÍNH LÚP ---
+  ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.setLineDash([5,5]);
+  ctx.beginPath(); ctx.moveTo(455, cy); ctx.lineTo(875, cy); ctx.stroke(); ctx.setLineDash([]);
+  const lensX = 760, eye2X = 835;
+  const fVis = Math.max(45, Math.min(180, f * 14.5));
+  const obj2X = lensX - fVis * 0.85;
+  const lensThick = Math.min(26, 10 + lab1G * 1.4);
+  drawGlassLens(ctx, lensX, cy, 88, lensThick);
+  drawEyeIcon(ctx, eye2X, cy);
+
+  // Vật AB đặt trong tiêu cự
+  ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(obj2X, cy); ctx.lineTo(obj2X, cy - objH); ctx.stroke();
+  ctx.fillStyle = '#22c55e'; ctx.font = '700 13px Segoe UI';
+  ctx.fillText('AB', obj2X, cy + 20);
+
+  // Ảnh ảo A'B' lớn hơn (vẽ nét đứt)
+  const imgX = Math.max(480, lensX - 240);
+  const imgH = Math.min(130, objH * (1 + lab1G * 0.45));
+  ctx.save();
+  ctx.setLineDash([7, 5]); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(imgX, cy); ctx.lineTo(imgX, cy - imgH); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = '#fbbf24'; ctx.font = '700 13.5px Segoe UI';
+  ctx.fillText("A'B' (ảnh ảo)", imgX + 18, cy - imgH - 8);
+
+  // Tia sáng qua tâm O (cùng màu đỏ đồng nhất) và góc trông β
+  drawGlowRay(ctx, imgX, cy - imgH, obj2X, cy - objH, '#fca5a5', 1.8, true);
+  drawGlowRay(ctx, obj2X, cy - objH, eye2X - 18, cy, '#ef4444', 2.2);
+  const angB = Math.atan2(imgH, eye2X - 18 - imgX);
+  ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.arc(eye2X - 18, cy, 52, Math.PI, Math.PI + angB); ctx.stroke();
+  ctx.fillStyle = '#4ade80'; ctx.font = '700 14.5px Segoe UI';
+  ctx.fillText(`β ≈ ${lab1G}α (Lớn hơn hẳn!)`, lensX - 95, cy - 52);
+
+  // Tiêu điểm F
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath(); ctx.arc(lensX - fVis, cy, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.font = '700 13px Segoe UI';
+  ctx.fillText(`F (f=${f.toFixed(1)}cm)`, lensX - fVis, cy + 38);
+}
+
+/* =========================================================================
+   6. SIÊU THÍ NGHIỆM ẢO 2: THỰC HÀNH DÙNG KÍNH LÚP & CHỤP ẢNH [3.1.TC2a]
+   ========================================================================= */
+let lab2G = 5;
+let lab2Sample = 'text';
+let lab2SunWarn = false;
+
+function setLab2Lens(g, btn) {
+  lab2G = g;
+  ['btnL2G5','btnL2G3','btnL2G10'].forEach(id => document.getElementById(id).classList.remove('active'));
+  btn.classList.add('active');
+  setLab2Preset('cc');
+}
+
+function setLab2Preset(mode) {
+  const f = 25 / lab2G;
+  const sl = document.getElementById('sliderL2D');
+  if (mode === 'near') sl.value = Math.max(0.8, (f * 0.35)).toFixed(2);
+  else if (mode === 'cc') {
+    // 1/d - 1/25 = 1/f => d = 25*f / (25 + f)
+    const dCC = (25 * f) / (25 + f);
+    sl.value = dCC.toFixed(2);
+  } else if (mode === 'inf') sl.value = f.toFixed(2);
+  else if (mode === 'far') sl.value = Math.min(12, f * 1.45).toFixed(2);
+  renderLab2();
+}
+
+function setSample(s, btn) {
+  lab2Sample = s;
+  btn.parentElement.querySelectorAll('.lab-btn:not(.gold-btn)').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLab2();
+}
+
+function toggleLab2Sun() {
+  lab2SunWarn = !lab2SunWarn;
+  document.getElementById('btnSunWarn').classList.toggle('active', lab2SunWarn);
+  renderLab2();
+}
+
+function drawSampleArtwork(ctx, cx, cy, scale, inverted) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  if (inverted) ctx.scale(-1, -1);
+  ctx.scale(scale, scale);
+
+  if (lab2Sample === 'text') {
+    ctx.fillStyle = '#fffbeb'; ctx.fillRect(-52, -36, 104, 72);
+    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(-52, -36, 104, 72);
+    ctx.fillStyle = '#0f172a'; ctx.font = '700 8px Arial'; ctx.textAlign = 'center';
+    ctx.fillText('KHTN 9 - BÀI 10', 0, -14);
+    ctx.font = '600 6.5px Arial';
+    ctx.fillText('Kính lúp: G = 25 / f', 0, -2);
+    ctx.fillText('Đặt vật trong tiêu cự', 0, 10);
+    ctx.fillStyle = '#dc2626';
+    ctx.fillText('d < f ⇒ Ảnh ảo phóng to', 0, 22);
+  } else if (lab2Sample === 'leaf') {
+    ctx.fillStyle = '#14532d'; ctx.fillRect(-52, -36, 104, 72);
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath(); ctx.ellipse(0, 0, 38, 22, -0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#dcfce7'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(-34, 7); ctx.lineTo(34, -7); ctx.stroke();
+    ctx.lineWidth = 0.8;
+    for (let k = -24; k <= 24; k += 8) {
+      ctx.beginPath(); ctx.moveTo(k, -k*0.2); ctx.lineTo(k + 7, -k*0.2 - 11); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(k, -k*0.2); ctx.lineTo(k + 5, -k*0.2 + 12); ctx.stroke();
+    }
+  } else if (lab2Sample === 'chip') {
+    ctx.fillStyle = '#064e3b'; ctx.fillRect(-52, -36, 104, 72);
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1;
+    for (let i = -35; i <= 35; i += 10) {
+      ctx.beginPath(); ctx.moveTo(i, -32); ctx.lineTo(i, 32); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-46, i*0.6); ctx.lineTo(46, i*0.6); ctx.stroke();
+    }
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+    ctx.fillRect(-16, -12, 32, 24); ctx.strokeRect(-16, -12, 32, 24);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '700 5.5px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('IC-9E', 0, 2);
+  } else {
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(-52, -36, 104, 72);
+    ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#78350f'; ctx.font = '800 9px Arial'; ctx.textAlign = 'center';
+    ctx.fillText('5000₫', 0, 3);
+    ctx.font = '600 5px Arial'; ctx.fillText('VIỆT NAM', 0, -10);
+  }
+  ctx.restore();
+}
+
+function renderLab2() {
+  const f = 25 / lab2G;
+  const d = parseFloat(document.getElementById('sliderL2D').value);
+  document.getElementById('valL2D').textContent = `${d.toFixed(2)} cm`;
+  document.getElementById('roL2Info').textContent = `G = ${lab2G}× | f = ${f.toFixed(1)} cm`;
+
+  const eps = 0.08;
+  let mode = 'virtual', dp = 0, kMag = 1, eyeState = '', eyeClass = 'good', capText = '';
+  if (Math.abs(d - f) <= eps) {
+    mode = 'inf';
+    kMag = lab2G;
+    eyeState = 'Rõ nét (Vô cực – Không mỏi mắt)';
+    capText = `NGẮM CHỪNG Ở VÔ CỰC (d = f = ${f.toFixed(1)} cm): Chùm tia ló song song, ảnh ảo ở rất xa vô cực, mắt quan sát lâu không bị mỏi (G = 25/f = ${lab2G}×).`;
+  } else if (d < f) {
+    mode = 'virtual';
+    dp = (d * f) / (f - d); // khoảng cách ảnh ảo dương
+    kMag = dp / d;
+    if (dp >= 24 && dp <= 26.5) {
+      eyeState = 'Rõ nét (Ngắm chừng Cực cận)';
+      capText = `NGẮM CHỪNG Ở CỰC CẬN (d = ${d.toFixed(2)} cm < f): Ảnh ảo cùng chiều, lớn gấp ${kMag.toFixed(1)} lần, hiện đúng tại điểm cực cận 25 cm!`;
+    } else if (dp < 24) {
+      eyeState = 'Ảnh gần hơn Cực cận (Hơi mỏi/mờ)';
+      eyeClass = 'warn';
+      capText = `Vật đặt quá sát kính (d' = ${dp.toFixed(1)} cm < 25 cm): Ảnh ảo nằm trong khoảng cực cận nên mắt phải điều tiết mạnh hoặc thấy hơi mờ. Hãy dịch kính ra xa thêm!`;
+    } else {
+      eyeState = `Rõ nét (d' = ${dp.toFixed(1)} cm)`;
+      capText = `Vật nằm trong khoảng tiêu cự (d = ${d.toFixed(2)} cm < f): Ảnh ảo cùng chiều, lớn gấp ${kMag.toFixed(1)} lần, nằm trong khoảng nhìn rõ của mắt (25 cm → ∞).`;
+    }
+  } else {
+    mode = 'real';
+    dp = (d * f) / (d - f);
+    kMag = dp / d;
+    eyeState = 'ĐẶT SAI! Ảnh ngược chiều / nhòe';
+    eyeClass = 'hot';
+    capText = `ĐẶT VẬT NGOÀI TIÊU CỰ (d = ${d.toFixed(2)} cm > f = ${f.toFixed(1)} cm): Kính tạo ảnh thật ngược chiều! Không dùng được như kính lúp — hãy đưa kính lại gần vật hơn!`;
+  }
+
+  document.getElementById('roL2D').textContent = `d = ${d.toFixed(2)} cm (${d < f - eps ? '< f' : (Math.abs(d - f) <= eps ? '= f' : '> f')})`;
+  document.getElementById('roL2Img').textContent = mode === 'inf' ? 'Ảnh ảo ở vô cực (∞)' : (mode === 'virtual' ? `Ảnh ảo, d' = ${dp.toFixed(1)} cm` : `Ảnh thật, d' = ${dp.toFixed(1)} cm`);
+  document.getElementById('roL2Img').className = 'num ' + (mode === 'real' ? 'hot' : 'good');
+  document.getElementById('roL2Eye').textContent = eyeState;
+  document.getElementById('roL2Eye').className = 'num ' + eyeClass;
+  document.getElementById('capLab2').textContent = lab2SunWarn ? '⚠️ CẢNH BÁO AN TOÀN QUANG HỌC (ATM4): Tuyệt đối KHÔNG hướng kính lúp về phía Mặt Trời hay đèn mạnh vào mắt hoặc camera điện thoại!' : capText;
+
+  const c = document.getElementById('canvasLab2');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  drawDarkGrid(ctx, W, H);
+
+  // Vách chia 2 khung: Trái 0..610 (Sơ đồ quang học) | Phải 625..885 (Khung nhìn mắt / Camera)
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(615, 10); ctx.lineTo(615, H - 10); ctx.stroke();
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('SƠ ĐỒ TẠO ẢNH QUA KÍNH LÚP (HÌNH 10.4 & 10.5)', 18, 24);
+  ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'center';
+  ctx.fillText('GÓC NHÌN MẮT / CAMERA [3.1.TC2a]', 755, 24);
+
+  const lensX = 435, cy = 220;
+  const pxPerCm = Math.min(28, 120 / f); // co giãn thông minh theo f để hình luôn cân đối
+  const fPx = f * pxPerCm;
+  const dPx = d * pxPerCm;
+  const objX = Math.max(30, lensX - dPx);
+  const objH = 38;
+
+  // Trục chính
+  ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.setLineDash([5,5]); ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(600, cy); ctx.stroke(); ctx.setLineDash([]);
+
+  // Thấu kính hội tụ (kính lúp) & mắt đặt sát sau kính
+  drawGlassLens(ctx, lensX, cy, 118, 15);
+  drawEyeIcon(ctx, 565, cy);
+
+  // Các điểm O, F, F'
+  [
+    { x: lensX - fPx, lbl: 'F', col: '#fde047' },
+    { x: lensX, lbl: 'O', col: '#ffffff' },
+    { x: lensX + fPx, lbl: "F'", col: '#fde047' }
+  ].forEach(p => {
+    if (p.x > 25 && p.x < 595) {
+      ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, cy, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillText(p.lbl, p.x, cy + 20);
+    }
+  });
+
+  // Vật AB
+  ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(objX, cy); ctx.lineTo(objX, cy - objH); ctx.stroke();
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath(); ctx.moveTo(objX, cy - objH - 4); ctx.lineTo(objX - 5, cy - objH + 8); ctx.lineTo(objX + 5, cy - objH + 8); ctx.closePath(); ctx.fill();
+  ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('A', objX, cy + 20); ctx.fillText('B', objX, cy - objH - 10);
+
+  // Vẽ 2 tia sáng ĐỒNG NHẤT MÀU trước và sau kính:
+  // Tia 1 (Đỏ #ef4444): từ B // trục chính → sau kính qua F'
+  drawGlowRay(ctx, objX, cy - objH, lensX, cy - objH, '#ef4444', 2.4);
+  drawMidArrow(ctx, objX, cy - objH, lensX, cy - objH, '#fde047', 0.5);
+  const xEnd1 = 590;
+  const yEnd1 = (cy - objH) + (objH) * ((xEnd1 - lensX) / fPx);
+  drawGlowRay(ctx, lensX, cy - objH, xEnd1, Math.min(H - 15, yEnd1), '#ef4444', 2.4);
+  drawMidArrow(ctx, lensX, cy - objH, lensX + fPx * 0.65, cy - objH * 0.35, '#fde047', 0.6);
+
+  // Tia 2 (Xanh dương #38bdf8): từ B qua O truyền thẳng
+  const xEnd2 = 590;
+  const yEnd2 = (cy - objH) + (objH) * ((xEnd2 - objX) / (lensX - objX));
+  drawGlowRay(ctx, objX, cy - objH, xEnd2, Math.min(H - 15, yEnd2), '#38bdf8', 2.4);
+  drawMidArrow(ctx, objX, cy - objH, lensX, cy, '#ffffff', 0.55);
+
+  if (mode === 'virtual') {
+    const imgPx = Math.min(390, dp * pxPerCm);
+    const imgX = lensX - imgPx;
+    const imgH = Math.min(165, objH * (imgPx / dPx));
+    // Đường kéo dài nét đứt cùng tông màu
+    drawGlowRay(ctx, lensX, cy - objH, imgX, cy - imgH, '#fca5a5', 1.7, true);
+    drawGlowRay(ctx, objX, cy - objH, imgX, cy - imgH, '#7dd3fc', 1.7, true);
+    // Ảnh ảo A'B' vẽ NÉT ĐỨT
+    ctx.save();
+    ctx.setLineDash([7, 5]); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(imgX, cy); ctx.lineTo(imgX, cy - imgH); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.moveTo(imgX, cy - imgH - 4); ctx.lineTo(imgX - 6, cy - imgH + 9); ctx.lineTo(imgX + 6, cy - imgH + 9); ctx.closePath(); ctx.fill();
+    ctx.font = '700 13.5px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText("A'", imgX, cy + 20);
+    ctx.fillText("B' (ảnh ảo)", imgX + 12, cy - imgH - 10);
+  } else if (mode === 'inf') {
+    // Tia ló song song → kéo dài nét đứt song song về vô cực
+    drawGlowRay(ctx, lensX, cy - objH, 40, (cy - objH) - (objH) * ((lensX - 40) / fPx), '#fca5a5', 1.6, true);
+    drawGlowRay(ctx, objX, cy - objH, 40, (cy - objH) - (objH) * ((objX - 40) / (lensX - objX)), '#7dd3fc', 1.6, true);
+    ctx.fillStyle = '#4ade80'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'left';
+    ctx.fillText('← Chùm tia ló song song (Ảnh ảo ở ∞)', 36, 62);
+  } else {
+    // Ảnh thật ngược chiều phía sau kính
+    const imgX = Math.min(585, lensX + dp * pxPerCm);
+    const imgH = Math.min(130, objH * ((imgX - lensX) / dPx));
+    ctx.strokeStyle = '#f87171'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(imgX, cy); ctx.lineTo(imgX, cy + imgH); ctx.stroke();
+    ctx.fillStyle = '#f87171'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText("Ảnh thật ngược chiều!", Math.min(520, imgX), cy + imgH + 18);
+  }
+
+  // ===== KHUNG NHÌN QUA KÍNH LÚP / CAMERA BÊN PHẢI (635..875) =====
+  const vx = 755, vy = 195, vr = 104;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(vx, vy, vr, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(vx - vr, vy - vr, vr * 2, vr * 2);
+
+  if (lab2SunWarn) {
+    const sg = ctx.createRadialGradient(vx, vy, 5, vx, vy, vr);
+    sg.addColorStop(0, '#ffffff'); sg.addColorStop(0.35, '#fde047'); sg.addColorStop(0.7, '#ef4444'); sg.addColorStop(1, '#450a0a');
+    ctx.fillStyle = sg; ctx.fillRect(vx - vr, vy - vr, vr * 2, vr * 2);
+    ctx.fillStyle = '#7f1d1d'; ctx.font = '800 15px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('⚠️ CHÁY CẢM BIẾN!', vx, vy - 4);
+    ctx.font = '700 12px Segoe UI'; ctx.fillText('KHÔNG SOI MẶT TRỜI', vx, vy + 18);
+  } else {
+    let visScale = 1.0, blurAmt = 0, inv = false;
+    if (mode === 'inf') { visScale = Math.min(3.3, 1 + lab2G * 0.24); blurAmt = 0; }
+    else if (mode === 'virtual') {
+      visScale = Math.min(3.4, 1 + Math.min(kMag, 10) * 0.24);
+      blurAmt = dp < 20 ? (20 - dp) * 0.25 : 0;
+    } else {
+      inv = true;
+      visScale = Math.min(2.6, Math.max(0.8, kMag * 0.8));
+      blurAmt = 4.5;
+    }
+    ctx.filter = blurAmt > 0 ? `blur(${blurAmt.toFixed(1)}px)` : 'none';
+    drawSampleArtwork(ctx, vx, vy, visScale, inv);
+    ctx.filter = 'none';
+  }
+  ctx.restore();
+
+  // Viền ống kính
+  ctx.strokeStyle = lab2SunWarn ? '#ef4444' : (mode === 'real' ? '#f87171' : '#38bdf8');
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(vx, vy, vr, 0, Math.PI * 2); ctx.stroke();
+
+  // Tem chú thích thông số dưới kính
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 12px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(`G = ${lab2G}× | f = ${f.toFixed(1)} cm | d = ${d.toFixed(2)} cm`, vx, vy + vr + 24);
+  ctx.fillStyle = mode === 'real' ? '#f87171' : '#4ade80';
+  ctx.fillText(mode === 'real' ? 'Ảnh ngược chiều (d > f)' : 'Ảnh ảo cùng chiều phóng to (d ≤ f)', vx, vy + vr + 44);
+}
+
+function captureLoupeCard() {
+  const f = 25 / lab2G;
+  const d = parseFloat(document.getElementById('sliderL2D').value);
+  const groupName = document.getElementById('inpGroupName').value.trim() || 'Nhóm thực hành KHTN 9';
+  // Vẽ thẻ báo cáo số chuyên nghiệp ra canvas phụ
+  const off = document.createElement('canvas');
+  off.width = 760; off.height = 420;
+  const ctx = off.getContext('2d');
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 760, 420);
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; ctx.strokeRect(8, 8, 744, 404);
+
+  // Copy vùng ảnh phóng đại từ canvasLab2 (từ x=635..875, y=75..315)
+  const src = document.getElementById('canvasLab2');
+  ctx.drawImage(src, 635, 75, 240, 240, 36, 86, 260, 260);
+
+  ctx.fillStyle = '#38bdf8'; ctx.font = '800 20px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('THẺ BÁO CÁO ẢNH SỐ PHÓNG ĐẠI QUA KÍNH LÚP [3.1.TC2a]', 36, 48);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '600 13px Segoe UI';
+  ctx.fillText('Bài 10: Kính lúp. Bài tập thấu kính • Trường THCS Ninh Hòa', 36, 70);
+
+  // Bảng chú thích bên phải
+  const rx = 326;
+  ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(rx, 86, 400, 260, 12); ctx.fill();
+  ctx.fillStyle = '#fde047'; ctx.font = '700 16px Segoe UI';
+  ctx.fillText('CHÚ THÍCH KĨ THUẬT & CAM KẾT ATM6', rx + 18, 118);
+
+  const lines = [
+    `• Đơn vị thực hiện: ${groupName}`,
+    `• Số bội giác ghi trên kính: G = ${lab2G}×`,
+    `• Tiêu cự tính được: f = 25 / ${lab2G} = ${f.toFixed(1)} cm`,
+    `• Khoảng đặt vật: d = ${d.toFixed(2)} cm (${d <= f + 0.08 ? 'Đạt chuẩn d ≤ f' : 'Ngoài tiêu cự d > f'})`,
+    `• Đặc điểm ảnh: ${d <= f + 0.08 ? 'Ảnh ảo, cùng chiều, lớn hơn vật' : 'Ảnh thật, ngược chiều'}`,
+    `• Cam kết ATM4 & ATM6: Ánh sáng dịu, ảnh tự chụp`,
+    `  chỉ gồm mẫu vật – không chụp lộ thông tin cá nhân.`
+  ];
+  ctx.fillStyle = '#f8fafc'; ctx.font = '600 14px Segoe UI';
+  lines.forEach((ln, idx) => ctx.fillText(ln, rx + 18, 150 + idx * 27));
+
+  ctx.fillStyle = '#4ade80'; ctx.font = '700 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('Sản phẩm số minh chứng Năng lực số [3.1.TC2a] – KHTN 9 (KNTT)', 380, 386);
+
+  const dataUrl = off.toDataURL('image/png');
+  document.getElementById('snapImg').src = dataUrl;
+  document.getElementById('snapDownload').href = dataUrl;
+  document.getElementById('snapPreview').classList.add('show');
+  playTone(true);
+}
+
+/* =========================================================================
+   7. TIẾT 2 – PHÒNG VẼ SƠ ĐỒ TỈ LỆ TRÊN GIẤY Ô LI (MỤC III & LUYỆN TẬP)
+   ========================================================================= */
+const PRESET_PROBLEMS = [
+  {
+    name: 'Bài Ví dụ Mục III',
+    f: 12, d: 18, h: 2, unitH: 'cm',
+    scaleX: 6, scaleY: 1, // 1 ô = 6 cm ngang, 1 ô = 1 cm đứng
+    desc: 'Bài Ví dụ Mục III (f = 12 cm, d = 18 cm, h = 2 cm)'
+  },
+  {
+    name: 'Phiếu HT2 – Bài 1',
+    f: 10, d: 15, h: 2, unitH: 'cm',
+    scaleX: 5, scaleY: 1,
+    desc: 'Phiếu học tập số 2 – Bài 1 (f = 10 cm, d = 15 cm, h = 2 cm)'
+  },
+  {
+    name: 'Phiếu HT2 – Bài 2 (Kính lúp 5×)',
+    f: 5, d: 3, h: 2, unitH: 'mm',
+    scaleX: 1, scaleY: 1, // 1 ô = 1 cm ngang, 1 ô = 1 mm đứng
+    desc: 'Phiếu học tập số 2 – Bài 2 (Kính lúp 5×: f = 5 cm, d = 3 cm, h = 2 mm)'
+  }
+];
+
+let curProbIdx = 0;
+let curDrawStep = 4;
+
+function loadProblem(idx, btn) {
+  curProbIdx = idx;
+  ['btnP0','btnP1','btnP2','btnP3'].forEach(id => document.getElementById(id).classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else document.getElementById('btnP' + idx).classList.add('active');
+
+  if (idx < 3) {
+    const p = PRESET_PROBLEMS[idx];
+    document.getElementById('slP3F').value = p.f;
+    document.getElementById('slP3D').value = p.d;
+    document.getElementById('slP3H').value = p.h;
+  }
+  curDrawStep = 4;
+  updateStepBtns();
+  renderGridPaper();
+}
+
+function jumpToGridProblem(idx) {
+  goSection(3);
+  loadProblem(idx);
+}
+
+function onCustomChange() {
+  curProbIdx = 3;
+  ['btnP0','btnP1','btnP2','btnP3'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById('btnP3').classList.add('active');
+  renderGridPaper();
+}
+
+function setDrawStep(s) {
+  curDrawStep = s;
+  updateStepBtns();
+  renderGridPaper();
+}
+function updateStepBtns() {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('btnS' + i).classList.toggle('active', i === curDrawStep);
+  }
+}
+
+function renderGridPaper() {
+  let f, d, h, unitH, scaleX, scaleY, labelName;
+  if (curProbIdx < 3) {
+    const p = PRESET_PROBLEMS[curProbIdx];
+    f = p.f; d = p.d; h = p.h; unitH = p.unitH; scaleX = p.scaleX; scaleY = p.scaleY; labelName = p.desc;
+  } else {
+    f = parseFloat(document.getElementById('slP3F').value);
+    d = parseFloat(document.getElementById('slP3D').value);
+    h = parseFloat(document.getElementById('slP3H').value);
+    unitH = 'cm';
+    scaleX = f <= 6 ? 1 : (f <= 12 ? 5 : 6);
+    scaleY = 1;
+    labelName = `Bài toán tự do (f = ${f} cm, d = ${d} cm, h = ${h} cm)`;
+  }
+
+  document.getElementById('valP3F').textContent = `${f} cm`;
+  document.getElementById('valP3D').textContent = `${d} cm`;
+  document.getElementById('valP3H').textContent = `${h} ${unitH}`;
+
+  const c = document.getElementById('canvasGridPaper');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  // Vẽ nền GIẤY KẺ Ô LI SÁNG CHUẨN VỞ HỌC SINH (1 ô lớn = 45 px = 1 cm vở)
+  const cell = 45;
+  ctx.fillStyle = '#fcfdf7';
+  ctx.fillRect(0, 0, W, H);
+  // Lưới ô nhỏ (mỗi 9px = 2mm)
+  ctx.strokeStyle = 'rgba(14, 165, 233, 0.13)';
+  ctx.lineWidth = 0.8;
+  for (let x = 0; x <= W; x += 9) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 9) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  // Lưới ô lớn 1 cm = 45 px
+  ctx.strokeStyle = 'rgba(2, 132, 199, 0.34)';
+  ctx.lineWidth = 1.2;
+  for (let x = 0; x <= W; x += cell) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += cell) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  // Chọn quang tâm O đúng giao điểm lưới ô li
+  const isVirtual = d < f;
+  const isInf = Math.abs(d - f) < 0.01;
+  const ox = isVirtual ? cell * 11 : cell * 9; // 495 hoặc 405
+  const oy = isVirtual ? cell * 6 : cell * 4;  // 270 hoặc 180
+
+  // Thước chú thích tỉ lệ xích góc trên trái
+  ctx.fillStyle = 'rgba(15, 76, 129, 0.92)';
+  ctx.beginPath(); ctx.roundRect(12, 10, 315, 34, 8); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.font = '700 12.5px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText(`Tỉ lệ ô li: 1 ô ngang = ${scaleX} cm | 1 ô đứng = ${scaleY} ${unitH}`, 22, 32);
+
+  // Bước 1: Trục chính, Kí hiệu TKHT, F, F' và vật AB
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(15, oy); ctx.lineTo(W - 15, oy); ctx.stroke();
+  ctx.fillStyle = '#334155'; ctx.font = 'italic 700 14px Segoe UI'; ctx.fillText('Δ', W - 26, oy - 8);
+
+  drawSymbolLens(ctx, ox, oy, 155, '#0284c7');
+
+  const fGrid = f / scaleX;
+  const dGrid = d / scaleX;
+  const hGrid = h / scaleY;
+  const fxL = ox - fGrid * cell;
+  const fxR = ox + fGrid * cell;
+  const ax = ox - dGrid * cell;
+  const by = oy - hGrid * cell;
+
+  // Điểm O, F, F'
+  [
+    { x: fxL, lbl: 'F', col: '#d97706' },
+    { x: ox, lbl: 'O', col: '#0f172a' },
+    { x: fxR, lbl: "F'", col: '#d97706' }
+  ].forEach(p => {
+    ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, oy, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '700 14px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(p.lbl, p.x + (p.lbl === 'O' ? -13 : 0), oy + 20);
+  });
+
+  // Vật AB (xanh lá đậm)
+  ctx.strokeStyle = '#15803d'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(ax, oy); ctx.lineTo(ax, by); ctx.stroke();
+  ctx.fillStyle = '#15803d';
+  ctx.beginPath(); ctx.moveTo(ax, by - 4); ctx.lineTo(ax - 6, by + 9); ctx.lineTo(ax + 6, by + 9); ctx.closePath(); ctx.fill();
+  ctx.font = '700 14px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('A', ax, oy + 20);
+  ctx.fillText('B', ax - 14, by + 4);
+
+  // Tính ảnh thật / ảnh ảo
+  let dp = Infinity, hp = Infinity;
+  if (!isInf) {
+    dp = (d * f) / Math.abs(d - f);
+    hp = h * (dp / d);
+  }
+  const dpGrid = isInf ? 999 : dp / scaleX;
+  const hpGrid = isInf ? 999 : hp / scaleY;
+  const apx = isVirtual ? ox - dpGrid * cell : ox + dpGrid * cell;
+  const bpy = isVirtual ? oy - hpGrid * cell : oy + hpGrid * cell;
+
+  // Bước 2: Tia 1 (song song trục chính → qua F', màu đỏ đồng nhất)
+  if (curDrawStep >= 2) {
+    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(ax, by); ctx.lineTo(ox, by); ctx.stroke();
+    drawMidArrow(ctx, ax, by, ox, by, '#dc2626', 0.5);
+    ctx.fillStyle = '#dc2626'; ctx.font = '700 13px Segoe UI'; ctx.fillText('I', ox + 12, by - 6);
+
+    const xEnd1 = Math.min(W - 15, isVirtual ? fxR + 70 : Math.max(apx + 40, fxR + 50));
+    const yEnd1 = by + (oy - by) * ((xEnd1 - ox) / (fxR - ox));
+    ctx.beginPath(); ctx.moveTo(ox, by); ctx.lineTo(xEnd1, yEnd1); ctx.stroke();
+    drawMidArrow(ctx, ox, by, fxR, oy, '#dc2626', 0.58);
+
+    if (isVirtual && curDrawStep >= 4) {
+      ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(ox, by); ctx.lineTo(apx, bpy); ctx.stroke(); ctx.restore();
+    }
+  }
+
+  // Bước 3: Tia 2 (qua quang tâm O truyền thẳng, màu xanh dương đồng nhất)
+  if (curDrawStep >= 3) {
+    const xEnd2 = Math.min(W - 15, isVirtual ? ox + 130 : Math.max(apx + 40, ox + 120));
+    const yEnd2 = by + (oy - by) * ((xEnd2 - ax) / (ox - ax));
+    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(ax, by); ctx.lineTo(xEnd2, yEnd2); ctx.stroke();
+    drawMidArrow(ctx, ax, by, ox, oy, '#0284c7', 0.55);
+    drawMidArrow(ctx, ox, oy, xEnd2, yEnd2, '#0284c7', 0.45);
+
+    if (isVirtual && curDrawStep >= 4) {
+      ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(ax, by); ctx.lineTo(apx, bpy); ctx.stroke(); ctx.restore();
+    }
+  }
+
+  // Bước 4: Dựng ảnh A'B' (nét liền nếu ảnh thật, nét đứt nếu ảnh ảo)
+  if (curDrawStep >= 4 && !isInf) {
+    ctx.save();
+    if (isVirtual) ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = isVirtual ? '#d97706' : '#b91c1c';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(apx, oy); ctx.lineTo(apx, bpy); ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = isVirtual ? '#d97706' : '#b91c1c';
+    ctx.beginPath();
+    if (isVirtual) {
+      ctx.moveTo(apx, bpy - 4); ctx.lineTo(apx - 6, bpy + 9); ctx.lineTo(apx + 6, bpy + 9);
+    } else {
+      ctx.moveTo(apx, bpy + 4); ctx.lineTo(apx - 6, bpy - 9); ctx.lineTo(apx + 6, bpy - 9);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.font = '700 14px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText("A'", apx, isVirtual ? oy + 20 : oy - 10);
+    ctx.fillText("B'", apx + (isVirtual ? -16 : 16), bpy + (isVirtual ? -4 : 6));
+  }
+
+  // Cập nhật các ô Readout
+  document.getElementById('roPScale').textContent = `Ngang 1:${scaleX} | Đứng 1:${scaleY}${unitH === 'mm' ? 'mm' : ''}`;
+  if (isInf) {
+    document.getElementById('roPGrid').textContent = 'Tia ló song song';
+    document.getElementById('roPDp').textContent = 'Ảnh ở vô cực (∞)';
+    document.getElementById('roPHp').textContent = 'Rất lớn';
+    document.getElementById('capGridPaper').textContent = `${labelName}: Vì d = f nên hai tia ló song song nhau, ảnh ở rất xa vô cực!`;
+  } else {
+    document.getElementById('roPGrid').textContent = `OA' = ${dpGrid.toFixed(1)} ô | A'B' = ${hpGrid.toFixed(1)} ô`;
+    document.getElementById('roPDp').textContent = `${dp.toFixed(1)} cm (${isVirtual ? 'Ảnh ảo' : 'Ảnh thật'})`;
+    document.getElementById('roPHp').textContent = `${hp.toFixed(1)} ${unitH} (${isVirtual ? 'Cùng chiều' : 'Ngược chiều'})`;
+    document.getElementById('capGridPaper').textContent = `${labelName}: Trên giấy ô li đo được OA' = ${dpGrid.toFixed(1)} ô (× ${scaleX} = ${dp.toFixed(1)} cm) và A'B' = ${hpGrid.toFixed(1)} ô (× ${scaleY} = ${hp.toFixed(1)} ${unitH}).`;
+  }
+}
+
+/* =========================================================================
+   8. THÍ NGHIỆM ẢO 4: SO SÁNH KÍNH 3× ĐỌC BÁO vs KÍNH 10× SỬA ĐỒNG HỒ
+   ========================================================================= */
+let compMode = 'good';
+function setCompMode(m) {
+  compMode = m;
+  document.getElementById('btnCompGood').classList.toggle('active', m === 'good');
+  document.getElementById('btnCompSwap').classList.toggle('active', m === 'swap');
+  renderCompare();
+}
+
+function renderCompare() {
+  const c = document.getElementById('canvasCompare');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  drawDarkGrid(ctx, W, H);
+
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(450, 14); ctx.lineTo(450, H - 14); ctx.stroke();
+
+  const leftIs3 = compMode === 'good';
+  const leftLabel = leftIs3 ? '👴 ÔNG NỘI ĐỌC BÁO — KÍNH 3× (f ≈ 8,3 cm)' : '👴 ÔNG NỘI ĐỌC BÁO — KÍNH 10× (f = 2,5 cm)';
+  const rightLabel = leftIs3 ? '🔧 THỢ ĐỒNG HỒ — KÍNH 10× (f = 2,5 cm)' : '🔧 THỢ ĐỒNG HỒ — KÍNH 3× (f ≈ 8,3 cm)';
+
+  ctx.fillStyle = leftIs3 ? '#4ade80' : '#f87171';
+  ctx.font = '700 13.5px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(leftLabel, 225, 28);
+  ctx.fillText(rightLabel, 675, 28);
+
+  // --- TRÁI: TRANG BÁO ---
+  const lx = 225, ly = 152, lr = leftIs3 ? 96 : 56;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = '#fffbeb'; ctx.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+  ctx.fillStyle = '#1e293b'; ctx.textAlign = 'center';
+  if (leftIs3) {
+    ctx.font = '700 16px Georgia, serif';
+    ctx.fillText('TIN TỨC BUỔI SÁNG', lx, ly - 32);
+    ctx.font = '600 13.5px Georgia, serif';
+    ctx.fillText('Hôm nay trời nắng đẹp,', lx, ly - 6);
+    ctx.fillText('đọc trọn cả dòng chữ', lx, ly + 18);
+    ctx.fillText('rất dễ chịu và rõ nét!', lx, ly + 42);
+  } else {
+    ctx.font = '800 34px Georgia, serif';
+    ctx.fillText('TIN', lx, ly + 10);
+  }
+  ctx.restore();
+  ctx.strokeStyle = leftIs3 ? '#4ade80' : '#f87171'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 12.5px Segoe UI';
+  ctx.fillText(leftIs3 ? '✅ Trường nhìn rộng, cầm cách báo thoải mái (~7 cm)' : '❌ Chỉ thấy 1–2 chữ, phải dí sát mặt giấy (~2 cm) rất mỏi!', lx, 276);
+
+  // --- PHẢI: BÁNH RĂNG ĐỒNG HỒ ---
+  const rx = 675, ry = 152, rr = leftIs3 ? 72 : 92;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(rx, ry, rr, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(rx - rr, ry - rr, rr * 2, rr * 2);
+  if (leftIs3) {
+    // 10x: Phóng to cực nét bánh răng & ốc vít
+    drawGear(ctx, rx - 14, ry, 42, 14, 0.3, '#eab308', '#fef08a');
+    drawGear(ctx, rx + 42, ry + 18, 24, 10, 0.1, '#94a3b8', '#f8fafc');
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(rx - 14, ry, 8, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // 3x: Bánh răng vẫn còn nhỏ li ti khó gắp
+    drawGear(ctx, rx - 6, ry, 14, 14, 0.3, '#eab308', '#fef08a');
+    drawGear(ctx, rx + 16, ry + 8, 9, 10, 0.1, '#94a3b8', '#f8fafc');
+  }
+  ctx.restore();
+  ctx.strokeStyle = leftIs3 ? '#4ade80' : '#f87171'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(rx, ry, rr, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 12.5px Segoe UI';
+  ctx.fillText(leftIs3 ? '✅ Phóng đại mạnh 10×, nhìn rõ từng răng siêu nhỏ!' : '❌ Độ phóng đại 3× chưa đủ lớn, khó gắp ốc vít li ti!', rx, 276);
+
+  document.getElementById('capCompare').textContent = leftIs3
+    ? 'Lựa chọn TỐI ƯU: Ông nội đọc báo dùng kính 3× (trường nhìn rộng, khoảng đặt thoải mái); thợ sửa đồng hồ dùng kính 10× (phóng đại cực mạnh)!'
+    : 'Khi đổi ngược: Ông nội đọc báo bằng kính 10× bị hẹp trường nhìn phải dí sát giấy; thợ sửa đồng hồ dùng kính 3× lại không đủ độ phóng đại!';
+}
+
+/* =========================================================================
+   9. TRẮC NGHIỆM CỦNG CỐ, ĐẤU TRƯỜNG 6 CÂU & HSKT
+   ========================================================================= */
+function checkOpt(btn, idx) {
+  const card = btn.closest('.q-card');
+  if (card.dataset.answered === '1') return;
+  card.dataset.answered = '1';
+  const ans = parseInt(card.dataset.ans);
+  card.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.disabled = true;
+    if (i === ans) b.classList.add('correct');
+    else if (i === idx && idx !== ans) b.classList.add('wrong');
+  });
+  const fb = card.querySelector('.q-feedback');
+  const ok = idx === ans;
+  fb.className = 'q-feedback show ' + (ok ? 'ok' : 'err');
+  fb.innerHTML = (ok ? '🎉 <strong>Chính xác!</strong> ' : '❌ <strong>Chưa đúng!</strong> ') + card.dataset.exp;
+  playTone(ok);
+}
+
+function resetQuizGroup(groupName) {
+  document.querySelectorAll(`.quiz-box[data-quiz-group="${groupName}"] .q-card`).forEach(card => {
+    delete card.dataset.answered;
+    card.querySelectorAll('.opt-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+    const fb = card.querySelector('.q-feedback');
+    fb.className = 'q-feedback'; fb.textContent = '';
+  });
+}
+
+let arenaDone = 0, arenaScore = 0, arenaSec = 0, arenaInterval = null;
+function startArenaTimer() {
+  if (arenaInterval) return;
+  arenaInterval = setInterval(() => {
+    arenaSec++;
+    const m = String(Math.floor(arenaSec / 60)).padStart(2, '0');
+    const s = String(arenaSec % 60).padStart(2, '0');
+    document.getElementById('arenaTimer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function checkArena(btn, idx) {
+  const card = btn.closest('.q-card');
+  if (card.dataset.answered === '1') return;
+  startArenaTimer();
+  card.dataset.answered = '1';
+  const ans = parseInt(card.dataset.ans);
+  const ok = idx === ans;
+  card.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.disabled = true;
+    if (i === ans) b.classList.add('correct');
+    else if (i === idx && !ok) b.classList.add('wrong');
+  });
+  const fb = card.querySelector('.q-feedback');
+  fb.className = 'q-feedback show ' + (ok ? 'ok' : 'err');
+  fb.innerHTML = (ok ? '🎉 <strong>Chính xác!</strong> ' : '❌ <strong>Chưa đúng!</strong> ') + card.dataset.exp;
+  arenaDone++;
+  if (ok) arenaScore++;
+  document.getElementById('arenaScore').textContent = `${arenaScore} / 6`;
+  document.getElementById('arenaProgress').style.width = `${(arenaDone / 6) * 100}%`;
+  playTone(ok);
+  if (arenaDone === 6 && arenaInterval) { clearInterval(arenaInterval); arenaInterval = null; }
+}
+
+function resetArena() {
+  if (arenaInterval) { clearInterval(arenaInterval); arenaInterval = null; }
+  arenaDone = 0; arenaScore = 0; arenaSec = 0;
+  document.getElementById('arenaTimer').textContent = '00:00';
+  document.getElementById('arenaScore').textContent = '0 / 6';
+  document.getElementById('arenaProgress').style.width = '0%';
+  document.querySelectorAll('#arenaContainer .q-card').forEach(card => {
+    delete card.dataset.answered;
+    card.querySelectorAll('.opt-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+    const fb = card.querySelector('.q-feedback');
+    fb.className = 'q-feedback'; fb.textContent = '';
+  });
+}
+
+function checkHskt(el, isCorrect, fbId) {
+  el.parentElement.querySelectorAll('.hskt-choice').forEach(c => c.classList.remove('correct', 'wrong'));
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+  const fb = document.getElementById(fbId);
+  fb.style.color = isCorrect ? '#15803d' : '#b91c1c';
+  fb.textContent = isCorrect ? '🌟 Giỏi lắm! Em đã chọn hoàn toàn chính xác!' : '💡 Chưa đúng rồi, em hãy thử chọn hình còn lại nhé!';
+  playTone(isCorrect);
+}
+
+/* =========================================================================
+   10. KHO TƯ LIỆU & VIDEO + ĐÓNG GÓI FILE HTML MANG ĐI MỌI MÁY
+   ========================================================================= */
+function openResourceModal() { renderResources(); document.getElementById('resourceModal').classList.add('open'); }
+function closeResourceModal() { closeYtPlayer(); document.getElementById('resourceModal').classList.remove('open'); }
+function extractYouTubeId(url) {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function playYouTube(idx) {
+  const item = resources.videos[idx];
+  if (!item) return;
+  const ytId = extractYouTubeId(item.url);
+  if (!ytId) { window.open(item.url, '_blank', 'noopener'); return; }
+  document.getElementById('ytPlayerTitle').textContent = '▶️ ' + item.title;
+  document.getElementById('ytExternalLink').href = item.url;
+  document.getElementById('ytIframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+  document.getElementById('ytPlayerWrap').classList.add('active');
+}
+function closeYtPlayer() {
+  document.getElementById('ytIframe').src = '';
+  document.getElementById('ytPlayerWrap').classList.remove('active');
+}
+function addVideoItem() {
+  const title = document.getElementById('vidTitle').value.trim();
+  const url = document.getElementById('vidUrl').value.trim();
+  if (!title || !url) { alert('Vui lòng nhập đầy đủ Tên gợi nhớ và Link YouTube!'); return; }
+  resources.videos.push({ title, url });
+  document.getElementById('vidTitle').value = ''; document.getElementById('vidUrl').value = '';
+  saveResources();
+}
+function addWebItem() {
+  const title = document.getElementById('webTitle').value.trim();
+  let url = document.getElementById('webUrl').value.trim();
+  if (!title || !url) { alert('Vui lòng nhập đầy đủ Tên trang web và địa chỉ URL!'); return; }
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  resources.webs.push({ title, url });
+  document.getElementById('webTitle').value = ''; document.getElementById('webUrl').value = '';
+  saveResources();
+}
+function deleteResource(type, idx) { resources[type].splice(idx, 1); saveResources(); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function renderResources() {
+  document.getElementById('resCountBadge').textContent = resources.videos.length + resources.webs.length;
+  document.getElementById('vidCount').textContent = resources.videos.length;
+  document.getElementById('webCount').textContent = resources.webs.length;
+
+  const vList = document.getElementById('videoList');
+  vList.innerHTML = resources.videos.length ? resources.videos.map((v, i) => `
+    <div class="res-item">
+      <div><strong>🎬 ${escapeHtml(v.title)}</strong><div style="font-size:0.8em;color:#64748b;word-break:break-all;">${escapeHtml(v.url)}</div></div>
+      <div class="res-actions">
+        <button class="btn-reveal" style="background:#dc2626;" onclick="playYouTube(${i})">▶️ Phát ngay</button>
+        <a class="btn-reveal" style="background:#475569;text-decoration:none;" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">↗️ Tab mới</a>
+        <button class="btn-reveal" style="background:#94a3b8;" onclick="deleteResource('videos', ${i})">🗑️</button>
+      </div>
+    </div>
+  `).join('') : '<div style="color:#64748b;font-size:0.9em;">Chưa có video nào.</div>';
+
+  const wList = document.getElementById('webList');
+  wList.innerHTML = resources.webs.length ? resources.webs.map((w, i) => `
+    <div class="res-item">
+      <div><strong>🌐 ${escapeHtml(w.title)}</strong><div style="font-size:0.8em;color:#64748b;word-break:break-all;">${escapeHtml(w.url)}</div></div>
+      <div class="res-actions">
+        <a class="btn-reveal" style="background:#0284c7;text-decoration:none;" href="${escapeHtml(w.url)}" target="_blank" rel="noopener">🚀 Mở web</a>
+        <button class="btn-reveal" style="background:#94a3b8;" onclick="deleteResource('webs', ${i})">🗑️</button>
+      </div>
+    </div>
+  `).join('') : '<div style="color:#64748b;font-size:0.9em;">Chưa có trang web nào.</div>';
+}
+
+function exportPackagedHtml() {
+  closeYtPlayer();
+  const modal = document.getElementById('resourceModal');
+  modal.classList.remove('open');
+  let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const markerRegex = /\/\*__EMBEDDED_RESOURCES_START__\*\/[\s\S]*?\/\*__EMBEDDED_RESOURCES_END__\*\//;
+  const embedded = '/*__EMBEDDED_RESOURCES_START__*/' + JSON.stringify(resources, null, 2) + '/*__EMBEDDED_RESOURCES_END__*/';
+  fullHtml = fullHtml.replace(markerRegex, embedded);
+  const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Bai10_KinhLup_BaiTapThauKinh_DongGoi.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  modal.classList.add('open');
+}
+
+/* =========================================================================
+   11. KHỞI TẠO & VÒNG LẶP 60FPS
+   ========================================================================= */
+function animate(t) {
+  renderWatch(t);
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderResources();
+  bindWatchPointer();
+  renderLab1();
+  renderLab2();
+  renderGridPaper();
+  renderCompare();
+  requestAnimationFrame(animate);
+});
+</script>
+</body>
+</html>
